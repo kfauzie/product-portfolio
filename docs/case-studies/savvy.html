@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savvy · Kevin Fauzie</title>
+  <meta name="description" content="Savvy: building AI agents hands-on, from setup to production. Time to first agent from 21 to 5 working days.">
+  <meta property="og:title" content="Savvy: building AI agents hands-on, from setup to production">
+  <meta property="og:description" content="Case study by Kevin Fauzie. 12 contracts and $252K+ in revenue.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23000'%3EKF%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="theme-savvy">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Kevin Fauzie, home"><span class="brand-mark" aria-hidden="true">KF</span>Kevin Fauzie</a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="../index.html#work">Work</a>
+        <a class="nav-link" href="../index.html#how">How I work</a>
+        <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="crumbs reveal">
+          <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>All case studies</a>
+          <span class="eyebrow"><span class="dot"></span>Case study 3 of 3 · Savvy</span>
+        </div>
+        <h1 class="reveal reveal-d1"><span class="lead-name">Savvy:</span> building AI agents hands-on, from setup to production</h1>
+
+        <ul class="metrics" aria-label="Key results">
+          <li class="reveal reveal-d1"><span class="num">21<span class="arrow" role="img" aria-label="to"></span><span data-count="5">5</span></span><span class="label">working days to first agent</span></li>
+          <li class="reveal reveal-d2"><span class="num">$<span data-count="252">252</span>K</span><span class="label">revenue</span></li>
+          <li class="reveal reveal-d3"><span class="num"><span data-count="5">5</span></span><span class="label">repeat customers</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <aside class="cs-aside" aria-label="About this case study">
+        <dl class="facts">
+          <div><dt>Company</dt><dd>Savvy, my startup: an agent development platform on LangGraph, sold through project-based contracts</dd></div>
+          <div><dt>Role</dt><dd>Co-founder and CEO, building hands-on in Python and LangGraph</dd></div>
+          <div><dt>When</dt><dd>2024 to 2025</dd></div>
+        </dl>
+        <div>
+          <p class="aside-label">Highlight a principle</p>
+          <div class="filter">
+            <button class="tag" type="button" data-highlight-p="1" aria-pressed="false">1. Problem behind the problem</button>
+            <button class="tag" type="button" data-highlight-p="3" aria-pressed="false">3. Right metrics</button>
+            <button class="tag" type="button" data-highlight-p="4" aria-pressed="false">4. Iterate</button>
+            <button class="tag" type="button" data-highlight-p="5" aria-pressed="false">5. Never overwhelm</button>
+            <button class="tag" type="button" data-highlight-p="6" aria-pressed="false">6. User trust</button>
+          </div>
+        </div>
+        <nav class="toc" aria-label="Sections">
+          <a href="#why">Why I picked it</a>
+          <a href="#problem">The problem</a>
+          <a href="#what">What I did</a>
+          <a href="#example">Example: an ESG research agent</a>
+          <a href="#results">Results</a>
+        </nav>
+      </aside>
+
+      <article class="cs-main">
+        <section id="why" class="why reveal">
+          <h2><span class="kicker">01</span>Why I picked it</h2>
+          <p>It shows AI hands-on: I designed and built the setup flow and the agents myself.</p>
+        </section>
+
+        <section id="problem" class="problem reveal">
+          <h2><span class="kicker">02</span>The problem</h2>
+          <p>To build each agent, we needed to collect the right details from users and connect their data. Our users were non-technical experts who had to describe their workflow so we could build an agent. Setup started as me going back and forth with customers, then a long, generic form asking for every step's input and output. It was painful, and customers missed details, because <span class="hl">they didn't know what the agent needed to know</span>.</p>
+        </section>
+
+        <section id="what">
+          <h2 class="reveal"><span class="kicker">03</span>What I did</h2>
+          <ol class="stepper">
+            <li class="step reveal" id="what-matters" data-p="1">
+              <div>
+                <p><span class="step-lead">Found what decides whether an agent works:</span> task type, input type, grounding data, how fresh it needs to be, and guidelines and guardrails.</p>
+                <div class="tags"><button class="tag" type="button" data-highlight-p="1" aria-pressed="false">1. Problem behind the problem</button></div>
+              </div>
+            </li>
+            <li class="step reveal reveal-d1" id="step-by-step" data-p="5">
+              <div>
+                <p><span class="step-lead">Redesigned setup as a step-by-step flow,</span> with progressive disclosure, smart defaults and as few clicks as possible.</p>
+                <div class="tags"><button class="tag" type="button" data-highlight-p="5" aria-pressed="false">5. Never overwhelm</button></div>
+              </div>
+            </li>
+            <li class="step reveal reveal-d2" id="tailored" data-p="5">
+              <div>
+                <p><span class="step-lead">Tailored the questions</span> to the agent type (research, writing or Q&amp;A), with an LLM asking follow-ups and recommending guardrails for customers to confirm.</p>
+                <div class="tags"><button class="tag" type="button" data-highlight-p="5" aria-pressed="false">5. Never overwhelm</button></div>
+              </div>
+            </li>
+            <li class="step reveal reveal-d3" id="built-it" data-p="4">
+              <div>
+                <p><span class="step-lead">Built it myself</span> in HTML and JavaScript, feeding a first-pass agent on LangGraph. I dogfooded it, watched design partners use it, and fixed wherever they got stuck.</p>
+                <div class="tags"><button class="tag" type="button" data-highlight-p="4" aria-pressed="false">4. Iterate</button></div>
+              </div>
+            </li>
+          </ol>
+          <!-- TODO (from Notion): [Designs of the setup flow to add here] -->
+        </section>
+
+        <section id="example" class="panel reveal">
+          <h2><span class="kicker">04</span>Example: an ESG research agent</h2>
+          <p>An example of an agent built through this flow: for an ESG research firm, I built an agent that found ~500 companies' latest ESG reports and answered yes or no questions about them, with a citation for every answer.</p>
+          <ul>
+            <li>Agentic search found the reports daily, RAG retrieved from them, and Pydantic validated structured inputs and outputs.</li>
+            <li class="step" id="esg-unknown" data-p="6">It answered "Unknown" rather than guess.
+              <div class="tags"><button class="tag" type="button" data-highlight-p="6" aria-pressed="false">6. User trust</button></div>
+            </li>
+            <li class="step" id="esg-answer-key" data-p="3">Against an answer key from past human reports, it hit 100% precision and 90%+ recall.
+              <div class="tags"><button class="tag" type="button" data-highlight-p="3" aria-pressed="false">3. Right metrics</button></div>
+            </li>
+            <li class="step" id="esg-failures" data-p="4">Failures I fixed along the way: reports called suppliers "partners", so the agent missed them (fixed in the prompt), and the scraper sometimes missed the right report, so the agent wrote its own search queries through the Google Search API, with a human fallback.
+              <div class="tags"><button class="tag" type="button" data-highlight-p="4" aria-pressed="false">4. Iterate</button></div>
+            </li>
+            <li>It replaced three months of one person's work, with data updated daily instead of yearly.</li>
+          </ul>
+        </section>
+
+        <section id="results" class="results">
+          <h2 class="reveal"><span class="kicker">05</span>Results</h2>
+          <ul>
+            <li class="reveal">Time to first agent from <strong>21 to 5 working days</strong>.</li>
+            <li class="reveal">The right agent configured with the right data and guardrails, which let us set and meet high performance targets.</li>
+            <li class="reveal">That helped us grow from zero to <strong>12 contracts and $252K+</strong> in revenue, including five repeat B2B contracts.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      <nav class="next-case" aria-label="Back to the first case study">
+        <a class="next-link theme-exacare" href="exacare-auto-accept.html">
+          <span>
+            <span class="eyebrow"><span class="dot"></span>Back to case study 1 · ExaCare</span>
+            <h2>Auto-Accept: from decision support to decision automation</h2>
+          </span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <div class="highlight-bar" role="status" aria-hidden="true">
+    <span class="hb-text"></span>
+    <button type="button">Clear</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Kevin Fauzie</span>
+      <span><a href="../index.html#work">Work</a> · <a href="../index.html#how">How I work</a> · <a href="../index.html#contact">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>
