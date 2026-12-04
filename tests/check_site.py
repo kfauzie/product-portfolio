@@ -143,8 +143,7 @@ TRACE = [
     ("multiverse", "$2M to $20M", "revenue growth", "Revenue grew from ~$2M to $20M"),
     ("savvy", "21 to 5", "working days to first agent", "Time to first agent from 21 to 5 working days"),
     ("savvy", "$252K", "revenue", "12 contracts and $252K+ in revenue"),
-    # Kevin's feedback says "5 repeat customers"; the source says "five repeat B2B contracts". Flagged for him.
-    ("savvy", "5", "repeat customers", "five repeat B2B contracts"),
+    ("savvy", "5", "repeat B2B contracts", "five repeat B2B contracts"),
 ]
 print("Headline metrics and their source:")
 for page_key, num, label, source in TRACE:

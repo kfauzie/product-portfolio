@@ -33,9 +33,9 @@ Black, near-black surfaces, one line colour, white text, muted grey, and one ide
 - **Style sheet:** sentence case everywhere; "~" for approximate numbers, as in Notion; "x" for multiples; full stops on sentences, none on labels.
 
 ## Open points for Kevin
-1. **Savvy, "5 repeat customers":** your feedback says customers; the Notion page says "five repeat B2B contracts". The tile follows your feedback; confirm which is right.
-2. **Savvy, time to first agent:** your feedback said TBC, but the Notion page now says "21 to 5 working days", so the tile uses that.
-3. **Savvy, "$252K":** your feedback says $252K; the Notion page says "$252K+". The tile follows your feedback.
+1. **Savvy, time to first agent:** your feedback said TBC, but the Notion page now says "21 to 5 working days", so the tile uses that.
+2. **Settled:** Savvy's repeat metric reads "repeat B2B contracts", as in Notion.
+3. **Settled:** Savvy's revenue metric shows $252K; the Results text keeps Notion's "$252K+".
 4. **"[Designs of the setup flow to add here]":** kept as a hidden comment in `savvy.html`, not shown on the page, until the designs exist.
 5. **Contact:** the LinkedIn and email placeholders are still in `docs/index.html`.
 6. **Benchmarks:** the live sites couldn't be fetched from the build environment, so the patterns in `DESIGN.md` are from what those products are known to do, not from fresh screenshots.
