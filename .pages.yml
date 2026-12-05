@@ -43,6 +43,7 @@ content:
         type: object
         fields:
           - { name: title, label: Heading and button, type: string }
+          - { name: line, label: Line under the heading, type: string }
           - { name: linkedin_url, label: LinkedIn URL, type: string }
           - { name: linkedin_label, label: LinkedIn button text, type: string }
           - { name: email, label: Email, type: string }
