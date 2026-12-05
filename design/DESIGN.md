@@ -65,8 +65,8 @@ Live benchmark sites couldn't be fetched from the build environment, so the patt
 Each case study keeps one identity colour everywhere (tile glow, page accent, metric labels).
 
 ### Type
-- **Body:** Inter (variable, self-hosted), 17px, line height 1.65.
-- **Display:** Space Grotesk (variable, self-hosted) for the hero, headings and every headline number, with tabular figures.
+- **Body:** Geist (Google Fonts, 400 and 500) for text, buttons, links, nav, footer and the small uppercase labels.
+- **Display:** Fraunces (Google Fonts, 400 and 500, optical sizing) for the hero, headings, tile and principle headings, and every headline number.
 - Neither font has a "→" glyph, so arrows are a CSS icon (`.arrow`).
 
 ### Making each case study distinct

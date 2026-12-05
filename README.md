@@ -2,7 +2,7 @@
 
 Kevin's personal portfolio: a home page and three case studies (Multiverse, Savvy, ExaCare AI), hosted on GitHub Pages.
 
-The copy lives in small YAML data files, and Kevin edits it through **Pages CMS**, a free web editor that commits to this repo. GitHub Pages builds the site with Jekyll on every push. There's no framework and no JavaScript needed to read it; the fonts are self-hosted.
+The copy lives in small YAML data files, and Kevin edits it through **Pages CMS**, a free web editor that commits to this repo. GitHub Pages builds the site with Jekyll on every push. There's no framework and no JavaScript needed to read it; the fonts (Fraunces for headings, Geist for everything else) load from Google Fonts.
 
 ## Status and to-dos
 
@@ -51,7 +51,6 @@ docs/                          The Jekyll site that GitHub Pages builds
   case-studies/*.html          Three tiny files that pick the case study template and data file
   assets/css/site.css          All styling
   assets/js/site.js            Reveals, count-ups, the ExaCare timeline fill
-  assets/fonts/                Inter and Space Grotesk (variable, Latin subset), with their SIL OFL licences
   Gemfile                      Local preview only (github-pages gem)
 design/DESIGN.md               Screen specs, visual system, benchmarks
 design/REVIEW.md               Review notes, copy decisions and open points

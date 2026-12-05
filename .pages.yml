@@ -87,6 +87,7 @@ content:
         type: object
         fields:
           - { name: summary, label: One line, type: text }
+          - { name: role, label: Role under the company name (home page only), type: string }
       - name: facts
         label: Facts
         type: object

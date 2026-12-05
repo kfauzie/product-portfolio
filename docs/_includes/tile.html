@@ -1,9 +1,9 @@
 {%- comment -%} One case study tile, the same on the home page and under each case study.
-Params: cs (case study data), root ("" or "../"), delay (1-3, for the reveal) {%- endcomment -%}
+Params: cs (case study data), root ("" or "../"), delay (1-3, for the reveal), role (true on the home page: show the role under the company) {%- endcomment -%}
 {%- assign cs = include.cs -%}
 <li class="reveal reveal-d{{ include.delay }}">
   <a class="tile theme-{{ cs.theme }}" href="{{ include.root }}case-studies/{{ cs.page }}.html">
-    <span class="tile-top"><img class="logo" src="{{ include.root }}{{ cs.logo }}" alt="" width="40" height="40"><span class="tile-company">{{ cs.company }}</span></span>
+    <span class="tile-top"><img class="logo" src="{{ include.root }}{{ cs.logo }}" alt="" width="40" height="40"><span class="tile-name"><span class="tile-company">{{ cs.company }}</span>{% if include.role and cs.tile.role %}<span class="tile-role">{{ cs.tile.role }}</span>{% endif %}</span></span>
     <p class="tile-line">{{ cs.tile.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     <span class="cta">More <span class="arrow" aria-hidden="true"></span></span>
   </a>
