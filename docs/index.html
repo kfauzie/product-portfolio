@@ -28,7 +28,7 @@ root: ""
         <div class="os-card reveal">
           <div class="os-text">
             <h2 id="product-os-title">{{ os.title }}</h2>
-            <p>{{ os.body | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+            {{ os.body | markdownify }}
           </div>
           <ul class="os-links">
             <li><a class="btn btn-primary" href="{{ os.primary_url }}" target="_blank" rel="noopener noreferrer">{{ os.primary_label }}</a></li>

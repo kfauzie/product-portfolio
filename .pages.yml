@@ -33,7 +33,7 @@ content:
         type: object
         fields:
           - { name: title, label: Heading, type: string }
-          - { name: body, label: Text, type: text }
+          - { name: body, label: Text (leave an empty line between paragraphs), type: text }
           - { name: primary_label, label: First button text (dark), type: string }
           - { name: primary_url, label: First button link, type: string }
           - { name: secondary_label, label: Second button text (light), type: string }
