@@ -43,7 +43,7 @@ Applied from Kevin's Notion page "Main page feedback":
 
 ## Page feedback, round 2 (5 December 2026)
 Applied from Kevin's Notion page "Page feedback":
-- **Principles removed everywhere:** the How I work section, the nav link, the chips on every step and the highlighting.
+- **Principles back (Dec 2026) as "How I work"** on the home page, after the hero: five principles, each with a proof line and a "See how" link that opens the case study at that step and briefly highlights it. Still no chips on the case study pages. Earlier: **principles removed everywhere:** the How I work section, the nav link, the chips on every step and the highlighting.
 - **Header:** "Product Portfolio" replaces "KF Kevin Fauzie". The "Product portfolio" label above "Hi, I'm Kevin." and the "Case study 1 of 3" line are gone. Facts say "Year" instead of "When".
 - **ExaCare page rewritten** from Kevin's copy: company name above the headline "Built an AI product that skeptical users trust to act on their behalf for high-stakes activities"; metrics "precision in production", "less manual review time", "what ExaCare AI can charge customers"; an About section with "act" highlighted; a three-paragraph problem; five titled steps; new results. The hindsight note is gone, as in Kevin's version.
 - **Light edits to Kevin's ExaCare copy:** "ExaCare AI" used as the name throughout (his earlier correction); tenses made consistent; "an" added to the headline; one unfinished sentence completed from the Story bank ("so the team could focus on the failures that mattered most").

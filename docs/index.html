@@ -11,6 +11,23 @@ root: ""
           <p class="headline reveal reveal-d2">{% if home.hero.headline_strong != "" %}<strong>{{ home.hero.headline_strong }}</strong> {% endif %}{{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
         </div>
 
+        {%- assign hw = home.how_i_work %}
+        {%- if hw.items.size > 0 %}
+        <section class="how" id="how-i-work" aria-labelledby="how-title">
+          <h2 id="how-title" class="tiles-head eyebrow reveal">{{ hw.title }}</h2>
+          <ul class="principles">
+            {%- for p in hw.items %}
+            {%- assign pcs = site.data.case_studies[p.case] %}
+            <li class="principle reveal{% cycle '', ' reveal-d1', ' reveal-d2' %}">
+              <h3>{{ p.heading }}</h3>
+              <p>{{ p.proof }}</p>
+              <a class="principle-link" href="case-studies/{{ pcs.page }}.html#{{ p.step }}">{{ hw.link_label }}<span class="arrow" aria-hidden="true"></span><span class="sr-only">: {{ pcs.company }}</span></a>
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+
         <h2 class="tiles-head eyebrow reveal">Selected work</h2>
         <ul class="tiles" aria-label="Selected work">
           {%- for key in home.case_order %}

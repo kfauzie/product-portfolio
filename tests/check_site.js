@@ -79,7 +79,10 @@ async function settle(page) {
     if ((await page.$$(".tile img.logo")).length !== 3) fail("home: not every tile has a logo");
     const logosOk = await page.$$eval(".tile img.logo", (imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0));
     if (!logosOk) fail("home: a logo didn't load");
-    if ((await page.$$(".principle, .ev-step, .tag")).length) fail("home: principle elements still present");
+    // How I work: five principles, each linking straight to a case study step (the link check above confirms the step exists)
+    const plinks = await page.$$eval(".principle a", (as) => as.map((a) => a.getAttribute("href")));
+    if (plinks.length !== 5 || !plinks.every((h) => /^case-studies\/[^#]+\.html#[a-z-]+$/.test(h))) fail(`home: How I work should have 5 principles linking to case study steps, has ${JSON.stringify(plinks)}`);
+    if ((await page.$$(".ev-step, .tag")).length) fail("home: old principle chips still present");
     await page.click('.tile[href*="exacare"]');
     await page.waitForLoadState("networkidle");
     await page.locator(".metrics").scrollIntoViewIfNeeded();

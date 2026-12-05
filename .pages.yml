@@ -23,6 +23,21 @@ content:
           - { name: title, label: Big headline, type: string }
           - { name: headline_strong, label: Headline (bright part), type: text }
           - { name: headline_rest, label: Headline (grey part; wrap words in **double asterisks** to show them dark), type: text }
+      - name: how_i_work
+        label: How I work (after the hero)
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: link_label, label: Link text, type: string }
+          - name: items
+            label: Principles
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Principle, type: string }
+              - { name: proof, label: Proof line, type: text }
+              - { name: case, label: "Case study (exacare, multiverse or savvy)", type: string }
+              - { name: step, label: "Step id in that case study (e.g. make-the-call)", type: string }
       - name: case_order
         label: Case study order
         description: "File names in docs/_data/case_studies, without .yml: exacare, multiverse, savvy"
