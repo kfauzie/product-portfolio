@@ -11,7 +11,7 @@ The copy lives in small YAML data files, and Kevin edits it through **Pages CMS*
 | Site | Done. Both checks pass |
 | GitHub Pages | **Not switched on yet.** Settings → Pages → Deploy from a branch → `main`, `/docs` |
 | Pages CMS | **Not connected yet.** See "Editing the copy" |
-| Contact links | **Placeholders** in `docs/_data/home.yml` |
+| Contact links | Done (LinkedIn and email in `docs/_data/home.yml`) |
 | Savvy setup-flow designs | **Not added yet** |
 
 Design decisions and open points: `design/REVIEW.md`.
