@@ -24,7 +24,7 @@ metrics:
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
   - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare can charge customers }
 
-intro_heading: About
+intro_heading: What this shows
 why: >-
   I led a squad of ML engineers, full-stack engineers and a designer to build an AI
   product that sceptical, non-technical users trust to make high-stakes decisions on
