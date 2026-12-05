@@ -19,7 +19,7 @@ how_i_work:
       case: multiverse
       step: find-the-real-problem
     - heading: I start small, test systematically, then scale.
-      proof: At Savvy, we tested each hypothesis with clear criteria, from the problem to solution concepts to paid pilots, before going all in on the agent configuration platform.
+      proof: At Savvy, we tested each hypothesis with clear criteria, from the problem to solution concepts to paid pilots, then went all in on agent configuration and grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
     - heading: I focus on what matters, and measure it.
