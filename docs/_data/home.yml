@@ -5,7 +5,7 @@ hero:
   title: Hi, I'm Kevin.
   # Bold (**…**) words show in dark text; the rest is grey
   headline_strong: ""
-  headline_rest: "I combine 7 years of **strategic product management** experience with 3 years of **building AI products hands-on**, mostly in B2B, with a strong focus on both end users and buyers"
+  headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with a strong focus on both end users and buyers"
 
 # Order of the case studies on the home page and in the "Next" links
 case_order:
