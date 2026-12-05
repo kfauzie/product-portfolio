@@ -15,27 +15,27 @@ how_i_work:
   link_label: See how
   items:
     - heading: I find the real problem before solving it.
-      proof: At Multiverse, the top answer in the exit survey by far (“no time”) turned out to be an excuse. The real problems lie somewhere else.
+      proof: The top answer in the exit survey by far (“no time”) turned out to be an excuse. The real problems lie somewhere else.
       case: multiverse
       step: find-the-real-problem
     - heading: I start small, test systematically, then scale.
-      proof: At Savvy, we tested each hypothesis with clear criteria, from the problem to solution concepts to paid pilots, then went all in on agent configuration and grew it to $252K in revenue.
+      proof: We tested each hypothesis with clear criteria, from the problem to solution concepts to paid pilots, then went all in on agent configuration and grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
     - heading: I focus on what matters, and measure it.
-      proof: At ExaCare, I set a 99.9% precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
+      proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
     - heading: I make sure the work is worth it for the company.
-      proof: "At Multiverse, I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
+      proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I build it myself when it makes sense.
-      proof: At Savvy, I built the onboarding flow that collected every input needed to configure a first version of each agent, so we could build production-grade agents fast and at scale.
+      proof: I built the onboarding flow that collected every input needed to configure a first version of each agent, so we could build production-grade agents fast and at scale.
       case: savvy
       step: make-the-call
     - heading: I earn trust at every step.
-      proof: "At ExaCare, sceptical users trusted our AI with high-stakes decisions because we earned it step by step: evals on 1,000 past referrals, then shadow mode, then a launch with guardrails, with the AI’s reasoning shown at every step in the product."
+      proof: "Sceptical users trusted our AI with high-stakes decisions because we earned it step by step: evals on 1,000 past referrals, then shadow mode, then a launch with guardrails, with the AI’s reasoning shown at every step in the product."
       case: exacare
       step: earn-trust
 

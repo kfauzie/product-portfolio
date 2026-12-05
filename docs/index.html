@@ -34,7 +34,7 @@ root: ""
             <li class="principle theme-{{ pcs.theme }} reveal{% cycle '', ' reveal-d1', ' reveal-d2' %}">
               <h3>{{ p.heading }}</h3>
               <p>{{ p.proof }}</p>
-              <a class="principle-link" href="case-studies/{{ pcs.page }}.html#{{ p.step }}">{{ hw.link_label }}<span class="arrow" aria-hidden="true"></span><span class="sr-only">: {{ pcs.company }}</span></a>
+              <a class="principle-link" href="case-studies/{{ pcs.page }}.html#{{ p.step }}"><img class="principle-logo" src="{{ pcs.logo }}" alt="{{ pcs.page_title | default: pcs.company }}" width="16" height="16">{{ hw.link_label }}<span class="arrow" aria-hidden="true"></span></a>
             </li>
             {%- endfor %}
           </ul>
