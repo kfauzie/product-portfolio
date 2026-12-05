@@ -2,7 +2,7 @@ title: Kevin Fauzie · Product portfolio
 description: "Kevin Fauzie: 7 years of strategic product management and 3 years of building AI products hands-on. Three case studies and how I work."
 
 hero:
-  title: Hi, I'm Kevin
+  title: Hi, I’m Kevin
   # Bold (**…**) words show in dark text; the rest is grey
   headline_strong: ""
   headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with strong user and commercial instincts."
@@ -14,11 +14,11 @@ how_i_work:
   link_label: See how
   items:
     - heading: I find the real problem before solving it.
-      proof: 'At Multiverse, "no time" turned out to be an excuse. The real problems were irrelevant content, a long wait to apply skills, and insufficient manager support.'
+      proof: 'At Multiverse, “no time” turned out to be an excuse. The real problems were irrelevant content, a long wait to apply skills, and insufficient manager support.'
       case: multiverse
       step: find-the-real-problem
     - heading: I make sure the work is worth it for the company.
-      proof: "At Multiverse, I made a $10M commercial case that won senior leadership's backing to make retention my product's priority."
+      proof: "At Multiverse, I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I start small, test systematically, then scale.
@@ -34,7 +34,7 @@ how_i_work:
       case: exacare
       step: set-the-right-target
     - heading: I earn trust at every step.
-      proof: "At ExaCare, sceptical users trusted our AI with high-stakes decisions because we earned it step by step: evals on 1,000 past referrals, then shadow mode, then a launch with guardrails, with the AI's reasoning shown at every step in the product."
+      proof: "At ExaCare, sceptical users trusted our AI with high-stakes decisions because we earned it step by step: evals on 1,000 past referrals, then shadow mode, then a launch with guardrails, with the AI’s reasoning shown at every step in the product."
       case: exacare
       step: earn-trust
 
@@ -58,7 +58,7 @@ product_os:
 
 contact:
   title: Get in touch
-  line: "Want to talk product, AI, or any of the work above? I'd love to chat."
+  line: "Want to talk product, AI, or any of the work above? I’d love to chat."
   linkedin_url: https://www.linkedin.com/in/kevinardian/
   linkedin_label: LinkedIn
   email: kevin.a.fauzie@gmail.com

@@ -28,7 +28,7 @@ why: >-
 problem_style: plain
 problem: >-
   Growing up in rural Indonesia, the internet gave me access to resources that changed
-  my life's trajectory. That made me care about speeding up technology adoption among
+  my life’s trajectory. That made me care about speeding up technology adoption among
   those left behind, a mission I later found my co-founder shared.
 
 steps_layout: rail
@@ -37,11 +37,11 @@ steps:
   - id: discover
     lead: 1. Understand customer need.
     text: |-
-      To understand the needs of non-technical users in traditional organisations, I designed an interview guide, and my co-founder and I conducted the interviews. They wanted to learn and adopt AI and said they'd pay for it, but didn't know where to start.
+      To understand the needs of non-technical users in traditional organisations, I designed an interview guide, and my co-founder and I conducted the interviews. They wanted to learn and adopt AI and said they’d pay for it, but didn’t know where to start.
   - id: concepts
     lead: 2. Design solution concepts.
     text: |-
-      I then developed two product concepts: an applied AI upskilling platform, and an agent configuration platform for building AI agents on users' own use cases and data. Both tested well in follow-up interviews.
+      I then developed two product concepts: an applied AI upskilling platform, and an agent configuration platform for building AI agents on users’ own use cases and data. Both tested well in follow-up interviews.
   - id: decide-how-we-decide
     lead: 3. Decide how we decide.
     text: |-
@@ -51,9 +51,9 @@ steps:
     text: |-
       My co-founder and I chose agent configuration, which came out clearly ahead on all three:
 
-      - **Willingness to pay:** Customers saw agents as software, which they were used to buying, so were more willing to pay. Even upskilling customers ultimately just wanted to build an agent, which most teams needed only one person for, so we didn't get the extra seats per contract we'd expected.
+      - **Willingness to pay:** Customers saw agents as software, which they were used to buying, so were more willing to pay. Even upskilling customers ultimately just wanted to build an agent, which most teams needed only one person for, so we didn’t get the extra seats per contract we’d expected.
       - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, they wanted to save time and labour (for example, not hiring an intern) and get rid of tedious tasks.
-      - **Implementation ease:** We'd assumed agents would be harder to build, but they became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the inputs to configure each agent automatically.
+      - **Implementation ease:** We’d assumed agents would be harder to build, but they became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the inputs to configure each agent automatically.
   - id: sell-build
     lead: 5. Sell and build.
     text: |-

@@ -28,16 +28,16 @@ intro_heading: What this shows
 why: >-
   How I led a team to build an AI product that sceptical, non-technical users trust to
   make high-stakes decisions for them, and personally built an eval agent that raised
-  the team's velocity and performance.
+  the team’s velocity and performance.
 
 problem_heading: The Problem
 problem_style: plain
 problem: |-
-  Admissions officers in post-acute care facilities receive about 50 referrals a day from hospital partners. Each referral document typically runs over 100 pages, and reviewing them often isn't even their full-time job. They're overworked, with little time left for patient care.
+  Admissions officers in post-acute care facilities receive about 50 referrals a day from hospital partners. Each referral document typically runs over 100 pages, and reviewing them often isn’t even their full-time job. They’re overworked, with little time left for patient care.
 
-  There's also a revenue cost: our analysis showed hospitals are 40% more likely to send patients to facilities that accept a referral within 10 minutes.
+  There’s also a revenue cost: our analysis showed hospitals are 40% more likely to send patients to facilities that accept a referral within 10 minutes.
 
-  When I joined, ExaCare's AI already recommended whether to admit a patient, but it agreed with humans only 60% of the time.
+  When I joined, ExaCare’s AI already recommended whether to admit a patient, but it agreed with humans only 60% of the time.
 
 # rail = a numbered timeline. titled = each step has a title and its own paragraphs.
 steps_layout: rail
@@ -46,13 +46,13 @@ steps:
   - id: clean-data
     lead: Align the rules.
     text: |-
-      Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers' comments on referrals that passed every rule but were rejected.
+      Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers’ comments on referrals that passed every rule but were rejected.
   - id: set-the-right-target
     lead: Set the right target.
     text: |-
-      A wrong AI acceptance is costly: it disrupts a patient's life at an already vulnerable moment, damages our customers' relationships with the hospitals that supply their revenue, and erodes ExaCare's credibility. So I set a very high precision target: 99.9%.
+      A wrong AI acceptance is costly: it disrupts a patient’s life at an already vulnerable moment, damages our customers’ relationships with the hospitals that supply their revenue, and erodes ExaCare’s credibility. So I set a very high precision target: 99.9%.
 
-      This meant trading off some recall (how much we automated). I chose NOT to cover insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could focus on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also customers' most desirable referrals, where fast acceptance mattered most for winning the patient; humans could still accept the rest in the end-of-day review.
+      This meant trading off some recall (how much we automated). I chose NOT to cover insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could focus on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also customers’ most desirable referrals, where fast acceptance mattered most for winning the patient; humans could still accept the rest in the end-of-day review.
 
       Before confirming targets with pilot customers, I checked feasibility with our lead ML engineer. 99.9% precision was feasible because most rule checks were deterministic or could be screened conservatively. 82% of sampled accepted referrals would still have been auto-accepted under conservative screening, so I set recall at 75% to allow for sampling variation.
   - id: evals
