@@ -3,8 +3,9 @@ description: "Kevin Fauzie: 7 years of strategic product management and 3 years 
 
 hero:
   title: Hi, I'm Kevin.
-  headline_strong: I combine 7 years of strategic product management with 3 years of building AI products hands-on,
-  headline_rest: mostly in B2B, with a strong focus on both end users and buyers
+  # Bold (**…**) words show in dark text; the rest is grey
+  headline_strong: ""
+  headline_rest: "I combine 7 years of **strategic product management** experience with 3 years of **building AI products hands-on**, mostly in B2B, with a strong focus on both end users and buyers"
 
 # Order of the case studies on the home page and in the "Next" links
 case_order:
@@ -14,9 +15,11 @@ case_order:
 
 # Section after the case studies
 product_os:
-  title: My product operating system
+  title: My operating system
   body: |-
-    I run my product workflow, from specs to designs and prototypes, through Claude Code, using custom skills I built on my product principles and refined on real use cases. It connects to Slack, Notion, Figma, Linear and GitHub through MCPs to pull in company, customer and product context.
+    I run my product workflow, from specs to designs and prototypes, through Claude Code, using custom skills I built on my product principles and refined on real use cases.
+
+    It connects to Slack, Notion, Figma, Linear and GitHub through MCPs to pull in company, customer and product context.
   primary_label: See skills on GitHub
   primary_url: https://github.com/kfauzie/product-workflow/blob/main/README.md
   secondary_label: See product demo
@@ -26,5 +29,5 @@ contact:
   title: Get in touch
   line: "Want to talk product, AI or any of the work above? I'd love to hear from you."
   linkedin_url: https://www.linkedin.com/in/kevinardian/
-  linkedin_label: "LinkedIn: kevinardian"
+  linkedin_label: LinkedIn
   email: kevin.a.fauzie@gmail.com
