@@ -55,6 +55,13 @@ Applied from Kevin's Notion page "Page feedback":
 ## Kevin's copy restored (5 December 2026)
 Kevin asked for his copy to be used exactly as written, and never trimmed unless he asks. The ExaCare page now uses his "Page feedback" text and his step 2 word for word. Every trim made for the word budget is undone, on all three pages and in the labels ("All case studies", "Next case study", the section links). The 1,500-word budget is now a warning in `tests/check_site.py`, not a failure; the pages total 1,766 words. Two exceptions, both names rather than wording: the page title and metric label use "ExaCare AI", following Kevin's earlier correction, while his prose keeps "ExaCare" as he wrote it; and "act" is highlighted, as his notes asked.
 
+## Layout redesign (5 December 2026)
+Kevin found the fonts too big and the horizontal space unused. Changes, modelled on how company sites present customer stories (live benchmark sites can't be fetched from the build environment, so this follows the known pattern, not fresh screenshots):
+- **Wider page** (80rem) and a smaller type scale throughout: home greeting 4.25rem max (was 8.5rem), body 16px.
+- **Home:** split hero (greeting left, intro right), so the "Case studies" tiles sit on the first screen; compact tiles; contact as one horizontal band.
+- **Case study pages:** logo and company above the headline, company facts beside it (no longer in a side column), a slimmer metrics band, then each section as a row: heading on the left (sticky while you read), content on the right at a readable width. Results sit side by side. The side-column section links are gone; the left-column headings do that job. The "Next" link shows the next company's logo and name.
+- **Copy:** ExaCare step 2 updated to Kevin's latest text, word for word; "act" in About became "decide", shown in the accent colour.
+
 ## Open points for Kevin
 1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
 2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.

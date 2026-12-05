@@ -25,7 +25,7 @@ metrics:
 intro_heading: About
 why: >-
   Where I led a squad of ML engineers, full-stack engineers, and a designer to build an
-  AI product that skeptical non-technical users trust to **act** on their behalf for
+  AI product that skeptical non-technical users trust to *decide* on their behalf for
   high-stakes activities, also where I personally built an eval agent that raised my
   team's velocity and performance
 
@@ -48,11 +48,11 @@ steps:
   - id: targets
     lead: Set the right target.
     text: |-
-      A wrong acceptance made by AI is very costly: it disrupts a patient's life in an already vulnerable moment, damages our customers' relationships with the hospitals, which are their source of revenue, and damages ExaCare's credibility with our customers. So I set a really high target for precision (99.9%).
+      A wrong AI acceptance is very costly: it disrupts a patient's life at an already vulnerable moment, damages our customers' relationships with the hospitals that are their source of revenue, and damages ExaCare's credibility with customers. So I set a really high precision target (99.9%).
 
-      This means some trade-off in recall (how much we automated). I made the decision to NOT focus on insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could concentrate on more common cases which made up most of the referrals, and then concentrate on cases without yellow and red flags among them. This makes sense for our customers because they are also the most desirable referrals, where faster acceptance mattered most for winning the patient, and the rest can still be accepted by humans in the end-of-day review.
+      This meant trading off some recall (how much we automated). I decided NOT to focus on insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could concentrate on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also our customers' most desirable referrals, where faster acceptance mattered most for winning the patient, and humans could still accept the rest in the end-of-day review.
 
-      I checked the feasibility of meeting the targets with our lead ML engineer before confirming them with pilot customers: 99.9% precision was deemed feasible as most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still have been auto-accepted even with a conservative screening approach, so I set recall to be 75% to account for sampling variation.
+      Before confirming the targets with pilot customers, I checked feasibility with our lead ML engineer: 99.9% precision was feasible because most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still have been auto-accepted under conservative screening, so I set recall at 75% to account for sampling variation.
   - id: evals
     lead: Build the eval
     text: |-

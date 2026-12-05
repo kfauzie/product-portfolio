@@ -6,9 +6,12 @@ root: ""
   <main>
     <section class="hero" id="work" aria-labelledby="hero-title">
       <div class="container">
-        <h1 id="hero-title" class="reveal reveal-d1">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
-        <p class="headline reveal reveal-d2"><strong>{{ home.hero.headline_strong }}</strong> {{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        <div class="hero-grid">
+          <h1 id="hero-title" class="reveal reveal-d1">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+          <p class="headline reveal reveal-d2"><strong>{{ home.hero.headline_strong }}</strong> {{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        </div>
 
+        <h2 class="tiles-head eyebrow reveal">Case studies</h2>
         <ul class="tiles" aria-label="Case studies">
           {%- for key in home.case_order %}
           {%- assign cs = site.data.case_studies[key] %}
@@ -27,8 +30,10 @@ root: ""
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-card reveal">
-          <span class="eyebrow">Contact</span>
-          <h2 id="contact-title" style="margin-top:1rem">{{ home.contact.title }}</h2>
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title">{{ home.contact.title }}</h2>
+          </div>
           <ul class="contact-links">
             <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}">{{ home.contact.linkedin_label }}</a></li>
             <li><a class="btn btn-ghost" href="mailto:{{ home.contact.email }}">Email: {{ home.contact.email }}</a></li>

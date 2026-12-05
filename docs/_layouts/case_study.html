@@ -16,12 +16,21 @@ layout: default
         <div class="crumbs reveal">
           <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>All case studies</a>
         </div>
-        {%- if cs.headline and cs.headline != "" %}
-        <p class="cs-company reveal reveal-d1"><span class="dot"></span>{{ cs.company }}</p>
-        <h1 class="reveal reveal-d1">{{ cs.headline }}</h1>
-        {%- else %}
-        <h1 class="reveal reveal-d1"><span class="lead-name">{{ cs.title_lead }}</span> {{ cs.title_rest }}</h1>
-        {%- endif %}
+        <div class="cs-hero-grid">
+          <div class="cs-hero-text">
+            <p class="cs-company reveal reveal-d1"><img class="logo" src="../{{ cs.logo }}" alt="" width="32" height="32">{{ cs.company }}</p>
+            {%- if cs.headline and cs.headline != "" %}
+            <h1 class="reveal reveal-d1">{{ cs.headline }}</h1>
+            {%- else %}
+            <h1 class="reveal reveal-d1"><span class="lead-name">{{ cs.title_lead }}</span> {{ cs.title_rest }}</h1>
+            {%- endif %}
+          </div>
+          <dl class="facts reveal reveal-d2" aria-label="About this case study">
+            <div><dt>Company</dt><dd>{{ cs.facts.company }}</dd></div>
+            <div><dt>Role</dt><dd>{{ cs.facts.role }}</dd></div>
+            <div><dt>Year</dt><dd>{{ cs.facts.when }}</dd></div>
+          </dl>
+        </div>
 
         <ul class="metrics" aria-label="Key results">
           {%- for m in cs.metrics %}
@@ -31,37 +40,20 @@ layout: default
       </div>
     </section>
 
-    <div class="container cs-body">
-      <aside class="cs-aside" aria-label="About this case study">
-        <dl class="facts">
-          <div><dt>Company</dt><dd>{{ cs.facts.company }}</dd></div>
-          <div><dt>Role</dt><dd>{{ cs.facts.role }}</dd></div>
-          <div><dt>Year</dt><dd>{{ cs.facts.when }}</dd></div>
-        </dl>
-        <nav class="toc" aria-label="Sections">
-          <a href="#why">{{ intro_heading }}</a>
-          <a href="#problem">The problem</a>
-          <a href="#what">What I did</a>
-          {%- if has_example %}
-          <a href="#example">{{ cs.example.title }}</a>
-          {%- endif %}
-          <a href="#results">Results</a>
-        </nav>
-      </aside>
+    <article class="container cs-main">
+      <section id="why" class="cs-section why reveal">
+        <h2><span class="kicker" aria-hidden="true">01</span>{{ intro_heading }}</h2>
+        <div class="cs-section-body">{{ cs.why | markdownify }}</div>
+      </section>
 
-      <article class="cs-main">
-        <section id="why" class="why reveal">
-          <h2><span class="kicker" aria-hidden="true">01</span>{{ intro_heading }}</h2>
-          {{ cs.why | markdownify }}
-        </section>
+      <section id="problem" class="cs-section {% if cs.problem_style == 'statement' %}statement{% else %}problem{% endif %} reveal">
+        <h2><span class="kicker" aria-hidden="true">02</span>The problem</h2>
+        <div class="cs-section-body">{{ cs.problem | markdownify }}</div>
+      </section>
 
-        <section id="problem" class="{% if cs.problem_style == 'statement' %}statement{% else %}problem{% endif %} reveal">
-          <h2><span class="kicker" aria-hidden="true">02</span>The problem</h2>
-          {{ cs.problem | markdownify }}
-        </section>
-
-        <section id="what">
-          <h2 class="reveal"><span class="kicker" aria-hidden="true">03</span>What I did</h2>
+      <section id="what" class="cs-section">
+        <h2 class="reveal"><span class="kicker" aria-hidden="true">03</span>What I did</h2>
+        <div class="cs-section-body">
           <ol class="{{ cs.steps_layout }}{% if cs.steps_style == 'titled' %} titled{% endif %}">
             {%- for s in cs.steps %}
             {%- if cs.steps_style == 'titled' %}
@@ -78,28 +70,32 @@ layout: default
             </li>
             {%- endfor %}
           </ol>
-        </section>
+        </div>
+      </section>
 
-        {%- assign n = 4 -%}
-        {%- if has_example %}
+      {%- assign n = 4 -%}
+      {%- if has_example %}
 
-        <section id="example" class="panel reveal">
-          <h2><span class="kicker" aria-hidden="true">04</span>{{ cs.example.title }}</h2>
+      <section id="example" class="cs-section example reveal">
+        <h2><span class="kicker" aria-hidden="true">04</span>{{ cs.example.title }}</h2>
+        <div class="cs-section-body panel">
           {{ cs.example.intro | markdownify }}
           <ul>
             {%- for it in cs.example.items %}
             <li id="{{ it.id }}">{{ it.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
             {%- endfor %}
           </ul>
-        </section>
-        {%- assign n = 5 -%}
-        {%- endif %}
+        </div>
+      </section>
+      {%- assign n = 5 -%}
+      {%- endif %}
 
-        <section id="results" class="results">
-          <h2 class="reveal"><span class="kicker" aria-hidden="true">0{{ n }}</span>Results</h2>
+      <section id="results" class="cs-section results">
+        <h2 class="reveal"><span class="kicker" aria-hidden="true">0{{ n }}</span>Results</h2>
+        <div class="cs-section-body">
           <ul>
             {%- for r in cs.results %}
-            <li class="reveal">{{ r | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+            <li class="reveal{% cycle '', ' reveal-d1', ' reveal-d2' %}">{{ r | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
             {%- endfor %}
           </ul>
           {%- if cs.hindsight != "" %}
@@ -107,16 +103,18 @@ layout: default
             {{ cs.hindsight | markdownify }}
           </div>
           {%- endif %}
-        </section>
-      </article>
-    </div>
+        </div>
+      </section>
+    </article>
 
     <div class="container">
       <nav class="next-case" aria-label="Next case study">
         <a class="next-link theme-{{ nx.theme }}" href="{{ nx.page }}.html">
-          <span>
-            <span class="eyebrow"><span class="dot"></span>{% if next_i == 0 %}Back to the first case study{% else %}Next case study{% endif %}</span>
-            <h2>{{ nx.company }}</h2>
+          <span class="next-who"><img class="logo" src="../{{ nx.logo }}" alt="" width="40" height="40">
+            <span>
+              <span class="eyebrow">{% if next_i == 0 %}Back to the first case study{% else %}Next case study{% endif %}</span>
+              <span class="next-title">{{ nx.company }}</span>
+            </span>
           </span>
           <span class="arrow" aria-hidden="true"></span>
         </a>

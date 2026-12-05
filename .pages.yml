@@ -78,7 +78,7 @@ content:
           - { name: suffix, label: Suffix, type: string }
           - { name: label, label: Label, type: string }
       - { name: intro_heading, label: First section heading, type: string, description: "For example: About, or Why I picked it" }
-      - { name: why, label: First section text, type: text, description: "**Bold** words are highlighted. Leave a blank line between paragraphs." }
+      - { name: why, label: First section text, type: text, description: "*Single asterisks* show words in the accent colour. Leave a blank line between paragraphs." }
       - name: problem_style
         label: Problem style
         type: select
