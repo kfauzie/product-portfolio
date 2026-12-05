@@ -28,7 +28,7 @@ why: >-
 
 problem_style: plain
 problem: >-
-  Every agent depends on details only the customer knows, and on connecting their data.
+  Every agent depends on details only the customer knows, and on their data.
   Our users were non-technical experts. Setup was me going back and forth with them, then
   a long, generic form asking for every step's input and output. They still missed
   details, because **they didn't know what the agent needed to know**.
@@ -65,8 +65,8 @@ example:
   items:
     - id: esg-search
       text: >-
-        Agentic search found the reports daily, keeping costs low and data fresh; RAG
-        retrieved from them and Pydantic validated inputs and outputs.
+        Agentic search found the reports daily, keeping costs low and data fresh; RAG and
+        Pydantic handled retrieval and validation.
     - id: esg-unknown
       text: It answered "Unknown" rather than guess.
     - id: esg-answer-key
@@ -81,7 +81,7 @@ example:
 
 results:
   - "Time to first agent from **21 to 5 working days**."
-  - "The right data and guardrails from day one, so we set high performance targets and met them."
+  - "The right data and guardrails from day one, so we set and met high performance targets."
   - "From zero to **12 contracts and $252K** in revenue from seven customers, including Hachette and Class Technologies. Five were repeat enterprise contracts."
 
 hindsight: ""

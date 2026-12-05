@@ -34,6 +34,10 @@ def norm(s):
 
 
 def words(el):
+    # Decorative parts (aria-hidden, like the section numbers) aren't counted
+    el = BeautifulSoup(str(el), "html.parser")
+    for d in el.select('[aria-hidden="true"]'):
+        d.decompose()
     return len(re.findall(r"\S+", el.get_text(" ")))
 
 
@@ -87,7 +91,7 @@ for k in CASES:
 
 # ---------- 4. Word budget ----------
 total = 0
-print("\nWords on the case study pages (everything in the page body, labels included):")
+print("\nWords on the case study pages (everything read in the page body, labels included; decorative numbers excluded):")
 for k in CASES:
     n = words(soup[k].find("main"))
     total += n

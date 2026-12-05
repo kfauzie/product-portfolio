@@ -13,7 +13,7 @@ tile:
   summary: Built AI that skeptical users trust to act on their behalf
 
 facts:
-  company: A well-funded Series A startup ($36.5M raised) with an AI-powered admissions platform for post-acute care facilities.
+  company: Well-funded Series A ($36.5M raised) with an AI admissions platform for post-acute care facilities.
   role: AI Product Lead, leading a squad working on its most critical AI product
   when: "2026"
 
@@ -24,15 +24,15 @@ metrics:
 
 intro_heading: About
 why: >-
-  Where I led a squad of ML engineers, full-stack engineers and a designer to build an AI
-  product that skeptical, non-technical users trust to **act** on their behalf, and
-  personally built an eval agent that raised my team's velocity and performance.
+  Where I led a squad of ML engineers, full-stack engineers and a designer to build AI
+  that users trust to **act** for them, and personally built an eval agent that raised
+  my team's velocity and performance.
 
 problem_style: plain
 problem: |-
   Admissions officers receive about 50 referrals a day from hospital partners, each typically over 100 pages, often on top of their main job. They're overworked and short of time for patient care.
 
-  Revenue is at stake too: hospitals are 40% more likely to give the patient to a facility that accepts within 10 minutes.
+  Hospitals are also 40% more likely to give the patient to a facility that accepts within 10 minutes.
 
   When I joined, ExaCare AI already had an AI that recommended admission decisions, but it agreed with humans only 60% of the time.
 
@@ -43,27 +43,27 @@ steps:
   - id: clean-data
     lead: Cleaned the data
     text: |-
-      The AI decided on rules that facilities set, but those rules didn't always match how officers actually decided. With SQL and Claude, I analysed both ways: rules often broken by admitted patients, to remove or tweak, and rules to add, from officers' comments on referrals that passed every rule but were rejected.
+      The AI decided on rules that facilities set, but those rules didn't always match how officers decided. With SQL and Claude, I checked both ways: rules admitted patients often broke, to remove or tweak, and rules to add, from officers' comments on rejected referrals that passed every rule.
   - id: targets
     lead: Set the right target
     text: |-
-      A wrong acceptance is very costly: it disrupts a patient's life at a vulnerable moment, damages our customers' relationships with the hospitals that send them patients, and costs us their trust. So I set a very high precision target: 99.9%.
+      A wrong acceptance made by AI is very costly: it disrupts a patient's life in an already vulnerable moment, damages our customers' relationships with the hospitals, which are their source of revenue, and damages ExaCare's credibility with our customers. So I set a really high target for precision (99.9%).
 
-      The trade-off was recall, how much we automated. But 75% recall, on straightforward cases with common insurance plans and no red or yellow flags, still covered the most valuable referrals. I chose *not* to cover plans outside the top 5 or edge cases like incomplete referrals, so the team could focus on the failures that mattered most.
+      This means some trade-off in recall (how much we automated). I made the decision to *not* focus on insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could concentrate on more common cases which made up most of the referrals, and then concentrate on cases without yellow and red flags among them. This makes sense for our customers because they are also the most desirable referrals, where faster acceptance mattered most for winning the patient, and the rest can still be accepted by humans in the end-of-day review.
 
-      Before confirming with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still be auto-accepted.
+      I checked the feasibility of meeting the targets with our lead ML engineer before confirming them with pilot customers: 99.9% precision was deemed feasible as most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still have been auto-accepted even with a conservative screening approach, so I set recall to be 75% to account for sampling variation.
   - id: evals
     lead: Built the eval
     text: |-
-      I benchmarked the agent on 1,000 past referrals across five pilot facilities. To speed up feedback, I used Claude Code to build an internal agent that compared human and AI decisions with SQL, diagnosed the root cause of each wrong one from the agent log, human comments and referral, and drafted Linear tickets for the highest-impact issues. We reran it after every major release.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and used Claude Code to build an internal agent that compared human and AI decisions, diagnosed each wrong one from the agent log, human comments and referral, and drafted Linear tickets for the highest-impact issues. We reran it after every major release.
   - id: shadow
     lead: Earned trust with shadow mode
     text: |-
-      Once we hit the targets, I proposed and led a shadow mode phase: the AI ran alongside humans without acting. It surfaced failures missing from the eval set, like false sex offender registry matches for common names, and gave customers the confidence to go live.
+      Once we hit the targets, I proposed and led a shadow mode phase, with the AI deciding alongside humans without acting. It caught failures the eval set missed, like false sex offender registry matches for common names, and gave customers the confidence to go live.
   - id: guardrails
     lead: Launched with guardrails
     text: |-
-      I designed the guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch, tripped automatically if 5 of the last 50 acceptances were reversed, and humans reviewed every decision at the end of the day.
+      I designed the guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch, tripped automatically if 5 of the last 50 acceptances were reversed.
 
 example:
   title: ""
