@@ -5,7 +5,7 @@ hero:
   title: Hi, I'm Kevin.
   # Bold (**…**) words show in dark text; the rest is grey
   headline_strong: ""
-  headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with a strong focus on both end users and buyers"
+  headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with strong user and commercial instincts."
 
 # "How I work": after the hero, before Selected work. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
