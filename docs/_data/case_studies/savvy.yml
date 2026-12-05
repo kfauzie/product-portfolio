@@ -20,7 +20,7 @@ metrics:
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
   - { before: "", prefix: "", value: "12", suffix: "", label: B2B contracts }
 
-intro_heading: Why this case?
+intro_heading: What this shows
 why: >-
   A true zero to one: we started with only a mission, not even a defined problem
   space. I found what to build and grew it to $252K in revenue.

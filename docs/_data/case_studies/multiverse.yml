@@ -21,7 +21,7 @@ metrics:
   - { before: "", prefix: "~$", value: "9.5", suffix: "M", label: revenue }
   - { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue growth }
 
-intro_heading: Why I picked it
+intro_heading: What this shows
 why: >-
   The obvious answer was wrong: how I find the real problem, test fixes and win priority
   with a commercial case.
