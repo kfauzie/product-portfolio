@@ -2,7 +2,7 @@
 
 Kevin's personal portfolio: a home page and three case studies (Multiverse, Savvy, ExaCare AI), hosted on GitHub Pages.
 
-The copy lives in small YAML data files, and Kevin edits it through **Pages CMS**, a free web editor that commits to this repo. GitHub Pages builds the site with Jekyll on every push. There's no framework and no JavaScript needed to read it; the fonts (Fraunces for headings, Geist for everything else) load from Google Fonts.
+The copy lives in small YAML data files, and Kevin edits it through **Pages CMS**, a free web editor that commits to this repo. GitHub Pages builds the site with Jekyll on every push. There's no framework and no JavaScript needed to read it; the fonts (Space Grotesk for headings, Geist for everything else) load from Google Fonts.
 
 ## Status and to-dos
 
