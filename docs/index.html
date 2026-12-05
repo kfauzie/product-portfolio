@@ -1,67 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kevin Fauzie · Product portfolio</title>
-  <meta name="description" content="Kevin Fauzie: an engineer by training and a PM for 10 years. Three case studies and how I work.">
-  <meta property="og:title" content="Kevin Fauzie · Product portfolio">
-  <meta property="og:description" content="An engineer by training and a PM for 10 years. Three case studies and how I work.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5f5f7'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23000'%3EKF%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html" aria-label="Kevin Fauzie, home"><span class="brand-mark" aria-hidden="true">KF</span>Kevin Fauzie</a>
-      <nav class="nav" aria-label="Main">
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#how">How I work</a>
-        <a class="btn btn-primary" href="#contact">Get in touch</a>
-      </nav>
-    </div>
-  </header>
-
+---
+layout: default
+root: ""
+---
+{%- assign home = site.data.home -%}
   <main>
     <section class="hero" id="work" aria-labelledby="hero-title">
       <div class="container">
-        <span class="eyebrow reveal">Product portfolio</span>
-        <h1 id="hero-title" class="reveal reveal-d1">Hi, I'm Kevin.</h1>
-        <p class="headline reveal reveal-d2"><strong>An engineer by training and a PM for 10 years.</strong> I've worked mostly for B2B companies, but most of my work has been on users:</p>
+        <span class="eyebrow reveal">{{ home.hero.eyebrow }}</span>
+        <h1 id="hero-title" class="reveal reveal-d1">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+        <p class="headline reveal reveal-d2"><strong>{{ home.hero.headline_strong }}</strong> {{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
 
         <ul class="tiles" aria-label="Case studies">
-          <li class="reveal reveal-d1">
-            <a class="tile theme-exacare" href="case-studies/exacare-auto-accept.html">
-              <span class="tile-top"><span class="eyebrow"><span class="dot"></span>ExaCare</span><span>2026</span></span>
-              <span class="tile-metric"><span class="num"><span data-count="99.7" data-decimals="1">99.7</span>%</span><span class="label">precision</span></span>
-              <h3>From decision support to decision automation</h3>
-              <p class="summary">Building an AI product that skeptical users trust to act on their behalf in production</p>
+          {%- for key in home.case_order %}
+          {%- assign cs = site.data.case_studies[key] %}
+          <li class="reveal reveal-d{{ forloop.index }}">
+            <a class="tile theme-{{ cs.theme }}" href="case-studies/{{ cs.page }}.html">
+              <span class="tile-top"><span class="eyebrow"><span class="dot"></span>{{ cs.company }}</span><span>{{ cs.facts.when }}</span></span>
+              <span class="tile-metric">{% include metric.html m=cs.tile.metric %}</span>
+              <h3>{{ cs.tile.title }}</h3>
+              <p class="summary">{{ cs.tile.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
               <span class="cta">Read the case study <span class="arrow" aria-hidden="true"></span></span>
             </a>
           </li>
-          <li class="reveal reveal-d2">
-            <a class="tile theme-multiverse" href="case-studies/multiverse-business-analytics.html">
-              <span class="tile-top"><span class="eyebrow"><span class="dot"></span>Multiverse</span><span>2024</span></span>
-              <span class="tile-metric"><span class="num long">$2M <span class="arrow" aria-label="to" role="img"></span> $<span data-count="20">20</span>M</span><span class="label">revenue growth</span></span>
-              <h3>Fixing learner retention through discovery</h3>
-              <p class="summary">Lifting average monthly user retention to 97%, contributing ~$10M in revenue</p>
-              <span class="cta">Read the case study <span class="arrow" aria-hidden="true"></span></span>
-            </a>
-          </li>
-          <li class="reveal reveal-d3">
-            <a class="tile theme-savvy" href="case-studies/savvy.html">
-              <span class="tile-top"><span class="eyebrow"><span class="dot"></span>Savvy</span><span>2024 to 2025</span></span>
-              <span class="tile-metric"><span class="num">21 <span class="arrow" aria-label="to" role="img"></span> <span data-count="5">5</span></span><span class="label">working days to first agent</span></span>
-              <h3>Building AI agents hands-on, from setup to production</h3>
-              <p class="summary">Improving user onboarding for an agent configuration platform</p>
-              <span class="cta">Read the case study <span class="arrow" aria-hidden="true"></span></span>
-            </a>
-          </li>
+          {%- endfor %}
         </ul>
       </div>
     </section>
@@ -69,19 +30,22 @@
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Principles</span>
-          <h2 id="how-title">How I work</h2>
-          <p>The tags in each highlight show which principle each step reflects. Select a principle to see those steps.</p>
+          <span class="eyebrow">{{ home.how_i_work.eyebrow }}</span>
+          <h2 id="how-title">{{ home.how_i_work.title }}</h2>
+          <p>{{ home.how_i_work.intro }}</p>
         </div>
 
         <div class="how-grid">
           <ol class="principles reveal" aria-label="Principles">
-            <li><button class="principle" type="button" data-p="1" aria-pressed="true"><span class="p-num">1</span><span class="p-text">Know my users very well, find the problem behind the problem.</span><span class="p-count">3 steps</span></button></li>
-            <li><button class="principle" type="button" data-p="2" aria-pressed="false"><span class="p-num">2</span><span class="p-text">Balance what's good for the users, what's commercially attractive for my company, and implementation effort.</span><span class="p-count">2 steps</span></button></li>
-            <li><button class="principle" type="button" data-p="3" aria-pressed="false"><span class="p-num">3</span><span class="p-text">Set the right metrics: primary and secondary based on user and company value; guardrails based on what can potentially go wrong.</span><span class="p-count">4 steps</span></button></li>
-            <li><button class="principle" type="button" data-p="4" aria-pressed="false"><span class="p-num">4</span><span class="p-text">Start from the smallest version that delivers value, then iterate from there.</span><span class="p-count">4 steps</span></button></li>
-            <li><button class="principle" type="button" data-p="5" aria-pressed="false"><span class="p-num">5</span><span class="p-text">Never overwhelm users, take them step by step.</span><span class="p-count">2 steps</span></button></li>
-            <li><button class="principle" type="button" data-p="6" aria-pressed="false"><span class="p-num">6</span><span class="p-text">Build user trust: assume you always need to win users over.</span><span class="p-count">3 steps</span></button></li>
+            {%- for pr in home.principles %}
+            {%- assign n = forloop.index %}
+            {%- assign count = 0 %}
+            {%- for key in home.case_order %}{% assign cs = site.data.case_studies[key] %}
+              {%- for s in cs.steps %}{% if s.principles contains n %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+              {%- if cs.example %}{% for s in cs.example.items %}{% if s.principles contains n %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{% endif %}
+            {%- endfor %}
+            <li><button class="principle" type="button" data-p="{{ n }}" aria-pressed="{% if n == 1 %}true{% else %}false{% endif %}"><span class="p-num">{{ n }}</span><span class="p-text">{{ pr.text }}</span><span class="p-count">{{ count }} {% if count == 1 %}step{% else %}steps{% endif %}</span></button></li>
+            {%- endfor %}
           </ol>
 
           <div class="evidence reveal reveal-d1" aria-live="polite">
@@ -89,43 +53,28 @@
               <h3>Where it shows</h3>
               <span class="status">All tagged steps</span>
             </div>
+            {%- for key in home.case_order %}
+            {%- assign cs = site.data.case_studies[key] %}
 
-            <div class="ev-group theme-exacare">
-              <span class="eyebrow"><span class="dot"></span>ExaCare · Auto-Accept</span>
+            <div class="ev-group theme-{{ cs.theme }}">
+              <span class="eyebrow"><span class="dot"></span>{{ cs.company }} · {{ cs.evidence_label }}</span>
               <ul class="ev-list">
-                <li><a class="ev-step" data-p="1" href="case-studies/exacare-auto-accept.html?p=1#baseline">Cleaned the baseline first <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="3" href="case-studies/exacare-auto-accept.html?p=3#targets">Set targets on precision and recall, not agreement <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="4" href="case-studies/exacare-auto-accept.html?p=4#evals">Owned the eval strategy <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="6" href="case-studies/exacare-auto-accept.html?p=6#shadow">Ran two weeks of shadow mode <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="3 6" href="case-studies/exacare-auto-accept.html?p=3#guardrails">Launched with guardrails <span class="arrow" aria-hidden="true"></span></a></li>
+                {%- for s in cs.steps %}{% if s.principles.size > 0 %}
+                {%- assign len = s.lead.size | minus: 1 %}{% assign last = s.lead | slice: -1 %}
+                {%- if last == ":" or last == "." or last == "," %}{% assign label = s.lead | slice: 0, len %}{% else %}{% assign label = s.lead %}{% endif %}
+                <li><a class="ev-step" data-p="{{ s.principles | join: ' ' }}" href="case-studies/{{ cs.page }}.html?p={{ s.principles[0] }}#{{ s.id }}">{{ label | markdownify | remove: "<p>" | remove: "</p>" | strip }} <span class="arrow" aria-hidden="true"></span></a></li>
+                {%- endif %}{% endfor %}
               </ul>
+              {%- if cs.example and cs.example.title != "" %}
+              <p class="ev-sub">{{ cs.example.title }}</p>
+              <ul class="ev-list">
+                {%- for s in cs.example.items %}{% if s.principles.size > 0 %}
+                <li><a class="ev-step" data-p="{{ s.principles | join: ' ' }}" href="case-studies/{{ cs.page }}.html?p={{ s.principles[0] }}#{{ s.id }}">{{ s.label | markdownify | remove: "<p>" | remove: "</p>" | strip }} <span class="arrow" aria-hidden="true"></span></a></li>
+                {%- endif %}{% endfor %}
+              </ul>
+              {%- endif %}
             </div>
-
-            <div class="ev-group theme-multiverse">
-              <span class="eyebrow"><span class="dot"></span>Multiverse · Business Analytics</span>
-              <ul class="ev-list">
-                <li><a class="ev-step" data-p="1" href="case-studies/multiverse-business-analytics.html?p=1#no-time">Found the problem behind "no time" <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="2" href="case-studies/multiverse-business-analytics.html?p=2#commercial-case">Built the commercial case <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="2 4" href="case-studies/multiverse-business-analytics.html?p=2#sequencing">Sequenced by impact and effort <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="3" href="case-studies/multiverse-business-analytics.html?p=3#ab-tests">A/B tested each fix <span class="arrow" aria-hidden="true"></span></a></li>
-              </ul>
-            </div>
-
-            <div class="ev-group theme-savvy">
-              <span class="eyebrow"><span class="dot"></span>Savvy · Setup flow and agents</span>
-              <ul class="ev-list">
-                <li><a class="ev-step" data-p="1" href="case-studies/savvy.html?p=1#what-matters">Found what decides whether an agent works <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="5" href="case-studies/savvy.html?p=5#step-by-step">Redesigned setup as a step-by-step flow <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="5" href="case-studies/savvy.html?p=5#tailored">Tailored the questions <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="4" href="case-studies/savvy.html?p=4#built-it">Built it myself <span class="arrow" aria-hidden="true"></span></a></li>
-              </ul>
-              <p class="ev-sub">Example: an ESG research agent</p>
-              <ul class="ev-list">
-                <li><a class="ev-step" data-p="6" href="case-studies/savvy.html?p=6#esg-unknown">It answered "Unknown" rather than guess <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="3" href="case-studies/savvy.html?p=3#esg-answer-key">Against an answer key from past human reports, it hit 100% precision and 90%+ recall <span class="arrow" aria-hidden="true"></span></a></li>
-                <li><a class="ev-step" data-p="4" href="case-studies/savvy.html?p=4#esg-failures">Failures I fixed along the way <span class="arrow" aria-hidden="true"></span></a></li>
-              </ul>
-            </div>
+            {%- endfor %}
           </div>
         </div>
       </div>
@@ -135,24 +84,12 @@
       <div class="container">
         <div class="contact-card reveal">
           <span class="eyebrow">Contact</span>
-          <h2 id="contact-title" style="margin-top:1rem">Get in touch</h2>
-          <!-- TODO: replace both placeholders with your LinkedIn URL and email -->
+          <h2 id="contact-title" style="margin-top:1rem">{{ home.contact.title }}</h2>
           <ul class="contact-links">
-            <li><a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn: YOUR-PROFILE</a></li>
-            <li><a class="btn btn-ghost" href="mailto:you@example.com">Email: you@example.com</a></li>
+            <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}">{{ home.contact.linkedin_label }}</a></li>
+            <li><a class="btn btn-ghost" href="mailto:{{ home.contact.email }}">Email: {{ home.contact.email }}</a></li>
           </ul>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <span>© 2026 Kevin Fauzie</span>
-      <span><a href="#work">Work</a> · <a href="#how">How I work</a> · <a href="#contact">Contact</a></span>
-    </div>
-  </footer>
-
-  <script src="assets/js/site.js" defer></script>
-</body>
-</html>

@@ -27,15 +27,14 @@ Black, near-black surfaces, one line colour, white text, muted grey, and one ide
 - Number and "%" had a gap: fixed.
 
 ## Copy
-- **Every word of case study and intro copy is from the Notion page**, checked word for word. The only changes: "I'm Kevin, an engineer by training…" becomes the hero "Hi, I'm Kevin." plus "An engineer by training…"; the intro bullets lose their "(Company)" suffix because the tile names the company; and the section headings get a number above them.
-- **Removed in review:** three section subheadings I had written ("Recommending wasn't enough" and two others). They were new claims.
-- **Interface copy I wrote** (labels only, no claims): "Product portfolio", "Read the case study", "Get in touch", "Where it shows", "Select a principle to see those steps.", "Highlight a principle", "Highlighting … · n steps", "Clear", "Case study 1 of 3", "All case studies", "Next", "Back to case study 1".
-- **Style sheet:** sentence case everywhere; "~" for approximate numbers, as in Notion; "x" for multiples; full stops on sentences, none on labels.
+- **Source of truth:** the site's data files (`docs/_data/`), edited through Pages CMS. The Notion portfolio page is no longer the master copy.
+- **Edit of 5 December 2026:** the copy was rewritten for clarity, story and impact, keeping every fact, the structure and the tags; details were filled from Kevin's Story bank in Notion. The draft, with a source for each new detail, is the Notion page "Product portfolio: copy edit for review".
+- **Decisions applied** (Kevin asked for them without further approval): Multiverse value ~$9.5M a year (Story bank figure); Multiverse dates 2022 to 2024; Hachette and Class Technologies named; $252K everywhere; the duplicate principle chips removed from each case study's side column; principle 4's chip unified as "4. Start small, then iterate" (Notion had two names for it).
+- **Word budget:** the three case study pages must stay under 1,500 words, labels included. Measured at 1,476 after the edit; `tests/check_site.py` fails above 1,500.
+- **Interface copy** (labels only, no claims): "Product portfolio", "Read the case study", "Get in touch", "Where it shows", "Case study 1 of 3", "All case studies", "Next", "Back to case study 1", "Highlighting … · n steps", "Clear".
+- **Style sheet:** sentence case everywhere; "~" for approximate numbers; "x" for multiples; full stops on sentences, none on labels; no em dashes.
 
 ## Open points for Kevin
-1. **Savvy, time to first agent:** your feedback said TBC, but the Notion page now says "21 to 5 working days", so the tile uses that.
-2. **Settled:** Savvy's repeat metric reads "repeat B2B contracts", as in Notion.
-3. **Settled:** Savvy's revenue metric shows $252K; the Results text keeps Notion's "$252K+".
-4. **"[Designs of the setup flow to add here]":** kept as a hidden comment in `savvy.html`, not shown on the page, until the designs exist.
-5. **Contact:** the LinkedIn and email placeholders are still in `docs/index.html`.
-6. **Benchmarks:** the live sites couldn't be fetched from the build environment, so the patterns in `DESIGN.md` are from what those products are known to do, not from fresh screenshots.
+1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
+2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.
+3. **Benchmarks:** the live sites couldn't be fetched from the build environment, so the patterns in `DESIGN.md` are from what those products are known to do, not from fresh screenshots.

@@ -2,7 +2,7 @@
 
 Kevin's personal portfolio: a home page and three case studies (ExaCare, Multiverse, Savvy), hosted on GitHub Pages.
 
-It's a static site: plain HTML, one CSS file and one small script. There's no framework, no build step and no dependencies at runtime. The fonts are self-hosted.
+The copy lives in small YAML data files, and Kevin edits it through **Pages CMS**, a free web editor that commits to this repo. GitHub Pages builds the site with Jekyll on every push. There's no framework and no JavaScript needed to read it; the fonts are self-hosted.
 
 ## Status and to-dos
 
@@ -10,142 +10,127 @@ It's a static site: plain HTML, one CSS file and one small script. There's no fr
 |---|---|
 | Site | Done. Both checks pass |
 | GitHub Pages | **Not switched on yet.** Settings → Pages → Deploy from a branch → `main`, `/docs` |
-| Contact links | **Placeholders.** Search `docs/index.html` for `TODO` |
-| Savvy setup-flow designs | **Not added yet.** Notion has a placeholder; it's kept as a hidden comment in `docs/case-studies/savvy.html` |
+| Pages CMS | **Not connected yet.** See "Editing the copy" |
+| Contact links | **Placeholders** in `docs/_data/home.yml` |
+| Savvy setup-flow designs | **Not added yet** |
 
-Open design points and decisions are in `design/REVIEW.md`.
+Design decisions and open points: `design/REVIEW.md`.
+
+## Editing the copy (Pages CMS)
+
+**One-time setup (Kevin):**
+1. Go to https://app.pagescms.org and sign in with GitHub.
+2. When asked, install the Pages CMS GitHub App on **only** `kfauzie/product-portfolio`.
+3. Open the repository and the `main` branch. The forms come from `.pages.yml`: Home page, and one per case study.
+
+**Who can edit:** only GitHub accounts with write access to this repository can sign in and save; today that's Kevin alone. Anyone else can't change the site.
+
+**Editing:** change a field, click **Save**. Pages CMS commits to `main`, and the live site updates in a minute or two. Wrap words in `**double asterisks**` to bold them; in "The problem", bold words get the accent highlight.
 
 ## Rules for the content
 
-These come from Kevin and are enforced by `tests/check_site.py`:
-
-1. **Notion is the source of truth.** Every word of case study and intro copy comes from Kevin's Notion portfolio page, copied into `content/notion-source.md`. Use it word for word: don't rewrite, cut or add claims.
-2. **Allowed changes only:**
-   - "I'm Kevin, …" becomes the hero "Hi, I'm Kevin." plus the headline.
-   - The intro bullets drop their "(Company)" suffix, because each tile names its company.
-   - Section headings get a number above them.
-   - Interface labels such as "Read the case study" and "Get in touch" are ours, and must not make claims.
-3. **Keep it company-neutral.** The site must work for any job application: no mention of a specific employer being applied to. The check fails on "n8n".
-4. **Three headline metrics per case study**, chosen by Kevin, with short labels and no explanations. Each one must trace to a sentence in the source; the `TRACE` table in `tests/check_site.py` records which.
+1. **The site is the master copy.** The data files in `docs/_data/` are the source of truth. (Earlier, Kevin's Notion portfolio page was; it's no longer kept in sync.)
+2. **No invented claims.** Every number and detail comes from Kevin. New details come from his Story bank in Notion.
+3. **Keep it company-neutral:** no mention of a specific employer being applied to. The check fails on "n8n".
+4. **Three headline metrics per case study,** short labels, no explanations. Each number must also appear in that page's story; the check enforces it.
+5. **Word budget:** the three case study pages together stay under **1,500 words**, counting everything a visitor reads in the page body (labels and chips included, header and footer excluded). The check fails above that.
 
 ## Layout
 
 ```
-docs/                          The site (GitHub Pages serves this folder)
-  index.html                   Home: hero, three case study tiles, How I work, Contact
-  case-studies/
-    exacare-auto-accept.html
-    multiverse-business-analytics.html
-    savvy.html
+.pages.yml                     Pages CMS forms (one per data file)
+docs/                          The Jekyll site that GitHub Pages builds
+  _config.yml                  Jekyll settings (no theme, kramdown)
+  _data/home.yml               Home page copy, principles, case study order, contact
+  _data/case_studies/*.yml     One file per case study: facts, metrics, sections, steps, tags
+  _layouts/default.html        Page shell: <head>, header, footer
+  _layouts/case_study.html     The case study template
+  _includes/metric.html        One headline number
+  _includes/tags.html          The principle chips under a step
+  index.html                   Home page template
+  case-studies/*.html          Three tiny files that pick the case study template and data file
   assets/css/site.css          All styling
   assets/js/site.js            Reveals, count-ups, principle highlighting
   assets/fonts/                Inter and Space Grotesk (variable, Latin subset), with their SIL OFL licences
-  .nojekyll                    Serve files as they are
-content/notion-source.md       Copy of the Notion page: the source for every word on the site
-design/DESIGN.md               Screen specs, visual system, benchmarks, why each case study looks different
-design/REVIEW.md               Design review notes and open points
-design/screenshots/            Desktop and phone screenshots, regenerated by the browser check
-tests/check_site.py            Content check (see "Checks")
-tests/check_site.js            Browser check (see "Checks")
+  Gemfile                      Local preview only (github-pages gem)
+design/DESIGN.md               Screen specs, visual system, benchmarks
+design/REVIEW.md               Review notes, copy decisions and open points
+design/screenshots/            Desktop and phone screenshots from the last browser check
+tests/check_site.py            Builds the site and runs the content checks
+tests/check_site.js            Browser check on the built site
 ```
 
 ## How it works
 
-### Page structure
-Every page has the same header, footer and `<head>` (fonts preloaded, `site.css`, then `site.js` deferred). These are copied into each file, because there's no templating. If you change one, change all four.
-
-Each case study page has the same skeleton:
-- a hero with the title and the `.metrics` strip
-- a two-column `.cs-body`: a side column (`.cs-aside`) with the facts, the principle filter and the section links, and the story column (`.cs-main`)
-- a link to the next case study
-
-**The case study colour** comes from a class on `<body>`: `theme-exacare` (green), `theme-multiverse` (amber) or `theme-savvy` (violet). It sets `--accent`, which every accent on the page uses. The home page tiles use the same classes.
-
-**"What I did" takes a different form on each page,** on purpose (see `design/DESIGN.md`):
-- ExaCare: `.rail`, a timeline that fills as you scroll
-- Multiverse: `.cards`
-- Savvy: `.stepper`, plus a `.panel` for the ESG example
+### Data to pages
+- `index.html` and `_layouts/case_study.html` read `site.data.home` and `site.data.case_studies.<name>`.
+- Each case study page is a three-line file: `layout: case_study`, `case: savvy` and `root: "../"`. The `root` value makes every link relative, so the site works at any address.
+- Text fields go through Jekyll's `markdownify`, so `**bold**` works and quotes become typographic.
+- **Order:** `case_order` in `home.yml` sets the tile order, the "Case study 1 of 3" numbers and the "Next" links.
+- **Look:** `theme` sets the colour (`exacare` green, `multiverse` amber, `savvy` violet). `steps_layout` sets how "What I did" looks: `rail` (a timeline that fills on scroll), `cards` or `stepper`. `problem_style: statement` shows the problem as a large statement.
+- **Example section:** shows only when `example.title` isn't empty (used by Savvy).
 
 ### Principle highlighting
-Six principles are listed on the home page. Each step in a case study is tagged with the principles it shows.
-
-On a case study page:
-- A tagged step is `class="step"`, with an `id` and `data-p="3 6"`: the principle numbers, separated by spaces.
-- Its chips are `<button class="tag" data-highlight-p="3">3. Right metrics</button>`. The chip text is the Notion tag text, word for word.
-- The side column's `.filter` holds one chip per principle used on that page.
-- Clicking a chip, or opening the page with `?p=3`, highlights those steps, dims the rest and shows the bar at the bottom. `Esc` or **Clear** removes it.
-
-On the home page:
-- Each `.principle` button has `data-p="N"`, and shows a count (`.p-count`).
-- "Where it shows" lists every tagged step as `<a class="ev-step" data-p="…" href="case-studies/…html?p=N#step-id">`.
-- Selecting a principle highlights its steps and points their links at that principle.
-
-**Keep in sync when a tag changes:** the step's `data-p` and chips, the page's `.filter` chips, the home page's `.ev-step` entry, and the `.p-count` on the home page. The content check fails if any of these disagree with `content/notion-source.md`.
+- Principles and their chip names live in `home.yml`. A principle's number is its position in that list.
+- Each step has `principles: [3, 6]`. The template turns that into `data-p="3 6"` and the chips under the step.
+- The home page's "Where it shows" list, its counts and its links are generated from those tags, so they can't drift. A step's link label is its bold lead-in; an example point uses its `label` field.
+- On a case study page, clicking a chip, or opening it with `?p=3`, highlights those steps and shows the bar at the bottom. `Esc` or **Clear** removes it.
+- A step's `id` is its link target. Keep it when you edit a step, and keep it unique on the page.
 
 ### Numbers and motion
-- **Count-ups:** a headline number is `<span data-count="99.7" data-decimals="1">99.7</span>`. The HTML holds the real value, and the script counts up to it once on screen. Without JavaScript the real value shows.
-- **Reveals:** `.reveal` fades a block in on scroll (`.reveal-d1` to `.reveal-d3` add a delay).
-- **Reduced motion:** every animation is off for people who set "reduce motion" on their device.
-- **Without JavaScript:** everything still shows and every link works. A one-line script in each page's `<head>` adds a `js` class to `<html>`, and only `.js` styles hide anything before it animates in.
-
-### The arrow icon
-The fonts' Latin subset has no "→" glyph, so arrows are `<span class="arrow"></span>`, drawn with a CSS mask in the current text colour.
-- **In a number:** use `role="img" aria-label="to"`, so screen readers read "21 to 5".
-- **Decorative:** use `aria-hidden="true"`.
-- **Long numbers:** give the number the `long` class (for example `<span class="num long">`) so it fits its column.
+- **Headline numbers:** each one is `before`, `prefix`, `value`, `suffix` and `label`. A number with a `before` is shown as "before → value" in a slightly smaller size.
+- **Count-ups:** the value counts up once on screen; the HTML always holds the real value.
+- **Reveals:** `.reveal` fades blocks in on scroll.
+- **Reduced motion:** every animation is off for people who set "reduce motion".
+- **Without JavaScript:** everything shows and every link works. Only `.js` styles hide anything before it animates in.
+- **The arrow icon:** the fonts have no "→" glyph, so arrows are `<span class="arrow">`, a CSS mask in the text colour. In a number it's read as "to" by screen readers.
 
 ### Browser support
-The site uses `color-mix()` and CSS masks: current Chrome, Edge, Firefox, and Safari 16.2 or later. In older browsers the accent tints may not show; nothing breaks.
+The site uses `color-mix()` and CSS masks: current Chrome, Edge, Firefox, and Safari 16.2 or later. Older browsers lose the accent tints; nothing breaks.
 
 ## Common changes
 
-**Update copy after Kevin edits Notion**
-1. Fetch the Notion page and paste its content into `content/notion-source.md`, keeping the comment at the top.
-2. Edit the matching HTML.
-3. Run both checks. The content check names every line that no longer matches.
-
-**Add or change a step**
-1. Add it to `content/notion-source.md` first.
-2. Copy an existing step in the same page's list (rail, card, stepper or panel item), with a new unique `id`.
-3. If it has tags, update everything listed under "Keep in sync".
-
-**Change a headline metric**
-1. Edit the `.metrics` list on the case study page. On the home page, the tile shows one metric per case study.
-2. Update the `TRACE` table in `tests/check_site.py` with the sentence the number comes from.
-
-**Add a fourth case study**
-1. Copy a case study page, and set the case study number, the `theme-*` class, the "next" link and the previous page's "next" link.
-2. Add a `theme-*` colour in `site.css`.
-3. Add a tile to `.tiles` (the grid has three columns, so decide how a fourth wraps).
-4. Add its steps to "Where it shows".
-5. Add the page to `PAGES` in both checks and to `SECTION_PAGE` in `tests/check_site.py`.
+| Change | How |
+|---|---|
+| Edit copy | Pages CMS. Then run the checks if you're working locally |
+| Add or remove a step | In the case study's "What I did" list. Give it a new unique `id`. Tag it with principle numbers, or leave the list empty |
+| Rename a principle chip | `tag` in `home.yml`. Every chip and the home page update |
+| Change a headline metric | In the case study's "Key results". The number must also appear in the story |
+| Add a fourth case study | 1. Copy a data file in `docs/_data/case_studies/` and set `page`, `theme`, ids and copy<br>2. Add `docs/case-studies/<page>.html` (copy one of the three)<br>3. Add its name to `case_order` and a `theme-*` colour in `site.css`<br>4. Add a file entry in `.pages.yml` (`fields: *case_fields`) and the name to `CASES` in `tests/check_site.py`<br>5. Check how the 3-column tile grid wraps a fourth tile, and the word budget |
 
 ## Preview locally
 
 ```bash
-cd docs && python3 -m http.server 8000
+cd docs && bundle install
 ```
 
-Then open http://localhost:8000. Opening the files directly also works, except that the browser may block the fonts.
+```bash
+LANG=C.UTF-8 bundle exec jekyll serve
+```
+
+Then open http://localhost:4000.
 
 ## Checks
 
-Run both before every push.
+Run both before pushing a code change. Edits made through Pages CMS skip them, so after a big copy change, run them locally.
 
 ```bash
-pip install beautifulsoup4
+pip install beautifulsoup4 pyyaml
 ```
 
 ```bash
 python3 tests/check_site.py
 ```
 
-The content check confirms that:
-- every source line appears word for word
-- the tags on every step match Notion
-- the home page links point to real steps with the right principles, and the counts are right
-- every metric traces to a source sentence
-- no "n8n" appears anywhere
+This builds the site into `_build/` with the same Jekyll as GitHub Pages, then checks:
+- every section is present, with exactly 3 headline metrics
+- each headline number also appears in that page's story
+- the chips match each step's principles, and the home page links and counts are right
+- no duplicate ids
+- the three case study pages are under 1,500 words, with the count for each page printed
+- no "n8n" anywhere
+
+It also warns while the contact placeholders remain.
 
 ```bash
 npm i -D playwright && npx playwright install chromium
@@ -155,20 +140,18 @@ npm i -D playwright && npx playwright install chromium
 node tests/check_site.js
 ```
 
-The browser check serves `docs/` on port 8765 and checks, at desktop and phone widths:
-- HTTP status, links and anchors
-- that both fonts load
-- no console errors
+This serves `_build/` and checks, at desktop and phone widths:
+- links, fonts and console errors
 - no sideways scrolling
-- the principle interactions on both pages
+- the principle interactions
 
-It then rewrites `design/screenshots/`. Commit those only when the design changes, to keep the repo small.
+It then rewrites `design/screenshots/`. Commit those only when the design changes.
 
 ## Deploy
 
-GitHub Pages serves `docs/` from `main`. Each push to `main` redeploys, usually within a minute or two.
+GitHub Pages builds `docs/` with Jekyll on every push to `main`, including Pages CMS saves.
 
-- Set up once: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs` → Save**.
+- Set up once: **Settings → Pages → Deploy from a branch → `main` / `/docs` → Save**.
 - Live URL: https://kfauzie.github.io/product-portfolio/
-- On a free plan, Pages needs the repository to be public.
-- All links are relative, so the site also works on a custom domain (**Settings → Pages → Custom domain**).
+- Pages needs the repository to be public on a free plan.
+- To use a custom domain: **Settings → Pages → Custom domain**.

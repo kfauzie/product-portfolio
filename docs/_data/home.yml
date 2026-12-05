@@ -1,0 +1,41 @@
+title: Kevin Fauzie · Product portfolio
+description: "Kevin Fauzie: an engineer by training and a PM for 10 years, the last three in AI. Three case studies and how I work."
+
+hero:
+  eyebrow: Product portfolio
+  title: Hi, I'm Kevin.
+  headline_strong: An engineer by training and a PM for 10 years, the last three in AI.
+  headline_rest: "I've worked mostly in B2B, from large companies to startups, and my best work has always been for the people using the product:"
+
+# Order of the case studies on the home page and in the "Next" links
+case_order:
+  - exacare
+  - multiverse
+  - savvy
+
+how_i_work:
+  eyebrow: Principles
+  title: How I work
+  intro: Each step in the case studies is tagged with the principle it shows. Select a principle to see those steps.
+
+# Number = position in this list. "tag" is the short name on the chips.
+principles:
+  - text: Know users deeply, and find the problem behind the problem.
+    tag: Problem behind the problem
+  - text: Balance user value, commercial value and implementation effort.
+    tag: Balance
+  - text: "Set the right metrics: primary and secondary metrics from user and company value, and guardrails for what could go wrong."
+    tag: Right metrics
+  - text: Start with the smallest version that delivers value, then iterate.
+    tag: Start small, then iterate
+  - text: "Never overwhelm users: take them one step at a time."
+    tag: Never overwhelm
+  - text: "Earn trust: assume users have to be won over, every time."
+    tag: User trust
+
+contact:
+  title: Get in touch
+  # TODO: replace both placeholders
+  linkedin_url: https://www.linkedin.com/in/YOUR-PROFILE
+  linkedin_label: "LinkedIn: YOUR-PROFILE"
+  email: you@example.com

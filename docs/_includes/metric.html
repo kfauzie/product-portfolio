@@ -1,0 +1,4 @@
+{%- comment -%} One headline number. Params: m (before, prefix, value, suffix, label) {%- endcomment -%}
+{%- assign m = include.m -%}
+{%- assign decimals = 0 -%}{%- if m.value contains "." -%}{%- assign decimals = m.value | split: "." | last | size -%}{%- endif -%}
+<span class="num{% if m.before != "" %} long{% endif %}">{% if m.before != "" %}{{ m.before }}<span class="arrow" role="img" aria-label="to"></span>{% endif %}{{ m.prefix }}<span data-count="{{ m.value }}" data-decimals="{{ decimals }}">{{ m.value }}</span>{{ m.suffix }}</span><span class="label">{{ m.label }}</span>

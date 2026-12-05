@@ -1,174 +1,139 @@
 """Content checks for the portfolio site.
 
-1. Every paragraph, bullet and heading in content/notion-source.md appears word for word on its page.
-2. Every principle tag on a case study step matches the tags in the Notion source, and no step is tagged that isn't.
-3. The home page's "Where it shows" list links to the right step, with the right principles, and covers every tagged step.
-4. Every headline metric traces to a sentence in the source.
-5. Nothing n8n-specific is left.
+Builds the site with Jekyll (as GitHub Pages does) into _build/, then checks:
+1. Each case study has a title, facts, exactly 3 headline metrics and every section.
+2. Each headline number also appears in that page's story, so no metric stands without its source sentence.
+3. Every principle chip matches its step's principles and the names in docs/_data/home.yml.
+4. The home page's "Where it shows" links point to real steps, with the right principles and counts.
+5. The three case study pages stay under the word budget (everything a visitor reads, labels included).
+6. Nothing n8n-specific is left.
 
-Run from the repo root: python3 tests/check_site.py
+Run from the repo root: python3 tests/check_site.py   (add --no-build to check an existing _build/)
 """
+import os
 import re
+import subprocess
 import sys
-import html
 from pathlib import Path
+
+import yaml
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-PAGES = {
-    "home": DOCS / "index.html",
-    "exacare": DOCS / "case-studies/exacare-auto-accept.html",
-    "multiverse": DOCS / "case-studies/multiverse-business-analytics.html",
-    "savvy": DOCS / "case-studies/savvy.html",
-}
-SECTION_PAGE = {"1": "exacare", "2": "multiverse", "3": "savvy"}
+BUILD = ROOT / "_build"
+WORD_BUDGET = 1500
+CASES = ["exacare", "multiverse", "savvy"]
 
-failures = []
-
-
-def fail(msg):
-    failures.append(msg)
+failures, warnings = [], []
+fail = failures.append
+warn = warnings.append
 
 
 def norm(s):
-    s = re.sub(r"<[^>]+>", " ", s)
-    s = html.unescape(s).replace("\\", "")
-    s = s.replace("’", "'").replace("“", '"').replace("”", '"')
-    s = re.sub(r"\s+", " ", s).strip()
-    # get_text(" ") puts a space before punctuation that follows an inline element
-    return re.sub(r" ([,.;:!?)])", r"\1", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
-soups = {k: BeautifulSoup(p.read_text(), "html.parser") for k, p in PAGES.items()}
-raw = {k: p.read_text() for k, p in PAGES.items()}
-text = {k: norm(s.get_text(" ")) for k, s in soups.items()}
+def words(el):
+    return len(re.findall(r"\S+", el.get_text(" ")))
 
-# ---------- 1. Source text appears word for word ----------
-src_lines = (ROOT / "content/notion-source.md").read_text().splitlines()
-page = "home"
-tagged_steps = []  # (page, text without tags, [principle numbers], [tag labels])
-checked = 0
-for line in src_lines:
-    line = line.strip()
-    if not line or line == "---" or line.startswith("<!--") or line.endswith("-->") or line.startswith("Re-paste") or line.startswith("The single source"):
-        continue
-    m = re.match(r"^## (\d)\. (.*)$", line)
-    if m:
-        page = SECTION_PAGE[m.group(1)]
-        want = norm(m.group(2))
-    elif line.startswith("#"):
-        want = norm(line.lstrip("# "))
-    elif line.startswith("\\[") and "Designs of the setup flow" in line:
-        if "Designs of the setup flow to add here" not in raw[page]:
-            fail("Savvy: the 'Designs of the setup flow' placeholder is missing (kept as an HTML comment)")
-        checked += 1
-        continue
-    else:
-        body = re.sub(r"^(- |\d\. )", "", line)
-        tags = re.findall(r"<i>→ (.*?)</i>", body)
-        body = re.sub(r"\s*<i>→ .*?</i>", "", body)
-        want = norm(body)
-        want = re.sub(r"^(Company|Role|When): ", "", want)
-        # The one reworded line: "I'm Kevin," becomes the hero's "Hi, I'm Kevin." plus this headline
-        if want.startswith("I'm Kevin, an engineer"):
-            want = "An engineer by training and a PM for 10 years." + want.split("10 years.", 1)[1]
-        # Intro bullets: the company name moves to the tile's label
-        want = re.sub(r" \((Multiverse|Savvy|ExaCare)\)$", "", want)
-        if tags:
-            labels = [t.strip() for t in ", ".join(tags).split(", ")]
-            nums = sorted(l.split(".")[0] for l in labels)
-            tagged_steps.append((page, want, nums, labels))
-    checked += 1
-    if want not in text[page]:
-        fail(f"{page}: missing text: {want[:90]}")
 
-# ---------- 2. Tags on case study steps match the source ----------
-found_steps = 0
-for page_key in ("exacare", "multiverse", "savvy"):
-    for el in soups[page_key].select(".step[data-p]"):
-        found_steps += 1
-        el_text = norm(" ".join(t for t in el.find_all(string=True) if not t.find_parent(class_="tags")))
-        match = [s for s in tagged_steps if s[0] == page_key and s[1] == el_text]
-        if not match:
-            fail(f"{page_key}: step #{el.get('id')} is tagged but has no tagged source line")
-            continue
-        _, _, nums, labels = match[0]
-        if sorted(el["data-p"].split()) != nums:
-            fail(f"{page_key}: step #{el.get('id')} data-p={el['data-p']} but source says {nums}")
-        chip_labels = [norm(b.get_text()) for b in el.select(".tags .tag")]
-        if chip_labels != labels:
-            fail(f"{page_key}: step #{el.get('id')} chips {chip_labels} but source says {labels}")
-if found_steps != len(tagged_steps):
-    fail(f"{len(tagged_steps)} tagged steps in the source, {found_steps} on the pages")
+if "--no-build" not in sys.argv:
+    r = subprocess.run(["bundle", "exec", "jekyll", "build", "-s", str(DOCS), "-d", str(BUILD), "--quiet"],
+                       cwd=DOCS, capture_output=True, text=True, env={**os.environ, "LANG": "C.UTF-8"})
+    if r.returncode != 0:
+        print(r.stdout, r.stderr)
+        sys.exit("Jekyll build failed")
 
-# ---------- 3. Home page principle links ----------
-href_page = {
-    "case-studies/exacare-auto-accept.html": "exacare",
-    "case-studies/multiverse-business-analytics.html": "multiverse",
-    "case-studies/savvy.html": "savvy",
-}
-ev = soups["home"].select(".ev-step")
+home_data = yaml.safe_load((DOCS / "_data/home.yml").read_text())
+tags = {i + 1: p["tag"] for i, p in enumerate(home_data["principles"])}
+data = {k: yaml.safe_load((DOCS / f"_data/case_studies/{k}.yml").read_text()) for k in CASES}
+soup = {k: BeautifulSoup((BUILD / f"case-studies/{data[k]['page']}.html").read_text(), "html.parser") for k in CASES}
+home = BeautifulSoup((BUILD / "index.html").read_text(), "html.parser")
+
+# ---------- 1 and 2. Structure and metrics ----------
+print("Headline metrics:")
+for k in CASES:
+    s = soup[k]
+    if not s.h1 or not norm(s.h1.get_text()):
+        fail(f"{k}: no title")
+    dds = [norm(d.get_text()) for d in s.select(".facts dd")]
+    if len(dds) != 3 or not all(dds):
+        fail(f"{k}: facts should be Company, Role and When, all filled in")
+    for sid in ["why", "problem", "what", "results"]:
+        if not s.find(id=sid):
+            fail(f"{k}: section #{sid} missing")
+    metrics = s.select(".metrics li")
+    if len(metrics) != 3:
+        fail(f"{k}: {len(metrics)} headline metrics, expected 3")
+    story = norm(" ".join(e.get_text(" ") for e in s.select(".cs-main")))
+    for m in data[k]["metrics"]:
+        shown = f"{m['before']} → {m['prefix']}{m['value']}{m['suffix']}" if m["before"] else f"{m['prefix']}{m['value']}{m['suffix']}"
+        print(f"  {k:10} {shown:>14}  {m['label']}")
+        for number in filter(None, [m["value"], re.sub(r"[^\d.]", "", m["before"])]):
+            if not re.search(rf"(?<![\d.]){re.escape(number)}(?![\d])", story):
+                fail(f"{k}: headline number {number} ({m['label']}) doesn't appear in the story")
+
+# ---------- 3. Principle chips ----------
+tagged = {}
+for k in CASES:
+    for el in soup[k].select(".step[data-p]"):
+        ps = [int(x) for x in el["data-p"].split()]
+        chips = [norm(b.get_text()) for b in el.select(".tags .tag")]
+        want = [f"{p}. {tags[p]}" for p in ps]
+        if chips != want:
+            fail(f"{k}: step #{el.get('id')} chips {chips}, expected {want}")
+        if ps:
+            tagged[(k, el["id"])] = ps
+    ids = [el.get("id") for el in soup[k].select("[id]")]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        fail(f"{k}: duplicate ids {dupes}")
+
+# ---------- 4. Home page links ----------
+page_key = {f"case-studies/{data[k]['page']}.html": k for k in CASES}
+ev = home.select(".ev-step")
 for a in ev:
     m = re.match(r"^(.*?)\?p=(\d)#(.+)$", a["href"])
-    if not m:
+    if not m or m.group(1) not in page_key:
         fail(f"home: bad step link {a['href']}")
         continue
-    target, p, anchor = href_page.get(m.group(1)), m.group(2), m.group(3)
-    step = soups[target].find(id=anchor) if target else None
-    if step is None:
-        fail(f"home: link {a['href']} points to a step that doesn't exist")
-        continue
-    if sorted(a["data-p"].split()) != sorted(step.get("data-p", "").split()):
-        fail(f"home: {anchor} lists principles {a['data-p']}, the case study says {step.get('data-p')}")
-    if p not in a["data-p"].split():
-        fail(f"home: {anchor} link opens principle {p}, which the step doesn't have")
-if len(ev) != len(tagged_steps):
-    fail(f"home lists {len(ev)} steps, the case studies have {len(tagged_steps)} tagged steps")
-for b in soups["home"].select(".principle[data-p]"):
-    p = b["data-p"]
-    n = sum(p in a["data-p"].split() for a in ev)
-    shown = norm(b.select_one(".p-count").get_text())
-    if shown != f"{n} step" + ("" if n == 1 else "s"):
-        fail(f"home: principle {p} says '{shown}' but {n} steps are tagged with it")
+    k, p, anchor = page_key[m.group(1)], int(m.group(2)), m.group(3)
+    ps = [int(x) for x in a["data-p"].split()]
+    if (k, anchor) not in tagged:
+        fail(f"home: {a['href']} points to a step with no principles, or no such step")
+    elif tagged[(k, anchor)] != ps or p not in ps:
+        fail(f"home: {anchor} lists {ps}, the case study says {tagged[(k, anchor)]}")
+if len(ev) != len(tagged):
+    fail(f"home lists {len(ev)} steps, the case studies have {len(tagged)} tagged steps")
+for b in home.select(".principle[data-p]"):
+    p = int(b["data-p"])
+    n = sum(p in ps for ps in tagged.values())
+    if norm(b.select_one(".p-count").get_text()) != f"{n} step" + ("" if n == 1 else "s"):
+        fail(f"home: principle {p} count is wrong (should be {n})")
 
-# ---------- 4. Headline metrics trace to the source ----------
-src = norm((ROOT / "content/notion-source.md").read_text())
-TRACE = [
-    ("exacare", "99.7%", "precision", "99.7% precision and 79% recall"),
-    ("exacare", "63%", "less manual review", "Manual review time down ~63%"),
-    ("exacare", "2x", "pricing", "2x pricing"),
-    ("multiverse", "97%", "monthly retention", "Monthly retention from 87% to 97%"),
-    ("multiverse", "~$10M", "revenue", "worth ~$10M"),
-    ("multiverse", "$2M to $20M", "revenue growth", "Revenue grew from ~$2M to $20M"),
-    ("savvy", "21 to 5", "working days to first agent", "Time to first agent from 21 to 5 working days"),
-    ("savvy", "$252K", "revenue", "12 contracts and $252K+ in revenue"),
-    ("savvy", "5", "repeat B2B contracts", "five repeat B2B contracts"),
-]
-print("Headline metrics and their source:")
-for page_key, num, label, source in TRACE:
-    tiles = []
-    for li in soups[page_key].select(".metrics li"):
-        num_el = li.select_one(".num")
-        for arrow in num_el.select(".arrow"):
-            arrow.replace_with(" to ")  # the arrow icon reads as "to"
-        tiles.append((norm(num_el.get_text("")), norm(li.select_one(".label").get_text())))
-    if (num, label) not in tiles:
-        fail(f"{page_key}: metric '{num} {label}' not found; page has {tiles}")
-    if source not in src:
-        fail(f"{page_key}: metric source '{source}' not in the Notion source")
-    print(f"  {page_key:10} {num:>9}  {label:28} <- \"{source}\"")
-for page_key in ("exacare", "multiverse", "savvy"):
-    n = len(soups[page_key].select(".metrics li"))
-    if n != 3:
-        fail(f"{page_key}: {n} headline metrics, expected 3")
+# ---------- 5. Word budget ----------
+total = 0
+print("\nWords on the case study pages (everything in the page body, labels included):")
+for k in CASES:
+    n = words(soup[k].find("main")) + words(soup[k].select_one(".highlight-bar"))
+    total += n
+    print(f"  {k:10} {n}")
+print(f"  {'total':10} {total} (budget {WORD_BUDGET})")
+if total > WORD_BUDGET:
+    fail(f"case study pages total {total} words, over the {WORD_BUDGET}-word budget")
 
-# ---------- 5. Nothing n8n-specific ----------
-for f in DOCS.rglob("*"):
-    if f.is_file() and f.suffix in {".html", ".css", ".js", ".md"} and "n8n" in f.read_text().lower():
+# ---------- 6. Nothing n8n-specific; placeholders ----------
+for f in list(DOCS.rglob("*")) + list(BUILD.rglob("*")):
+    if f.is_file() and f.suffix in {".html", ".css", ".js", ".yml", ".md"} and "n8n" in f.read_text().lower():
         fail(f"'n8n' found in {f.relative_to(ROOT)}")
+index_html = (BUILD / "index.html").read_text()
+if "YOUR-PROFILE" in index_html or "you@example.com" in index_html:
+    warn("Contact links are still placeholders (docs/_data/home.yml)")
 
-print(f"\n{checked} source lines checked, {len(tagged_steps)} tagged steps, {len(ev)} home links")
+print(f"\n{len(tagged)} tagged steps, {len(ev)} home links")
+for w in warnings:
+    print("WARNING: " + w)
 if failures:
     print(f"\nFAILED ({len(failures)}):")
     for f in failures:

@@ -16,7 +16,7 @@ Made with the `pm-4-solution-design` method: specify each screen, design it in o
 ### 1. Home
 | | |
 |---|---|
-| **Input** | The intro, the six principles and the tags on each step, all from the Notion page (`content/notion-source.md`) |
+| **Input** | The intro, the six principles and the tags on each step, from `docs/_data/home.yml` and the case study data files |
 | **Output** | Hero ("Hi, I'm Kevin." and the intro as the headline), three case study tiles side by side, How I work, Contact |
 | **Happy path** | Read the hero, then scan the three tile numbers, then open a tile. Or select a principle and follow a highlighted step into its case study |
 | **Default state** | Principle 1 is selected, so the highlight interaction is already visible |
@@ -27,12 +27,12 @@ Made with the `pm-4-solution-design` method: specify each screen, design it in o
 ### 2. Case study (×3)
 | | |
 |---|---|
-| **Input** | One case study from the Notion page, plus its three headline metrics |
+| **Input** | One case study's data file in `docs/_data/case_studies/`, with its three headline metrics |
 | **Output** | Title, three big metrics, a facts panel (Company, Role, When), then Why I picked it, The problem, What I did (with principle tags), Results |
 | **Happy path** | See the three numbers, then skim the bold lead-ins of What I did, then read Results |
 | **Principle highlight** | Click a tag, or arrive from a principle on the home page (`?p=3`): the steps with that principle are highlighted, the others dimmed, and a bar says which principle is shown, with a way to clear it |
 | **Edge cases** | A step with no tag shows no chip. A missing metric (Savvy's time to first agent, until confirmed) is a visible placeholder in the source, not an invented number |
-| **Acceptance** | Every paragraph and bullet in the Notion page appears word for word (checked by `tests/check_site.py`) |
+| **Acceptance** | Every section and three metrics present, each metric backed by a sentence in the story, tags consistent, and the three pages under 1,500 words (checked by `tests/check_site.py`) |
 | **Handoff** | Next case study, or Contact |
 
 ### 3. Contact (a section, not a page)

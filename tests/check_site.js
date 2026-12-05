@@ -1,8 +1,10 @@
-// Browser check: serves docs/, then checks links, fonts, console errors, layout and the
-// principle interactions on desktop and phone sizes, and saves screenshots to design/screenshots/.
-// Run from the repo root: node tests/check_site.js   (needs Playwright and Python 3)
+// Browser check: serves the built site (_build/, made by tests/check_site.py), then checks links,
+// fonts, console errors, layout and the principle interactions on desktop and phone sizes,
+// and saves screenshots to design/screenshots/.
+// Run from the repo root, after the content check: node tests/check_site.js   (needs Playwright and Python 3)
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -29,7 +31,9 @@ async function settle(page) {
 }
 
 (async () => {
-  const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: path.join(ROOT, "docs"), stdio: "ignore" });
+  const site = path.join(ROOT, "_build");
+  if (!fs.existsSync(path.join(site, "index.html"))) { console.log("No _build/ yet: run python3 tests/check_site.py first."); process.exit(1); }
+  const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: site, stdio: "ignore" });
   await sleep(800);
   const browser = await chromium.launch();
   try {

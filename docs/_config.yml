@@ -1,0 +1,8 @@
+# Jekyll config. GitHub Pages builds this folder (docs/) on every push to main.
+# Copy lives in _data/ and is edited through Pages CMS (see .pages.yml at the repo root).
+markdown: kramdown
+theme: null   # no GitHub Pages theme: the site has its own CSS
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

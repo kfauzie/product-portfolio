@@ -87,14 +87,14 @@
     select("1");
   }
 
-  // Case study: highlight the steps for one principle (from a tag, the side filter, or ?p= in the link)
+  // Case study: highlight the steps for one principle (from a tag, or ?p= in the link)
   var steps = $$(".step[data-p]");
   if (steps.length) {
     var bar = $(".highlight-bar");
     var barText = bar && $(".hb-text", bar);
     var toggles = $$("[data-highlight-p]");
     var labelFor = function (p) {
-      var f = $('.filter [data-highlight-p="' + p + '"]');
+      var f = $('.tag[data-highlight-p="' + p + '"]');
       return f ? f.textContent.trim() : "Principle " + p;
     };
     var current = null;

@@ -1,0 +1,123 @@
+---
+layout: default
+---
+{%- assign home = site.data.home -%}
+{%- assign cs = site.data.case_studies[page.case] -%}
+{%- assign total = home.case_order.size -%}
+{%- for c in home.case_order -%}{%- if c == page.case -%}{%- assign pos = forloop.index -%}{%- assign next_i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- if next_i >= total -%}{%- assign next_i = 0 -%}{%- endif -%}
+{%- assign next_key = home.case_order[next_i] -%}
+{%- assign nx = site.data.case_studies[next_key] -%}
+{%- assign has_example = false -%}{%- if cs.example and cs.example.title != "" -%}{%- assign has_example = true -%}{%- endif -%}
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="crumbs reveal">
+          <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>All case studies</a>
+          <span class="eyebrow"><span class="dot"></span>Case study {{ pos }} of {{ total }} · {{ cs.company }}</span>
+        </div>
+        <h1 class="reveal reveal-d1"><span class="lead-name">{{ cs.title_lead }}</span> {{ cs.title_rest }}</h1>
+
+        <ul class="metrics" aria-label="Key results">
+          {%- for m in cs.metrics %}
+          <li class="reveal reveal-d{{ forloop.index }}">{% include metric.html m=m %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <div class="container cs-body">
+      <aside class="cs-aside" aria-label="About this case study">
+        <dl class="facts">
+          <div><dt>Company</dt><dd>{{ cs.facts.company }}</dd></div>
+          <div><dt>Role</dt><dd>{{ cs.facts.role }}</dd></div>
+          <div><dt>When</dt><dd>{{ cs.facts.when }}</dd></div>
+        </dl>
+        <nav class="toc" aria-label="Sections">
+          <a href="#why">Why I picked it</a>
+          <a href="#problem">The problem</a>
+          <a href="#what">What I did</a>
+          {%- if has_example %}
+          <a href="#example">{{ cs.example.title }}</a>
+          {%- endif %}
+          <a href="#results">Results</a>
+        </nav>
+      </aside>
+
+      <article class="cs-main">
+        <section id="why" class="why reveal">
+          <h2><span class="kicker">01</span>Why I picked it</h2>
+          <p>{{ cs.why | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        </section>
+
+        <section id="problem" class="{% if cs.problem_style == 'statement' %}statement{% else %}problem{% endif %} reveal">
+          <h2><span class="kicker">02</span>The problem</h2>
+          <p>{{ cs.problem | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        </section>
+
+        <section id="what">
+          <h2 class="reveal"><span class="kicker">03</span>What I did</h2>
+          <ol class="{{ cs.steps_layout }}">
+            {%- for s in cs.steps %}
+            {%- capture body %}<p><span class="step-lead">{{ s.lead | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span> {{ s.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% include tags.html p=s.principles %}{% endcapture %}
+            <li class="step reveal{% if cs.steps_layout != 'rail' %}{% cycle '', ' reveal-d1' %}{% endif %}" id="{{ s.id }}" data-p="{{ s.principles | join: ' ' }}">
+              {%- if cs.steps_layout == 'cards' %}
+              {{ body }}
+              {%- else %}
+              <div{% if cs.steps_layout == 'rail' %} class="rail-card"{% endif %}>{{ body }}</div>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ol>
+        </section>
+
+        {%- assign n = 4 -%}
+        {%- if has_example %}
+
+        <section id="example" class="panel reveal">
+          <h2><span class="kicker">04</span>{{ cs.example.title }}</h2>
+          <p>{{ cs.example.intro | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          <ul>
+            {%- for it in cs.example.items %}
+            <li class="step" id="{{ it.id }}" data-p="{{ it.principles | join: ' ' }}">{{ it.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+              {%- include tags.html p=it.principles %}
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- assign n = 5 -%}
+        {%- endif %}
+
+        <section id="results" class="results">
+          <h2 class="reveal"><span class="kicker">0{{ n }}</span>Results</h2>
+          <ul>
+            {%- for r in cs.results %}
+            <li class="reveal">{{ r | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+            {%- endfor %}
+          </ul>
+          {%- if cs.hindsight != "" %}
+          <div class="callout reveal">
+            <p>{{ cs.hindsight | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          </div>
+          {%- endif %}
+        </section>
+      </article>
+    </div>
+
+    <div class="container">
+      <nav class="next-case" aria-label="Next case study">
+        <a class="next-link theme-{{ nx.theme }}" href="{{ nx.page }}.html">
+          <span>
+            <span class="eyebrow"><span class="dot"></span>{% if next_i == 0 %}Back to case study 1{% else %}Next{% endif %} · {{ nx.company }}</span>
+            <h2>{{ nx.title_lead }} {{ nx.title_rest }}</h2>
+          </span>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <div class="highlight-bar" role="status" aria-hidden="true">
+    <span class="hb-text"></span>
+    <button type="button">Clear</button>
+  </div>

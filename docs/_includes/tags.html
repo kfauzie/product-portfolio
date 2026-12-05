@@ -1,0 +1,4 @@
+{%- comment -%} Principle chips for one step. Params: p (list of principle numbers) {%- endcomment -%}
+{%- if include.p.size > 0 -%}
+<div class="tags">{% for n in include.p %}{% assign i = n | minus: 1 %}<button class="tag" type="button" data-highlight-p="{{ n }}" aria-pressed="false">{{ n }}. {{ site.data.home.principles[i].tag }}</button>{% endfor %}</div>
+{%- endif -%}
