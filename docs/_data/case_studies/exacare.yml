@@ -45,11 +45,11 @@ steps_layout: rail
 steps_style: titled
 steps:
   - id: clean-data
-    lead: Start with a clean dataset.
+    lead: Start with a clean dataset
     text: |-
       Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers’ comments on referrals that passed every rule but were rejected.
   - id: set-the-right-target
-    lead: Set the right target.
+    lead: Set the right target
     text: |-
       A wrong AI acceptance is costly: it disrupts a vulnerable patient’s life, damages customers’ relationships with the hospitals that supply their revenue, and erodes our credibility. So I set a very high precision target: 99.9%.
 
@@ -57,15 +57,15 @@ steps:
 
       Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
   - id: evals
-    lead: Build the eval loop and improve from it.
+    lead: Build the eval loop and improve from it
     text: |-
       I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the rules they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
   - id: earn-trust
-    lead: Earn trust via shadow mode.
+    lead: Earn trust via shadow mode
     text: |-
       Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. My agent surfaced a few rare ones, such as false sex offender registry matches for patients with common names.
   - id: guardrails
-    lead: Launch with guardrails.
+    lead: Launch with guardrails
     text: |-
       With customer approval, I designed several guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), and humans reviewed every decision at the end of each day.
 

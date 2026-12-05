@@ -37,29 +37,29 @@ steps_layout: rail
 steps_style: titled
 steps:
   - id: find-the-real-problem
-    lead: 1. Find the problem behind the problem.
+    lead: 1. Find the problem behind the problem
     text: |-
       The exit surveys’ top reason for dropping out was “no time”. My instinct said there was more to it: people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they’d open up, then asking friendly but pointed questions, and asked coaches and AEs for their view of each.
 
       That gave me three hypotheses: irrelevant content, a long wait before applying skills at work, and weak manager support. I validated all three in SQL, comparing dropouts’ metrics against the overall learner population.
   - id: shape-the-strategic-direction
-    lead: 2. Shape the strategic direction.
+    lead: 2. Shape the strategic direction
     text: |-
       Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. Should we improve the existing product or focus on the new market? I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
   - id: solutions
-    lead: 3. Design the solutions.
+    lead: 3. Design the solutions
     text: |-
       For each problem, I led brainstorms with Learning and Engineering: personalised learning for irrelevant content, faster skill application for the long wait, and enhanced manager engagement for insufficient support, including a manager dashboard and building managers into the curriculum.
   - id: ab-tests
-    lead: 4. Test each hypothesis systematically.
+    lead: 4. Test each hypothesis systematically
     text: |-
       We A/B tested each change on a separate cohort, so each could be judged on its own, using next-month retention plus problem-specific metrics such as module relevance and manager ratings as leading indicators.
   - id: rollout
-    lead: 5. Roll out to all learners.
+    lead: 5. Roll out to all learners
     text: |-
       Each change met its performance targets, so we rolled all three out to every learner on my product. Content relevance rose from 4.5 to 5.9 out of 7, time to first workplace project fell from 6.6 to 3.2 months, and manager satisfaction rose from 7.1 to 8.5 out of 10.
   - id: platform
-    lead: 6. Scale across the company.
+    lead: 6. Scale across the company
     text: |-
       With Engineering, I made all three solutions reusable platform capabilities for other verticals. With support from the Manager Success team, I got our manager dashboard and engagement features adopted across all verticals.
 
