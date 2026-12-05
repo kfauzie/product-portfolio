@@ -67,7 +67,7 @@ steps:
   - id: guardrails
     lead: Launch with guardrails
     text: |-
-      With customer approval, I designed several guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), and humans reviewed every decision at the end of each day.
+      I designed the guardrails: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), the UI showed the AI’s reasoning step by step to make human review easier, and humans reviewed every decision at the end of each day.
 
 example:
   title: ""
