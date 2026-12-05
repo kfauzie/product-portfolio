@@ -11,7 +11,7 @@ hero:
 # "How I work": after Selected work. Ordered row by row so each case study's two principles sit in the column under its tile. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
 how_i_work:
-  title: How I work
+  title: My product principles
   link_label: See how
   items:
     - heading: I find the real problem before solving it.
@@ -34,7 +34,7 @@ how_i_work:
       proof: I built the onboarding flow that collected every input needed to configure a first version of each agent, so we could build production-grade agents fast and at scale.
       case: savvy
       step: make-the-call
-    - heading: I earn trust at every step.
+    - heading: I earn customer trust at every step.
       proof: "Sceptical users trusted our AI with high-stakes decisions because we earned it step by step: evals on 1,000 past referrals, then shadow mode, then a launch with guardrails, with the AI’s reasoning shown at every step in the product."
       case: exacare
       step: earn-trust
