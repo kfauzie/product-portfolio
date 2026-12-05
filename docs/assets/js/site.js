@@ -55,7 +55,7 @@
   }
   if (!reduce) {
     var hero = $('[data-type="load"]');
-    if (hero) { var startHero = typeOut(hero, [70, 100]); setTimeout(startHero, 500); }
+    if (hero) { var startHero = typeOut(hero, [70, 100]); setTimeout(startHero, 300); }
     var line = $('[data-type="inview"]');
     if (line) {
       var startLine = typeOut(line, [32, 50]);
