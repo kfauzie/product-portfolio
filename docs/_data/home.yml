@@ -15,7 +15,7 @@ how_i_work:
   link_label: See how
   items:
     - heading: I find the real problem before solving it.
-      proof: 'At Multiverse, “no time” turned out to be an excuse. The real problems were irrelevant content, a long wait to apply skills, and insufficient manager support.'
+      proof: At Multiverse, the top answer in the exit survey by far (“no time”) turned out to be an excuse. The real problems lie somewhere else.
       case: multiverse
       step: find-the-real-problem
     - heading: I start small, test systematically, then scale.
