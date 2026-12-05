@@ -14,7 +14,6 @@ case_order:
 
 contact:
   title: Get in touch
-  # TODO: replace both placeholders
-  linkedin_url: https://www.linkedin.com/in/YOUR-PROFILE
-  linkedin_label: "LinkedIn: YOUR-PROFILE"
-  email: you@example.com
+  linkedin_url: https://www.linkedin.com/in/kevinardian/
+  linkedin_label: "LinkedIn: kevinardian"
+  email: kevin.a.fauzie@gmail.com
