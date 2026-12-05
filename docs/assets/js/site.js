@@ -13,7 +13,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  // Typed text: only the hero greeting (on load) and the contact line (when it scrolls into view).
+  // Typed text: only the hero greeting, on load.
   // Ghost letters hold the space, the caret blinks briefly, then letters type in to full colour.
   // Runs once; screen readers get the whole text at once; no animation with reduced motion or without JavaScript.
   // pace: [shortest, longest] milliseconds per letter
@@ -56,19 +56,16 @@
   if (!reduce) {
     var hero = $('[data-type="load"]');
     if (hero) { var startHero = typeOut(hero, [70, 100]); setTimeout(startHero, 300); }
-    var line = $('[data-type="inview"]');
-    if (line) {
-      var startLine = typeOut(line, [22, 36]);
-      if ("IntersectionObserver" in window) {
-        var lio = new IntersectionObserver(function (entries) {
-          if (!entries[0].isIntersecting) return;
-          lio.disconnect();
-          startLine();
-        }, { threshold: 0.5 });
-        lio.observe(line);
-      } else {
-        startLine();
-      }
+    // Contact line: starts as faint, soft text and slowly sharpens to full colour when half of it is in view
+    var line = $("[data-emerge]");
+    if (line && "IntersectionObserver" in window) {
+      line.classList.add("emerge");
+      var lio = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        lio.disconnect();
+        line.classList.add("on");
+      }, { threshold: 0.5 });
+      lio.observe(line);
     }
   }
 
