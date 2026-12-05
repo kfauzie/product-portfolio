@@ -1,5 +1,6 @@
 page: exacare-auto-accept
-company: ExaCare
+company: ExaCare AI
+logo: assets/images/logos/exacare.png
 theme: exacare
 evidence_label: Auto-Accept
 title_lead: "Auto-Accept:"
@@ -7,12 +8,10 @@ title_rest: from decision support to decision automation
 description: "Auto-Accept: from decision support to decision automation. 99.7% precision in production."
 
 tile:
-  title: From decision support to decision automation
-  summary: Building an AI that sceptical admissions teams trust to accept patients on their behalf
-  metric: { before: "", prefix: "", value: "99.7", suffix: "%", label: precision }
+  summary: Built AI that skeptical users trust to act on their behalf
 
 facts:
-  company: ExaCare, a Series A startup ($36.5M raised) with an AI admissions platform for US post-acute care facilities
+  company: ExaCare AI, a Series A startup ($36.5M raised) with an AI admissions platform for US post-acute care facilities
   role: AI Product Lead, leading three ML engineers, a designer, and frontend and backend engineers as needed
   when: "2026"
 

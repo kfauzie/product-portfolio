@@ -69,6 +69,7 @@ tests/check_site.js            Browser check on the built site
 - **Order:** `case_order` in `home.yml` sets the tile order, the "Case study 1 of 3" numbers and the "Next" links.
 - **Look:** `theme` sets the colour (`exacare` green, `multiverse` amber, `savvy` violet). `steps_layout` sets how "What I did" looks: `rail` (a timeline that fills on scroll), `cards` or `stepper`. `problem_style: statement` shows the problem as a large statement.
 - **Example section:** shows only when `example.title` isn't empty (used by Savvy).
+- **Home page tiles:** each shows the case study's `logo` (a square image in `docs/assets/images/logos/`), its `company` name, the one line in `tile.summary`, and a "More" link. Logos uploaded through Pages CMS go to `docs/assets/images/`.
 
 ### Principle highlighting
 - Principles and their chip names live in `home.yml`. A principle's number is its position in that list.

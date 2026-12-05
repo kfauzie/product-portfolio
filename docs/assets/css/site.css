@@ -150,25 +150,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .tile {
   --mx: 50%; --my: 0%;
   position: relative; display: flex; flex-direction: column;
-  min-height: 25rem; padding: 1.75rem;
+  min-height: 17rem; padding: 1.75rem;
   border-radius: var(--radius); border: 1px solid var(--line);
   background: radial-gradient(22rem 16rem at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), var(--surface);
   text-decoration: none; overflow: hidden;
   transition: border-color 0.25s, transform 0.25s var(--ease);
 }
 .tile:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-3px); }
-.tile .tile-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.875rem; }
-.tile .tile-top .eyebrow { color: var(--text); }
-.tile .tile-metric { margin-top: 2.5rem; }
 .tiles > li { display: flex; }
 .tile { flex: 1; }
-.tile .tile-metric { --size: clamp(3rem, 5vw, 4.25rem); }
-.tile .tile-metric .num { display: flex; align-items: center; height: var(--size); white-space: nowrap; font-family: var(--display); font-weight: 600; font-size: var(--size); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.tile .tile-metric .num.long { font-size: clamp(2.2rem, 3.4vw, 3.25rem); }
-.tile .tile-metric .num .arrow { width: 0.5em; height: 0.5em; margin: 0 0.18em; color: var(--accent); }
-.tile .tile-metric .label { display: block; margin-top: 0.5rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
-.tile h3 { font-size: 1.3rem; line-height: 1.25; margin: 2rem 0 0.6rem; }
-.tile .summary { color: var(--muted); margin: 0; flex: 1; }
+.tile .tile-top { display: flex; align-items: center; gap: 0.8rem; }
+.tile .logo { width: 2.5rem; height: 2.5rem; border-radius: 10px; flex: none; }
+.tile .tile-company { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
+.tile .tile-line { margin: 2.25rem 0 0; flex: 1; font-family: var(--display); font-weight: 500; font-size: clamp(1.35rem, 2.1vw, 1.7rem); line-height: 1.28; letter-spacing: -0.02em; color: var(--text); }
 .tile .cta { margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; font-size: 0.925rem; }
 .tile .cta .arrow { transition: transform 0.2s var(--ease); }
 .tile:hover .cta .arrow { transform: translateX(4px); }
@@ -179,7 +173,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 @media (max-width: 56rem) { .how-grid { grid-template-columns: 1fr; } }
 
 .principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; position: sticky; top: 5.5rem; }
-@media (max-width: 56rem) { .principles { position: static; } .tile .tile-metric { --size: 3.5rem; } .tile .tile-metric .num.long { font-size: 3rem; } }
+@media (max-width: 56rem) { .principles { position: static; } .tile { min-height: 0; } }
 .principle {
   width: 100%; display: grid; grid-template-columns: 2.75rem 1fr auto; gap: 0.75rem; align-items: baseline;
   padding: 1.1rem 1.25rem; text-align: left; cursor: pointer;

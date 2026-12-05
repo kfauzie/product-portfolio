@@ -1,17 +1,17 @@
 title: Kevin Fauzie · Product portfolio
-description: "Kevin Fauzie: an engineer by training and a PM for 10 years, the last three in AI. Three case studies and how I work."
+description: "Kevin Fauzie: 7 years of classic product management and 3 years of building AI products hands-on. Three case studies and how I work."
 
 hero:
   eyebrow: Product portfolio
   title: Hi, I'm Kevin.
-  headline_strong: An engineer by training and a PM for 10 years, the last three in AI.
-  headline_rest: "I've worked mostly in B2B, from large companies to startups, and my best work has always been for the people using the product:"
+  headline_strong: I combine 7 years of classic Product Management experience and 3 years of building AI products hands-on.
+  headline_rest: Mostly B2B, but with a strong user focus.
 
 # Order of the case studies on the home page and in the "Next" links
 case_order:
-  - exacare
   - multiverse
   - savvy
+  - exacare
 
 how_i_work:
   eyebrow: Principles

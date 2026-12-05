@@ -34,6 +34,13 @@ Black, near-black surfaces, one line colour, white text, muted grey, and one ide
 - **Interface copy** (labels only, no claims): "Product portfolio", "Read the case study", "Get in touch", "Where it shows", "Case study 1 of 3", "All case studies", "Next", "Back to case study 1", "Highlighting … · n steps", "Clear".
 - **Style sheet:** sentence case everywhere; "~" for approximate numbers; "x" for multiples; full stops on sentences, none on labels; no em dashes.
 
+## Home page feedback (5 December 2026)
+Applied from Kevin's Notion page "Main page feedback":
+- New intro under "Hi, I'm Kevin.": "I combine 7 years of classic Product Management experience and 3 years of building AI products hands-on. Mostly B2B, but with a strong user focus."
+- Tiles: company logo next to the name; years, metrics, subtitles and descriptions removed; Kevin's one-liners as the only text; "Read the case study" became "More".
+- Order: Multiverse, Savvy, ExaCare. The case study numbers and "Next" links follow.
+- "ExaCare" is now "ExaCare AI" wherever the company is named.
+
 ## Open points for Kevin
 1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
 2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.

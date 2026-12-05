@@ -1,5 +1,6 @@
 page: multiverse-business-analytics
 company: Multiverse
+logo: assets/images/logos/multiverse.png
 theme: multiverse
 evidence_label: Business Analytics
 title_lead: "Multiverse:"
@@ -7,9 +8,7 @@ title_rest: fixing learner retention through discovery
 description: "Multiverse: fixing learner retention through discovery. Monthly retention from 87% to 97%."
 
 tile:
-  title: Fixing learner retention through discovery
-  summary: Lifting monthly learner retention from 87% to 97%, worth ~$9.5M a year
-  metric: { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue growth }
+  summary: 10x revenue for a major product, largely by systematically improving user retention
 
 facts:
   company: Multiverse, a Series D scale-up ($1.7B) upskilling enterprise employees in data and AI

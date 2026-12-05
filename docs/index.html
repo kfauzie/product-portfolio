@@ -15,11 +15,9 @@ root: ""
           {%- assign cs = site.data.case_studies[key] %}
           <li class="reveal reveal-d{{ forloop.index }}">
             <a class="tile theme-{{ cs.theme }}" href="case-studies/{{ cs.page }}.html">
-              <span class="tile-top"><span class="eyebrow"><span class="dot"></span>{{ cs.company }}</span><span>{{ cs.facts.when }}</span></span>
-              <span class="tile-metric">{% include metric.html m=cs.tile.metric %}</span>
-              <h3>{{ cs.tile.title }}</h3>
-              <p class="summary">{{ cs.tile.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-              <span class="cta">Read the case study <span class="arrow" aria-hidden="true"></span></span>
+              <span class="tile-top"><img class="logo" src="{{ cs.logo }}" alt="" width="40" height="40"><span class="tile-company">{{ cs.company }}</span></span>
+              <p class="tile-line">{{ cs.tile.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+              <span class="cta">More <span class="arrow" aria-hidden="true"></span></span>
             </a>
           </li>
           {%- endfor %}

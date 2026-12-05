@@ -3,6 +3,10 @@
 # Saving commits to main; GitHub Pages rebuilds the site in a minute or two.
 # Bold: wrap words in **double asterisks**. Keep the three case studies under 1,500 words in total.
 
+media:
+  input: docs/assets/images
+  output: assets/images
+
 content:
   - name: home
     label: Home page
@@ -61,6 +65,7 @@ content:
         type: select
         options: { values: [exacare, multiverse, savvy] }
       - { name: company, label: Company, type: string }
+      - { name: logo, label: Logo (square), type: image }
       - { name: evidence_label, label: Short name in "Where it shows", type: string }
       - { name: title_lead, label: Title (coloured part), type: string }
       - { name: title_rest, label: Title (rest), type: string }
@@ -69,18 +74,7 @@ content:
         label: Home page tile
         type: object
         fields:
-          - { name: title, label: Title, type: string }
-          - { name: summary, label: Summary, type: text }
-          - name: metric
-            label: Big number
-            description: "Shown as: before → prefix + value + suffix. Leave 'before' empty unless it's a change, like $2M → $20M."
-            type: object
-            fields:
-              - { name: before, label: Before (optional), type: string }
-              - { name: prefix, label: Prefix, type: string }
-              - { name: value, label: Number (counts up), type: string }
-              - { name: suffix, label: Suffix, type: string }
-              - { name: label, label: Label, type: string }
+          - { name: summary, label: One line, type: text }
       - name: facts
         label: Facts
         type: object
