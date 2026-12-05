@@ -25,7 +25,7 @@ metrics:
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
   - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare can charge customers }
 
-intro_heading: What this shows
+intro_heading: Why this one
 why: >-
   How I led a team to build an AI product that sceptical, non-technical users trust to
   make high-stakes decisions for them, and personally built an eval agent that raised

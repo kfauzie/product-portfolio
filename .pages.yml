@@ -106,7 +106,7 @@ content:
           - { name: value, label: Number (counts up), type: string }
           - { name: suffix, label: Suffix, type: string }
           - { name: label, label: Label, type: string }
-      - { name: intro_heading, label: First section heading, type: string, description: "For example: What this shows" }
+      - { name: intro_heading, label: First section heading, type: string, description: "For example: Why this one" }
       - { name: why, label: First section text, type: text, description: "*Single asterisks* show words in the accent colour. Leave a blank line between paragraphs." }
       - { name: problem_heading, label: Problem section heading (optional; defaults to The problem), type: string }
       - name: problem_style

@@ -290,7 +290,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: norm
 .cs-section-body > p { max-width: var(--read); }
 .cs-main p, .cs-main li { color: var(--body-text); }
 .why .cs-section-body em { font-style: normal; color: var(--accent); }
-/* "What this shows": standard body text, like the step paragraphs */
+/* "Why this one": standard body text, like the step paragraphs */
 .why .cs-section-body p { font-family: var(--body); font-size: 1rem; line-height: 1.65; letter-spacing: normal; color: var(--body-text); font-weight: 400; }
 .problem .cs-section-body p { font-size: 1.05rem; }
 .hl, .problem p strong, .statement p strong { color: var(--text); font-weight: 500; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 60%); }
