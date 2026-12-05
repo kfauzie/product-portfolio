@@ -12,7 +12,7 @@ tile:
   summary: Turned a mission into an AI startup with $252K in revenue
 
 facts:
-  company: Savvy, an agent configuration platform that enabled non-technical users to create agents tailored to their use cases and data
+  company: "Savvy: an agent configuration platform that let non-technical users build AI agents tailored to their own use cases and data."
   role: Co-founder, did everything from product to some sales to writing some of our production code
   when: 2024 to 2025
 
@@ -36,29 +36,29 @@ steps_layout: rail
 steps_style: titled
 steps:
   - id: discover
-    lead: 1. Discover the problem
+    lead: 1. Understand customer need
     text: |-
-      My co-founder and I started by interviewing non-technical users, particularly in non-technology organisations, to understand the problem. They wanted to learn and adopt AI, and were willing to pay for it. We kept a list of those with the interest and budget to come back to later.
+      To understand the needs of non-technical users in traditional organisations, I designed an interview guide, and my co-founder and I carried out the interviews. We confirmed that they wanted to learn and adopt AI and said they'd pay for it, but didn't know where to start.
   - id: concepts
     lead: 2. Design solution concepts
     text: |-
-      From there, we came up with two ideas: an applied upskilling platform focused on AI skills, and an agent configuration platform where users could build AI agents for their own use cases and data. Both went down well in follow-up interviews.
+      From there, I developed two product concepts: an applied upskilling platform focused on AI skills, and an agent configuration platform where users could build AI agents for their own use cases and data. Both tested well in follow-up interviews.
   - id: decide-how
     lead: 3. Decide how we decide
     text: |-
-      I set out how we'd decide, using three criteria: willingness to pay, user value and implementation ease. I split our prospects into two groups, ran a sales experiment, then ran pilots with the customers who signed up.
+      I put forward three criteria on how we'd decide: willingness to pay, user value and implementation ease. We split our prospects into two groups, conducted a sales experiment, then ran pilots with the customers who signed up.
   - id: the-call
     lead: 4. Make the call
     text: |-
-      Agent configuration came out clearly ahead:
+      My co-founder and I chose agent configuration, because it came out clearly ahead on three fronts:
 
-      - **Willingness to pay:** customers were more willing to pay for it, because they saw agents as software, which they were used to paying for. We'd expected upskilling to bring more seats per contract, but most teams only wanted one seat, since the goal was to build agents.
-      - **User value:** users and sponsors liked the idea of learning, but to justify the time and money, what they really wanted was an easier working life: saving time and getting rid of annoying tasks.
-      - **Implementation ease:** we'd assumed agent configuration would be harder to build, but it was possible at scale with LangGraph, an agent orchestration framework, and an onboarding flow I designed and built (HTML and JavaScript) that systematically collected the inputs needed to generate each agent automatically.
+      - **Willingness to pay:** Customers were more willing to pay for agents, because they saw them as software, which they were already used to buying. Even upskilling customers turned out to want the same thing in the end, which was to build an agent, so we didn't get the extra seats per contract we'd expected: most teams only needed one person to do that.
+      - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, what they really wanted was to save time and labor, for example, not needing to hire an intern, and get rid of tedious tasks.
+      - **Implementation ease:** We'd assumed agent configuration would be harder to build, but it became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the requisite inputs to configure each agent automatically.
   - id: sell-build
     lead: 5. Sell and build
     text: |-
-      We went back to the prospects from discovery, turned some of them into customers, and built for them. Many of those customers came back for more work or introduced us to others.
+      We went back to the prospects from our discovery interviews, converted several into paying customers, and built agents for them. Many came back for more work or referred us to others.
 
 example:
   title: ""
@@ -66,6 +66,6 @@ example:
   items: []
 
 results:
-  - "From zero to **12 contracts and $252K** in revenue from seven customers, including enterprise customers such as Hachette and Class Technologies."
+  - "From zero to **12 contracts and $252K**, including enterprise customers such as Hachette and Class Technologies."
 
 hindsight: ""
