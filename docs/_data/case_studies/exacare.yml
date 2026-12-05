@@ -16,7 +16,7 @@ tile:
   role: Senior Product Manager (AI)
 
 facts:
-  company: ExaCare is a Series A startup ($36.5M raised) building an AI-powered admissions platform for post-acute care facilities.
+  company: ExaCare is a Series A startup ($36.5M raised) building an AI-powered admissions platform for post-acute care facilities, where patients recover after hospital until they’re well enough to go home.
   role: Product lead for Auto-Accept, which would automate referral acceptance on behalf of admissions officers, based on the criteria their facilities set
   when: "2026"
 
