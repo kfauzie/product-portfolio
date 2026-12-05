@@ -12,6 +12,15 @@ case_order:
   - savvy
   - exacare
 
+# Section after the case studies
+product_os:
+  title: My product operating system
+  body: "I run my product work through Claude Code with custom skills I built. It connects two-way to Slack, Notion, Figma, Linear and GitHub, so it can pull in company, customer and product context and produce specs, designs and prototypes."
+  primary_label: See skills on GitHub
+  primary_url: https://github.com/kfauzie/product-workflow/blob/main/README.md
+  secondary_label: See product demo
+  secondary_url: https://kfauzie.github.io/product-workflow/
+
 contact:
   title: Get in touch
   linkedin_url: https://www.linkedin.com/in/kevinardian/
