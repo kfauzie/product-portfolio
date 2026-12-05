@@ -170,11 +170,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .hero .headline { color: var(--muted); }
 
 /* ---------- Home: how I work. A light list, not cards: a hairline above each principle ---------- */
-.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
-@media (max-width: 64rem) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .principles { grid-template-columns: 1fr; gap: 1.5rem; } }
-/* Each principle's top border takes its case study's tint, a little stronger than the tile's, so pairs match their cards */
-.principle { display: flex; flex-direction: column; padding-top: 1rem; border-top: 2px solid color-mix(in srgb, var(--accent) 35%, white); }
+/* Same three columns and gap as the tiles above, so each column sits under its case study */
+.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; }
+@media (max-width: 56rem) { .principles { grid-template-columns: 1fr; gap: 1.5rem; } }
+.principle { display: flex; flex-direction: column; padding: 1rem 1.5rem 0 0; border-top: 2px solid color-mix(in srgb, var(--accent) 35%, white); }
 .principle h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
 .principle p { margin: 0.5rem 0 0; flex: 1; font-size: 0.95rem; line-height: 1.6; color: var(--body-text); }
 .principle-link {
