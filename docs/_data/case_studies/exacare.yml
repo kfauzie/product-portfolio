@@ -61,7 +61,7 @@ steps:
       I benchmarked the agent on 1,000 past referrals across five pilot facilities. To speed up analysis and feedback, I used Claude Code to build an internal agent that used SQL to compare human and agent decisions, pinpointed the rule misinterpretations behind wrong decisions, and diagnosed root causes from the agent log, human comments and referral package.
 
       Connected to Linear via MCP, it drafted tickets for the most important issues, ranked by projected impact on our metrics. We rerun the eval after every major release.
-  - id: shadow
+  - id: earn-trust
     lead: Earn trust via shadow mode.
     text: |-
       Once we hit the eval targets, I proposed and led a shadow mode phase, where the AI ran alongside humans without automating any decisions. It had two goals: find failure scenarios missing from the eval set, and build the customer confidence needed for approval to go live. My agent surfaced a few rare scenarios here, such as false-positive sex offender registry matches for patients with common names.

@@ -26,7 +26,7 @@ root: ""
           <ul class="principles">
             {%- for p in hw.items %}
             {%- assign pcs = site.data.case_studies[p.case] %}
-            <li class="principle reveal{% cycle '', ' reveal-d1', ' reveal-d2' %}">
+            <li class="principle reveal{% cycle '', ' reveal-d1' %}">
               <h3>{{ p.heading }}</h3>
               <p>{{ p.proof }}</p>
               <a class="principle-link" href="case-studies/{{ pcs.page }}.html#{{ p.step }}">{{ hw.link_label }}<span class="arrow" aria-hidden="true"></span><span class="sr-only">: {{ pcs.company }}</span></a>
