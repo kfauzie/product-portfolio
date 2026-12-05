@@ -48,7 +48,7 @@ async function settle(page) {
       for (const u of PAGES) {
         const res = await page.goto(BASE + u, { waitUntil: "networkidle" });
         if (res.status() !== 200) fail(`${u}: HTTP ${res.status()}`);
-        const fonts = await page.evaluate(async () => { await document.fonts.ready; return [document.fonts.check("16px Geist"), document.fonts.check("500 40px 'Space Grotesk'")]; });
+        const fonts = await page.evaluate(async () => { await document.fonts.ready; return [document.fonts.check("16px Geist"), document.fonts.check("600 40px 'Space Grotesk'")]; });
         if (!fonts.every(Boolean)) fail(`${u}: fonts not loaded (Geist ${fonts[0]}, Space Grotesk ${fonts[1]})`);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (overflow > 0) fail(`${u} at ${vp.width}px: scrolls sideways by ${overflow}px`);
