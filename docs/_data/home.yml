@@ -15,7 +15,7 @@ case_order:
 # Section after the case studies
 product_os:
   title: My product operating system
-  body: "I run my product work through Claude Code with custom skills I built. It connects two-way to Slack, Notion, Figma, Linear and GitHub, so it can pull in company, customer and product context and produce specs, designs and prototypes."
+  body: "I run my product workflow, from interviews to designs and prototypes, through Claude Code, using custom skills I built on my product principles and refined on real use cases. It connects to Slack, Notion, Figma, Linear and GitHub through MCPs to pull in company, customer and product context"
   primary_label: See skills on GitHub
   primary_url: https://github.com/kfauzie/product-workflow/blob/main/README.md
   secondary_label: See product demo
