@@ -26,10 +26,9 @@ metrics:
 
 intro_heading: What this shows
 why: >-
-  I led a squad of ML engineers, full-stack engineers and a designer to build an AI
-  product that sceptical, non-technical users trust to make high-stakes decisions on
-  their behalf. I also personally built an eval agent that raised my team's velocity
-  and performance.
+  How I led a team to build an AI product that sceptical, non-technical users trust to
+  make high-stakes decisions for them, and personally built an eval agent that raised
+  the team's velocity and performance.
 
 problem_heading: The Problem
 problem_style: plain
