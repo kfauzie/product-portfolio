@@ -3,13 +3,13 @@ company: Multiverse
 logo: assets/images/logos/multiverse.png
 theme: multiverse
 title_lead: "Multiverse:"
-title_rest: 10x a major product's revenue, largely by improving user retention
-description: "Multiverse: 10x a major product's revenue, largely by improving user retention."
+title_rest: 10x a major product's revenue, largely by improving retention
+description: "Multiverse: 10x a major product's revenue, largely by improving retention."
 
 headline: ""
 
 tile:
-  summary: 10x a major product's revenue, largely by improving user retention
+  summary: 10x a major product's revenue, largely by improving retention
 
 facts:
   company: "Multiverse, the UK's first EdTech unicorn: a Series D scale-up ($1.7B valuation) and an applied upskilling platform for enterprises"
