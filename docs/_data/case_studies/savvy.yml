@@ -19,7 +19,7 @@ facts:
 
 metrics:
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
-  - { before: "", prefix: "", value: "12", suffix: "", label: B2B contracts }
+  - { before: "", prefix: "", value: "12", suffix: "", label: contracts }
 
 intro_heading: Why this one
 why: >-

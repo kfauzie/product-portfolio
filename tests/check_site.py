@@ -86,8 +86,6 @@ for k in CASES:
         fail(f"home: {k} tile has no logo, or the logo file is missing")
     # Under each case study: tiles for the other two, identical to the home page tiles
     def tile_sig(el):
-        el = BeautifulSoup(str(el), "html.parser").a
-        for r in el.select(".tile-role"): r.decompose()  # the role line shows on the home page only
         return (el["href"].split("case-studies/")[-1], el.select_one("img.logo")["src"].split("assets/")[-1], norm(el.get_text(" ")))
     home_sigs = {tile_sig(x) for x in tiles}
     more = soup[k].select(".more-cases .tile")
