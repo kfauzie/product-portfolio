@@ -155,8 +155,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55;
   color: var(--muted); max-width: 40rem; margin: 0;
 }
-/* Typed greeting (see site.js): letters keep their space, so nothing shifts while typing */
-.type-ch { opacity: 0; }
+/* Typed text (see site.js): ghost letters keep their space, so nothing shifts while typing */
+.type-ch { opacity: 0.18; }
 .type-ch.on { opacity: 1; }
 .type-caret {
   display: inline-block; width: 0.07em; height: 0.82em; margin: 0 0.02em -0.04em 0.03em; vertical-align: baseline;

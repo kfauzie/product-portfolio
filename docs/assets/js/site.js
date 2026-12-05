@@ -13,16 +13,17 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  // Home greeting: types itself out once on load. Screen readers get the whole text at once;
-  // without JavaScript, or with reduced motion, the heading is simply there.
-  var typed = $("[data-type]");
-  if (typed && !reduce) {
-    var text = typed.textContent.trim();
-    typed.setAttribute("aria-label", text);
-    typed.textContent = "";
+  // Typed text: only the hero greeting (on load) and the contact line (when it scrolls into view).
+  // Ghost letters hold the space, the caret blinks briefly, then letters type in to full colour.
+  // Runs once; screen readers get the whole text at once; no animation with reduced motion or without JavaScript.
+  function typeOut(el) {
+    var text = el.textContent.trim();
+    var sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = text;
     var holder = document.createElement("span");
     holder.setAttribute("aria-hidden", "true");
-    var chars = Array.prototype.map.call(Array.from(text), function (c) {
+    var chars = Array.from(text).map(function (c) {
       var s = document.createElement("span");
       s.className = "type-ch";
       s.textContent = c;
@@ -32,20 +33,42 @@
     var caret = document.createElement("span");
     caret.className = "type-caret";
     holder.insertBefore(caret, chars[0]);
-    typed.appendChild(holder);
-    var i = 0;
-    var step = function () {
-      chars[i].classList.add("on");
-      i += 1;
-      if (i < chars.length) {
-        holder.insertBefore(caret, chars[i]);
-        setTimeout(step, chars[i - 1].textContent === " " ? 120 : 75);
-      } else {
-        holder.appendChild(caret);
-        setTimeout(function () { caret.classList.add("done"); }, 1800);
-      }
+    el.textContent = "";
+    el.appendChild(sr);
+    el.appendChild(holder);
+    return function start() {
+      var i = 0;
+      var step = function () {
+        chars[i].classList.add("on");
+        i += 1;
+        if (i < chars.length) {
+          holder.insertBefore(caret, chars[i]);
+          setTimeout(step, 32 + Math.random() * 18);
+        } else {
+          holder.appendChild(caret);
+          setTimeout(function () { caret.classList.add("done"); }, 900);
+        }
+      };
+      setTimeout(step, 400);
     };
-    setTimeout(step, 350);
+  }
+  if (!reduce) {
+    var hero = $('[data-type="load"]');
+    if (hero) { var startHero = typeOut(hero); setTimeout(startHero, 300); }
+    var line = $('[data-type="inview"]');
+    if (line) {
+      var startLine = typeOut(line);
+      if ("IntersectionObserver" in window) {
+        var lio = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          lio.disconnect();
+          startLine();
+        }, { threshold: 0.5 });
+        lio.observe(line);
+      } else {
+        startLine();
+      }
+    }
   }
 
   // Count a number up from zero once, keeping its final text (the static HTML holds the real value)
