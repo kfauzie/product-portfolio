@@ -66,7 +66,7 @@ Each case study keeps one identity colour everywhere (tile glow, page accent, me
 
 ### Type
 - **Body:** Geist (Google Fonts, 400 and 500) for text, buttons, links, nav, footer and the small uppercase labels.
-- **Display:** Instrument Serif (Google Fonts, regular 400 only; never bolded) for the hero, headings, tile and principle headings, and every headline number.
+- **Display:** Space Grotesk (Google Fonts, 500 and 600) for the hero, headings, tile and principle headings, and every headline number.
 - Neither font has a "→" glyph, so arrows are a CSS icon (`.arrow`).
 
 ### Making each case study distinct
