@@ -45,7 +45,7 @@ steps_layout: rail
 steps_style: titled
 steps:
   - id: clean-data
-    lead: Align the rules.
+    lead: Start with a clean dataset.
     text: |-
       Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers’ comments on referrals that passed every rule but were rejected.
   - id: set-the-right-target
