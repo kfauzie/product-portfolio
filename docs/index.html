@@ -20,7 +20,7 @@ root: ""
         <ul class="tiles" aria-label="Selected work">
           {%- for key in home.case_order %}
           {%- assign tcs = site.data.case_studies[key] %}
-          {% include tile.html cs=tcs root="" delay=forloop.index %}
+          {% include tile.html cs=tcs root="" delay=forloop.index role=true %}
           {%- endfor %}
         </ul>
 

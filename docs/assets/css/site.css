@@ -1,27 +1,5 @@
 /* Kevin Fauzie, product portfolio. One stylesheet for all pages. See design/DESIGN.md. */
 
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-var.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-var.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --bg: #fafafa;
   --surface: #f1f1f1;
@@ -41,9 +19,9 @@
   /* Link accent: the hero glow’s lavender, dark enough for AA on every light background */
   --link: var(--savvy);
 
-  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --display: "Space Grotesk", "Inter", -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Two fonts, from Google Fonts: Fraunces for headings, Geist for everything else */
+  --body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
 
   --max: 80rem;
   --read: 46rem;
@@ -64,14 +42,13 @@ body {
   font-family: var(--body);
   font-size: 1rem;
   line-height: 1.65;
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 p { margin: 0 0 1rem; }
-strong { font-weight: 650; color: var(--text); }
+strong { font-weight: 500; color: var(--text); }
 ::selection { background: color-mix(in srgb, var(--accent) 25%, white); color: var(--text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
@@ -106,8 +83,8 @@ strong { font-weight: 650; color: var(--text); }
 }
 .site-header.scrolled { border-bottom-color: var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--mono); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.nav { display: flex; align-items: center; gap: 1.75rem; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.nav { display: flex; align-items: center; gap: 1.75rem; font-family: var(--body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .nav a:not(.btn) { color: var(--muted); text-decoration: none; transition: color 0.15s; }
 .nav a:not(.btn):hover { color: var(--text); }
 @media (max-width: 40rem) { .nav a.nav-link { display: none; } }
@@ -115,7 +92,7 @@ strong { font-weight: 650; color: var(--text); }
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
   height: 2.5rem; padding: 0 1.15rem; border-radius: 999px;
-  font-family: var(--mono); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: var(--body); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
   text-decoration: none; white-space: nowrap;
   transition: transform 0.15s var(--ease), background 0.15s, border-color 0.15s;
 }
@@ -127,11 +104,11 @@ strong { font-weight: 650; color: var(--text); }
 /* ---------- Type ---------- */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  font-family: var(--body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
 }
 .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
-.display { font-family: var(--display); letter-spacing: -0.03em; line-height: 1.02; font-weight: 600; }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+.display { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.02; font-weight: 500; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.02em; margin: 0; }
 .section { padding: 4.5rem 0; }
 
 /* ---------- Home: hero ---------- */
@@ -151,7 +128,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 }
 /* Greeting, then the intro directly under it, sharing one left edge */
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1; letter-spacing: -0.035em; margin: 0; }
+.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .hero .headline {
   font-family: var(--body); font-weight: 400;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55;
@@ -166,7 +143,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 }
 .type-caret.done { opacity: 0; animation: none; }
 @keyframes caret-blink { 50% { opacity: 0; } }
-.hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
+.hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
 .hero .headline strong { color: var(--text); font-weight: 500; }
 .hero .headline { color: var(--muted); }
 
@@ -175,11 +152,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; }
 @media (max-width: 56rem) { .principles { grid-template-columns: 1fr; gap: 1.5rem; } }
 .principle { display: flex; flex-direction: column; padding: 1rem 1.5rem 0 0; border-top: 2px solid color-mix(in srgb, var(--accent) 35%, white); }
-.principle h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
+.principle h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; color: var(--text); }
 .principle p { margin: 0.5rem 0 0; flex: 1; font-size: 0.95rem; line-height: 1.6; color: var(--body-text); }
 .principle-link {
   align-self: flex-start; margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem;
-  font-family: var(--mono); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+  font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--link); text-decoration: none;
 }
 .principle-logo { width: 1rem; height: 1rem; border-radius: 4px; flex: none; box-shadow: 0 0 0 1px var(--line); margin-right: 0.15rem; }
@@ -204,10 +181,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .tile:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); transform: translateY(-3px); }
 .tile .tile-top { display: flex; align-items: center; gap: 0.7rem; }
 .tile .logo { width: 2.25rem; height: 2.25rem; border-radius: 9px; flex: none; box-shadow: 0 0 0 1px var(--line); }
-.tile .tile-company { font-weight: 600; font-size: 0.95rem; }
+.tile .tile-name { display: flex; flex-direction: column; line-height: 1.25; }
+.tile .tile-company { font-weight: 500; font-size: 0.95rem; }
+.tile .tile-role { font-size: 0.8125rem; color: var(--muted); }
 .tile .tile-line { margin: 1.5rem 0 0; flex: 1; font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.38; letter-spacing: -0.015em; color: var(--text); }
 /* "More" uses the same accent link style as "See how" */
-.tile .cta { align-self: flex-start; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-underline-offset: 3px; }
+.tile .cta { align-self: flex-start; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-underline-offset: 3px; }
 .tile:hover .cta { text-decoration: underline; }
 .tile .cta .arrow { transition: transform 0.2s var(--ease); }
 .tile:hover .cta .arrow { transform: translateX(2px); }
@@ -220,7 +199,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   background: var(--surface);
 }
 .os-text { flex: 1 1 30rem; max-width: 44rem; }
-.os-card h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0; color: #fff; }
+.os-card h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; color: #fff; }
 .os-card p { margin: 0.75rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: #c9c9ce; }
 /* Dark tile: same near-black as the dark buttons; buttons flip to white and outlined */
 .os-card { background: var(--text); }
@@ -247,7 +226,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%);
 }
 .contact-inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-.contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0.75rem 0 0; }
+.contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0.75rem 0 0; }
 .contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .contact .btn-ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
@@ -275,13 +254,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 /* Headline left, company facts right */
 .cs-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem 5rem; align-items: end; margin-top: 2rem; }
 @media (max-width: 56rem) { .cs-hero-grid { grid-template-columns: 1fr; } }
-.cs-company { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-weight: 600; font-size: 1rem; color: var(--text); }
+.cs-company { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-weight: 500; font-size: 1rem; color: var(--text); }
 .cs-company .logo { width: 2rem; height: 2rem; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
-.cs-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.1; letter-spacing: -0.03em; margin: 1rem 0 0; max-width: 46rem; }
+.cs-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.12; letter-spacing: -0.02em; margin: 1rem 0 0; max-width: 46rem; }
 .cs-hero h1 .lead-name { color: var(--accent); }
 .facts { margin: 0; display: grid; gap: 0.9rem; padding-left: 1.5rem; border-left: 1px solid var(--line); }
 @media (max-width: 56rem) { .facts { padding: 1.25rem 0 0; border-left: 0; border-top: 1px solid var(--line); } }
-.facts dt { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.facts dt { font-family: var(--body); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0.15rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--body-text); }
 
 /* Key results: the first thing people notice */
@@ -292,7 +271,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .metrics .num { display: flex; align-items: center; height: var(--size); gap: 0; font-family: var(--display); font-weight: 500; font-size: var(--size); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metrics .num.long { font-size: clamp(2.1rem, 3.3vw, 2.9rem); }
 .metrics .num .arrow { width: 0.55em; height: 0.55em; color: var(--accent); margin: 0 0.18em; }
-.metrics .label { display: block; margin-top: 0.6rem; color: var(--accent); font-family: var(--mono); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.metrics .label { display: block; margin-top: 0.6rem; color: var(--accent); font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
 @media (max-width: 40rem) {
   .metrics { grid-auto-flow: row; grid-template-columns: 1fr; }
   .metrics li, .metrics li + li { padding: 1.25rem 0; border-left: 0; }
@@ -306,13 +285,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 @media (max-width: 56rem) { .cs-section { grid-template-columns: 1fr; padding: 2.5rem 0; } }
 .cs-section > h2 { font-size: 1.3rem; line-height: 1.25; align-self: start; position: sticky; top: 5.5rem; }
 @media (max-width: 56rem) { .cs-section > h2 { position: static; } }
-.cs-section > h2 .kicker { display: block; font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.5rem; }
+.cs-section > h2 .kicker { display: block; font-family: var(--body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.5rem; }
 .cs-section-body > p { max-width: var(--read); }
 .cs-main p, .cs-main li { color: var(--body-text); }
 .why .cs-section-body em { font-style: normal; color: var(--accent); }
-.why .cs-section-body p { font-family: var(--display); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; letter-spacing: -0.01em; color: var(--text); font-weight: 450; }
+.why .cs-section-body p { font-family: var(--body); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; letter-spacing: -0.01em; color: var(--text); font-weight: 400; }
 .problem .cs-section-body p { font-size: 1.05rem; }
-.hl, .problem p strong, .statement p strong { color: var(--text); font-weight: 600; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 60%); }
+.hl, .problem p strong, .statement p strong { color: var(--text); font-weight: 500; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 60%); }
 
 /* Results: side by side, using the width */
 .results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
@@ -320,7 +299,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 /* Four results: two by two, so none sits alone */
 .results ul:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 40rem) { .results ul:has(> li:nth-child(4)) { grid-template-columns: 1fr; } }
-.results li strong { font-family: var(--display); color: var(--accent); font-size: 1.1em; letter-spacing: -0.01em; }
+.results li strong { font-family: var(--body); color: var(--accent); font-size: 1.1em; letter-spacing: -0.01em; }
 .callout {
   margin-top: 1.25rem; padding: 1.1rem 1.3rem; border-radius: 12px;
   border: 1px dashed var(--line-strong); color: var(--muted); max-width: var(--read);
@@ -341,7 +320,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .rail > li.passed::before { border-color: var(--accent); background: var(--accent); }
 .rail > li.step { padding-top: 0; border-radius: 12px; }
 .rail-card { padding: 0.25rem 0.75rem 0.75rem 1rem; margin: -0.25rem 0 0 -1rem; border-radius: 12px; transition: box-shadow 0.35s, background 0.35s; }
-.step-lead { color: var(--text); font-weight: 600; }
+.step-lead { color: var(--text); font-weight: 500; }
 .rail-card p { margin: 0; }
 /* Arriving from a "See how" link: show the step at once and fade a soft highlight behind it */
 .js .step.reveal:target { opacity: 1; transform: none; }
@@ -356,12 +335,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .problem p + p, .statement p + p { margin-top: 1rem; }
 
 /* --- Multiverse: editorial problem + numbered cards --- */
-.statement .cs-section-body p { font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; letter-spacing: -0.02em; color: var(--muted); font-weight: 450; }
+.statement .cs-section-body p { font-family: var(--body); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; letter-spacing: -0.02em; color: var(--muted); font-weight: 400; }
 .statement p .hl, .statement p strong { color: var(--text); }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; counter-reset: card; }
 @media (max-width: 40rem) { .cards { grid-template-columns: 1fr; } }
 .cards > li { counter-increment: card; padding: 1.4rem; border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; }
-.cards > li::before { content: counter(card, decimal-leading-zero); font-family: var(--mono); font-weight: 500; font-size: 0.9rem; color: var(--accent); margin-bottom: 0.9rem; }
+.cards > li::before { content: counter(card, decimal-leading-zero); font-family: var(--body); font-weight: 500; font-size: 0.9rem; color: var(--accent); margin-bottom: 0.9rem; }
 .cards > li p { margin: 0; flex: 1; font-size: 0.95rem; }
 
 /* --- Savvy: stepper + example panel --- */
@@ -369,7 +348,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .stepper > li { counter-increment: st; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.25rem; border-radius: 20px; background: var(--surface); }
 .stepper > li::before {
   content: counter(st); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  font-family: var(--mono); font-weight: 600; color: #fff; background: var(--accent);
+  font-family: var(--body); font-weight: 500; color: #fff; background: var(--accent);
 }
 .stepper > li p { margin: 0; }
 .stepper-meta { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
