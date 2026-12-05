@@ -68,10 +68,10 @@ content:
           - { name: role, label: Role, type: text }
           - { name: when, label: Year, type: string }
       - name: metrics
-        label: Key results (exactly 3)
+        label: Key results (2 or 3)
         description: "Shown as: before → prefix + value + suffix. Leave 'before' empty unless it's a change."
         type: object
-        list: { min: 3, max: 3 }
+        list: { min: 2, max: 3 }
         fields:
           - { name: before, label: Before (optional), type: string }
           - { name: prefix, label: Prefix, type: string }

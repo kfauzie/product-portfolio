@@ -3,8 +3,8 @@ company: Savvy
 logo: assets/images/logos/savvy.png
 theme: savvy
 title_lead: "Savvy:"
-title_rest: building AI agents hands-on, from setup to production
-description: "Savvy: building AI agents hands-on, from setup to production. Time to first agent from 21 to 5 working days."
+title_rest: turned a mission into an AI startup with $252k in revenue
+description: "Savvy: turned a mission into an AI startup with $252k in revenue."
 
 headline: ""
 
@@ -12,76 +12,60 @@ tile:
   summary: Turned a mission into an AI startup with $252K in revenue
 
 facts:
-  company: "Savvy, my startup: an agent development platform on LangGraph, sold through project-based contracts"
-  role: Co-founder and CEO, writing production code and building agents in Python and LangGraph
+  company: Savvy, an agent configuration platform that enabled non-technical users to create agents tailored to their use cases and data
+  role: Co-founder, did everything from product to some sales to writing some of our production code
   when: 2024 to 2025
 
 metrics:
-  - { before: "21", prefix: "", value: "5", suffix: "", label: working days to first agent }
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
-  - { before: "", prefix: "", value: "5", suffix: "", label: repeat B2B contracts }
+  - { before: "", prefix: "", value: "12", suffix: "", label: B2B contracts }
 
-intro_heading: Why I picked it
+intro_heading: Why this case?
 why: >-
-  AI hands-on: I designed and built the setup flow and the agents myself, from first
-  customer call to production.
+  A true zero to one: we started with nothing but a mission, not even a defined problem
+  space. I found what to build and grew it to $252K in revenue.
 
 problem_style: plain
 problem: >-
-  Every agent depends on details only the customer knows, and on connecting their data.
-  Our users were non-technical experts. Setup was me going back and forth with them, then
-  a long, generic form asking for every step's input and output. They still missed
-  details, because **they didn't know what the agent needed to know**.
+  I grew up in rural Indonesia, where the internet gave me access to resources I wouldn't
+  otherwise have had and changed my life's trajectory. Because of that, I care most about
+  speeding up technology adoption among those who are left behind. I then met my
+  co-founder, who shares a similar mission.
 
-steps_layout: stepper
-steps_style: inline
+steps_layout: rail
+steps_style: titled
 steps:
-  - id: what-matters
-    lead: "Found what decides whether an agent works:"
-    text: task type, input type, grounding data, how fresh it needs to be, and guidelines and guardrails.
-  - id: step-by-step
-    lead: "Redesigned setup as a step-by-step flow:"
-    text: >-
-      one question at a time, smart defaults to confirm rather than type, the technical
-      side hidden, and as few clicks as possible.
-  - id: tailored
-    lead: Tailored the questions
-    text: >-
-      to the agent type (research, writing or Q&A). At the end, an LLM asked follow-ups
-      and recommended guardrails for customers to confirm.
-  - id: built-it
-    lead: Built it myself
-    text: >-
-      in HTML and JavaScript, feeding a first-pass agent on LangGraph that we refined to
-      production. I dogfooded it, watched design partners use it, and fixed wherever they
-      got stuck.
+  - id: discover
+    lead: 1. Discover the problem
+    text: |-
+      My co-founder and I started by interviewing non-technical users, particularly in non-technology organisations, to understand the problem. They wanted to learn and adopt AI, and were willing to pay for it. We kept a list of those with the interest and budget to come back to later.
+  - id: concepts
+    lead: 2. Design solution concepts
+    text: |-
+      From there, we came up with two ideas: an applied upskilling platform focused on AI skills, and an agent configuration platform where users could build AI agents for their own use cases and data. Both went down well in follow-up interviews.
+  - id: decide-how
+    lead: 3. Decide how we decide
+    text: |-
+      I set out how we'd decide, using three criteria: willingness to pay, user value and implementation ease. I split our prospects into two groups, ran a sales experiment, then ran pilots with the customers who signed up.
+  - id: the-call
+    lead: 4. Make the call
+    text: |-
+      Agent configuration came out clearly ahead:
 
-# Optional. Leave title empty to hide the example section.
+      - **Willingness to pay:** customers were more willing to pay for it, because they saw agents as software, which they were used to paying for. We'd expected upskilling to bring more seats per contract, but most teams only wanted one seat, since the goal was to build agents.
+      - **User value:** users and sponsors liked the idea of learning, but to justify the time and money, what they really wanted was an easier working life: saving time and getting rid of annoying tasks.
+      - **Implementation ease:** we'd assumed agent configuration would be harder to build, but it was possible at scale with LangGraph, an agent orchestration framework, and an onboarding flow I designed and built (HTML and JavaScript) that systematically collected the inputs needed to generate each agent automatically.
+  - id: sell-build
+    lead: 5. Sell and build
+    text: |-
+      We went back to the prospects from discovery, turned some of them into customers, and built for them. Many of those customers came back for more work or introduced us to others.
+
 example:
-  title: "Example: an ESG research agent"
-  intro: >-
-    For an ESG research firm, I built an agent that found the Fortune 500's latest ESG
-    reports and answered yes or no questions about them, citing every answer.
-  items:
-    - id: esg-search
-      text: >-
-        Agentic search found the reports daily, keeping costs low and data fresh; RAG
-        retrieved from them and Pydantic validated inputs and outputs.
-    - id: esg-unknown
-      text: It answered "Unknown" rather than guess.
-    - id: esg-answer-key
-      text: Against an answer key from past human reports, it hit 100% precision and 90%+ recall.
-    - id: esg-failures
-      text: >-
-        I fixed failures along the way: the agent missed suppliers that reports called
-        "partners" (fixed in the prompt), and when the scraper missed a report, the agent
-        wrote its own Google searches, with a human fallback.
-    - id: esg-impact
-      text: It replaced three months of one person's work, with data updated daily instead of yearly.
+  title: ""
+  intro: ""
+  items: []
 
 results:
-  - "Time to first agent from **21 to 5 working days**."
-  - "The right data and guardrails from day one, so we set high performance targets and met them."
-  - "From zero to **12 contracts and $252K** in revenue from seven customers, including Hachette and Class Technologies. Five were repeat enterprise contracts."
+  - "From zero to **12 contracts and $252K** in revenue from seven customers, including enterprise customers such as Hachette and Class Technologies."
 
 hindsight: ""
