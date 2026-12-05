@@ -2,7 +2,6 @@ title: Kevin Fauzie · Product portfolio
 description: "Kevin Fauzie: 7 years of classic product management and 3 years of building AI products hands-on. Three case studies and how I work."
 
 hero:
-  eyebrow: Product portfolio
   title: Hi, I'm Kevin.
   headline_strong: I combine 7 years of classic Product Management experience and 3 years of building AI products hands-on.
   headline_rest: Mostly B2B, but with a strong user focus.
@@ -12,26 +11,6 @@ case_order:
   - multiverse
   - savvy
   - exacare
-
-how_i_work:
-  eyebrow: Principles
-  title: How I work
-  intro: Each step in the case studies is tagged with the principle it shows. Select a principle to see those steps.
-
-# Number = position in this list. "tag" is the short name on the chips.
-principles:
-  - text: Know users deeply, and find the problem behind the problem.
-    tag: Problem behind the problem
-  - text: Balance user value, commercial value and implementation effort.
-    tag: Balance
-  - text: "Set the right metrics: primary and secondary metrics from user and company value, and guardrails for what could go wrong."
-    tag: Right metrics
-  - text: Start with the smallest version that delivers value, then iterate.
-    tag: Start small, then iterate
-  - text: "Never overwhelm users: take them one step at a time."
-    tag: Never overwhelm
-  - text: "Earn trust: assume users have to be won over, every time."
-    tag: User trust
 
 contact:
   title: Get in touch

@@ -20,7 +20,6 @@ content:
         label: Hero
         type: object
         fields:
-          - { name: eyebrow, label: Small label above, type: string }
           - { name: title, label: Big headline, type: string }
           - { name: headline_strong, label: Headline (bright part), type: text }
           - { name: headline_rest, label: Headline (grey part), type: text }
@@ -29,21 +28,6 @@ content:
         description: "File names in docs/_data/case_studies, without .yml: exacare, multiverse, savvy"
         type: string
         list: true
-      - name: how_i_work
-        label: How I work (section heading)
-        type: object
-        fields:
-          - { name: eyebrow, label: Small label above, type: string }
-          - { name: title, label: Heading, type: string }
-          - { name: intro, label: Intro, type: text }
-      - name: principles
-        label: Principles
-        description: "The number of each principle is its position in this list. Tag is the short name on the chips."
-        type: object
-        list: true
-        fields:
-          - { name: text, label: Principle, type: text }
-          - { name: tag, label: Tag (short name), type: string }
       - name: contact
         label: Contact
         type: object
@@ -66,9 +50,9 @@ content:
         options: { values: [exacare, multiverse, savvy] }
       - { name: company, label: Company, type: string }
       - { name: logo, label: Logo (square), type: image }
-      - { name: evidence_label, label: Short name in "Where it shows", type: string }
-      - { name: title_lead, label: Title (coloured part), type: string }
-      - { name: title_rest, label: Title (rest), type: string }
+      - { name: headline, label: Headline under the company name, type: text, description: "If set, the page shows the company name above this headline. If empty, it uses the two title fields below." }
+      - { name: title_lead, label: Title (coloured part; only if no headline), type: string }
+      - { name: title_rest, label: Title (rest; only if no headline), type: string }
       - { name: description, label: Search and link preview description, type: text }
       - name: tile
         label: Home page tile
@@ -81,7 +65,7 @@ content:
         fields:
           - { name: company, label: Company, type: text }
           - { name: role, label: Role, type: text }
-          - { name: when, label: When, type: string }
+          - { name: when, label: Year, type: string }
       - name: metrics
         label: Key results (exactly 3)
         description: "Shown as: before → prefix + value + suffix. Leave 'before' empty unless it's a change."
@@ -93,28 +77,30 @@ content:
           - { name: value, label: Number (counts up), type: string }
           - { name: suffix, label: Suffix, type: string }
           - { name: label, label: Label, type: string }
-      - { name: why, label: Why I picked it, type: text }
+      - { name: intro_heading, label: First section heading, type: string, description: "For example: About, or Why I picked it" }
+      - { name: why, label: First section text, type: text, description: "**Bold** words are highlighted. Leave a blank line between paragraphs." }
       - name: problem_style
         label: Problem style
         type: select
         options: { values: [plain, statement] }
-      - { name: problem, label: The problem, type: text, description: "**Bold** words are highlighted." }
+      - { name: problem, label: The problem, type: text, description: "**Bold** words are highlighted. Leave a blank line between paragraphs." }
       - name: steps_layout
         label: What I did, layout
         type: select
         options: { values: [rail, cards, stepper] }
+      - name: steps_style
+        label: What I did, step style
+        description: "titled: a title and its own paragraphs. inline: a bold lead-in that runs into the text."
+        type: select
+        options: { values: [titled, inline] }
       - name: steps
         label: What I did
         type: object
         list: true
         fields:
           - { name: id, label: "Link id (lowercase, no spaces; keep it if the step exists)", type: string }
-          - { name: lead, label: Bold lead-in, type: string }
-          - { name: text, label: Rest of the step, type: text }
-          - name: principles
-            label: Principles it shows (numbers 1 to 6)
-            type: number
-            list: true
+          - { name: lead, label: Title or bold lead-in, type: string }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs. }
       - name: example
         label: Example (optional)
         description: Leave the title empty to hide this section.
@@ -128,12 +114,7 @@ content:
             list: true
             fields:
               - { name: id, label: "Link id (lowercase, no spaces)", type: string }
-              - { name: label, label: Short label in "Where it shows" (only if tagged), type: string }
               - { name: text, label: Text, type: text }
-              - name: principles
-                label: Principles it shows (numbers 1 to 6)
-                type: number
-                list: true
       - name: results
         label: Results
         type: text

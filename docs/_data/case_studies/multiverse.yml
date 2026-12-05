@@ -2,10 +2,11 @@ page: multiverse-business-analytics
 company: Multiverse
 logo: assets/images/logos/multiverse.png
 theme: multiverse
-evidence_label: Business Analytics
 title_lead: "Multiverse:"
 title_rest: fixing learner retention through discovery
 description: "Multiverse: fixing learner retention through discovery. Monthly retention from 87% to 97%."
+
+headline: ""
 
 tile:
   summary: 10x revenue for a major product, largely by systematically improving user retention
@@ -20,6 +21,7 @@ metrics:
   - { before: "", prefix: "~$", value: "9.5", suffix: "M", label: revenue }
   - { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue growth }
 
+intro_heading: Why I picked it
 why: >-
   The obvious answer was wrong: how I find the real problem, test fixes and win priority
   with a commercial case.
@@ -32,6 +34,7 @@ problem: >-
   The exit survey's top reason: **"no time"**.
 
 steps_layout: cards
+steps_style: inline
 steps:
   - id: no-time
     lead: Found the problem behind "no time".
@@ -40,37 +43,31 @@ steps:
       learners, managers, sponsors, coaches and AEs pointed to three causes: generic
       content, waiting five months to apply skills at work, and weak manager support. I
       validated all three with SQL.
-    principles: [1]
   - id: commercial-case
     lead: Built the commercial case.
     text: >-
       After our Series D, leadership weighed retention against new products, and customer
       feedback alone didn't move them. So I modelled what churn cost and what fixing it
       was worth, and retention was prioritised alongside expansion.
-    principles: [2]
   - id: sequencing
     lead: "Sequenced by impact and effort:"
     text: >-
       workplace projects from Module 1 first, then manager engagement, then
       personalisation. Each was piloted in one module, with rules-based personalisation
       rather than ML: faster to ship, and good enough.
-    principles: [2, 4]
   - id: delivery
     lead: "Delivered with curriculum and engineering:"
     text: >-
       role and skill assessments with personalised pathways, early workplace projects, and
       a revamped manager experience with automated milestone emails.
-    principles: []
   - id: ab-tests
     lead: A/B tested each fix
     text: "against targets set in advance: +5pp next-month retention and +10% on its leading indicator."
-    principles: [3]
   - id: platform
     lead: "Scaled beyond my area:"
     text: >-
       turned all three into platform capabilities, adopted across products (manager
       engagement by all), and wrote a Product Playbook I taught to other PMs.
-    principles: []
 
 results:
   - "Revenue grew from ~$2M to **$20M in 18 months**."

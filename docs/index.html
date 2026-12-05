@@ -6,7 +6,6 @@ root: ""
   <main>
     <section class="hero" id="work" aria-labelledby="hero-title">
       <div class="container">
-        <span class="eyebrow reveal">{{ home.hero.eyebrow }}</span>
         <h1 id="hero-title" class="reveal reveal-d1">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
         <p class="headline reveal reveal-d2"><strong>{{ home.hero.headline_strong }}</strong> {{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
 
@@ -22,59 +21,6 @@ root: ""
           </li>
           {%- endfor %}
         </ul>
-      </div>
-    </section>
-
-    <section class="section how" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">{{ home.how_i_work.eyebrow }}</span>
-          <h2 id="how-title">{{ home.how_i_work.title }}</h2>
-          <p>{{ home.how_i_work.intro }}</p>
-        </div>
-
-        <div class="how-grid">
-          <ol class="principles reveal" aria-label="Principles">
-            {%- for pr in home.principles %}
-            {%- assign n = forloop.index %}
-            {%- assign count = 0 %}
-            {%- for key in home.case_order %}{% assign cs = site.data.case_studies[key] %}
-              {%- for s in cs.steps %}{% if s.principles contains n %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
-              {%- if cs.example %}{% for s in cs.example.items %}{% if s.principles contains n %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{% endif %}
-            {%- endfor %}
-            <li><button class="principle" type="button" data-p="{{ n }}" aria-pressed="{% if n == 1 %}true{% else %}false{% endif %}"><span class="p-num">{{ n }}</span><span class="p-text">{{ pr.text }}</span><span class="p-count">{{ count }} {% if count == 1 %}step{% else %}steps{% endif %}</span></button></li>
-            {%- endfor %}
-          </ol>
-
-          <div class="evidence reveal reveal-d1" aria-live="polite">
-            <div class="evidence-head">
-              <h3>Where it shows</h3>
-              <span class="status">All tagged steps</span>
-            </div>
-            {%- for key in home.case_order %}
-            {%- assign cs = site.data.case_studies[key] %}
-
-            <div class="ev-group theme-{{ cs.theme }}">
-              <span class="eyebrow"><span class="dot"></span>{{ cs.company }} · {{ cs.evidence_label }}</span>
-              <ul class="ev-list">
-                {%- for s in cs.steps %}{% if s.principles.size > 0 %}
-                {%- assign len = s.lead.size | minus: 1 %}{% assign last = s.lead | slice: -1 %}
-                {%- if last == ":" or last == "." or last == "," %}{% assign label = s.lead | slice: 0, len %}{% else %}{% assign label = s.lead %}{% endif %}
-                <li><a class="ev-step" data-p="{{ s.principles | join: ' ' }}" href="case-studies/{{ cs.page }}.html?p={{ s.principles[0] }}#{{ s.id }}">{{ label | markdownify | remove: "<p>" | remove: "</p>" | strip }} <span class="arrow" aria-hidden="true"></span></a></li>
-                {%- endif %}{% endfor %}
-              </ul>
-              {%- if cs.example and cs.example.title != "" %}
-              <p class="ev-sub">{{ cs.example.title }}</p>
-              <ul class="ev-list">
-                {%- for s in cs.example.items %}{% if s.principles.size > 0 %}
-                <li><a class="ev-step" data-p="{{ s.principles | join: ' ' }}" href="case-studies/{{ cs.page }}.html?p={{ s.principles[0] }}#{{ s.id }}">{{ s.label | markdownify | remove: "<p>" | remove: "</p>" | strip }} <span class="arrow" aria-hidden="true"></span></a></li>
-                {%- endif %}{% endfor %}
-              </ul>
-              {%- endif %}
-            </div>
-            {%- endfor %}
-          </div>
-        </div>
       </div>
     </section>
 

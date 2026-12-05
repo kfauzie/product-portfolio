@@ -3,10 +3,9 @@
 Builds the site with Jekyll (as GitHub Pages does) into _build/, then checks:
 1. Each case study has a title, facts, exactly 3 headline metrics and every section.
 2. Each headline number also appears in that page's story, so no metric stands without its source sentence.
-3. Every principle chip matches its step's principles and the names in docs/_data/home.yml.
-4. The home page's "Where it shows" links point to real steps, with the right principles and counts.
-5. The three case study pages stay under the word budget (everything a visitor reads, labels included).
-6. Nothing n8n-specific is left.
+3. Every case study has a tile on the home page, with its logo, and no duplicate ids.
+4. The three case study pages stay under the word budget (everything a visitor reads, labels included).
+5. Nothing n8n-specific is left.
 
 Run from the repo root: python3 tests/check_site.py   (add --no-build to check an existing _build/)
 """
@@ -45,8 +44,6 @@ if "--no-build" not in sys.argv:
         print(r.stdout, r.stderr)
         sys.exit("Jekyll build failed")
 
-home_data = yaml.safe_load((DOCS / "_data/home.yml").read_text())
-tags = {i + 1: p["tag"] for i, p in enumerate(home_data["principles"])}
 data = {k: yaml.safe_load((DOCS / f"_data/case_studies/{k}.yml").read_text()) for k in CASES}
 soup = {k: BeautifulSoup((BUILD / f"case-studies/{data[k]['page']}.html").read_text(), "html.parser") for k in CASES}
 home = BeautifulSoup((BUILD / "index.html").read_text(), "html.parser")
@@ -74,56 +71,32 @@ for k in CASES:
             if not re.search(rf"(?<![\d.]){re.escape(number)}(?![\d])", story):
                 fail(f"{k}: headline number {number} ({m['label']}) doesn't appear in the story")
 
-# ---------- 3. Principle chips ----------
-tagged = {}
+# ---------- 3. Home tiles and ids ----------
+tiles = home.select(".tile")
 for k in CASES:
-    for el in soup[k].select(".step[data-p]"):
-        ps = [int(x) for x in el["data-p"].split()]
-        chips = [norm(b.get_text()) for b in el.select(".tags .tag")]
-        want = [f"{p}. {tags[p]}" for p in ps]
-        if chips != want:
-            fail(f"{k}: step #{el.get('id')} chips {chips}, expected {want}")
-        if ps:
-            tagged[(k, el["id"])] = ps
+    href = f"case-studies/{data[k]['page']}.html"
+    t = [x for x in tiles if x.get("href") == href]
+    if len(t) != 1:
+        fail(f"home: no single tile linking to {href}")
+    elif not t[0].select_one("img.logo") or not (DOCS / data[k]["logo"]).exists():
+        fail(f"home: {k} tile has no logo, or the logo file is missing")
     ids = [el.get("id") for el in soup[k].select("[id]")]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         fail(f"{k}: duplicate ids {dupes}")
 
-# ---------- 4. Home page links ----------
-page_key = {f"case-studies/{data[k]['page']}.html": k for k in CASES}
-ev = home.select(".ev-step")
-for a in ev:
-    m = re.match(r"^(.*?)\?p=(\d)#(.+)$", a["href"])
-    if not m or m.group(1) not in page_key:
-        fail(f"home: bad step link {a['href']}")
-        continue
-    k, p, anchor = page_key[m.group(1)], int(m.group(2)), m.group(3)
-    ps = [int(x) for x in a["data-p"].split()]
-    if (k, anchor) not in tagged:
-        fail(f"home: {a['href']} points to a step with no principles, or no such step")
-    elif tagged[(k, anchor)] != ps or p not in ps:
-        fail(f"home: {anchor} lists {ps}, the case study says {tagged[(k, anchor)]}")
-if len(ev) != len(tagged):
-    fail(f"home lists {len(ev)} steps, the case studies have {len(tagged)} tagged steps")
-for b in home.select(".principle[data-p]"):
-    p = int(b["data-p"])
-    n = sum(p in ps for ps in tagged.values())
-    if norm(b.select_one(".p-count").get_text()) != f"{n} step" + ("" if n == 1 else "s"):
-        fail(f"home: principle {p} count is wrong (should be {n})")
-
-# ---------- 5. Word budget ----------
+# ---------- 4. Word budget ----------
 total = 0
 print("\nWords on the case study pages (everything in the page body, labels included):")
 for k in CASES:
-    n = words(soup[k].find("main")) + words(soup[k].select_one(".highlight-bar"))
+    n = words(soup[k].find("main"))
     total += n
     print(f"  {k:10} {n}")
 print(f"  {'total':10} {total} (budget {WORD_BUDGET})")
 if total > WORD_BUDGET:
     fail(f"case study pages total {total} words, over the {WORD_BUDGET}-word budget")
 
-# ---------- 6. Nothing n8n-specific; placeholders ----------
+# ---------- 5. Nothing n8n-specific; placeholders ----------
 for f in list(DOCS.rglob("*")) + list(BUILD.rglob("*")):
     if f.is_file() and f.suffix in {".html", ".css", ".js", ".yml", ".md"} and "n8n" in f.read_text().lower():
         fail(f"'n8n' found in {f.relative_to(ROOT)}")
@@ -131,7 +104,6 @@ index_html = (BUILD / "index.html").read_text()
 if "YOUR-PROFILE" in index_html or "you@example.com" in index_html:
     warn("Contact links are still placeholders (docs/_data/home.yml)")
 
-print(f"\n{len(tagged)} tagged steps, {len(ev)} home links")
 for w in warnings:
     print("WARNING: " + w)
 if failures:

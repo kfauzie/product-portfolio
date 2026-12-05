@@ -2,89 +2,77 @@ page: exacare-auto-accept
 company: ExaCare AI
 logo: assets/images/logos/exacare.png
 theme: exacare
-evidence_label: Auto-Accept
-title_lead: "Auto-Accept:"
-title_rest: from decision support to decision automation
-description: "Auto-Accept: from decision support to decision automation. 99.7% precision in production."
+description: "ExaCare AI: built an AI product that skeptical users trust to act on their behalf. 99.7% precision in production."
+
+# Hero: the company name above a one-line headline. (Older pages use title_lead + title_rest instead.)
+headline: Built an AI product that skeptical users trust to act on their behalf for high-stakes activities
+title_lead: ""
+title_rest: ""
 
 tile:
   summary: Built AI that skeptical users trust to act on their behalf
 
 facts:
-  company: ExaCare AI, a Series A startup ($36.5M raised) with an AI admissions platform for US post-acute care facilities
-  role: AI Product Lead, leading three ML engineers, a designer, and frontend and backend engineers as needed
+  company: A well-funded Series A startup ($36.5M raised) with an AI-powered admissions platform for post-acute care facilities.
+  role: AI Product Lead, leading a squad working on its most critical AI product
   when: "2026"
 
 metrics:
-  - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision }
-  - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review }
-  - { before: "", prefix: "", value: "2", suffix: "x", label: pricing }
+  - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision in production }
+  - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
+  - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare AI can charge customers }
 
+intro_heading: About
 why: >-
-  AI that acts on its own, where a wrong call is costly: how I set the bar, prove it
-  with evals and build the tooling myself.
+  Where I led a squad of ML engineers, full-stack engineers and a designer to build an AI
+  product that skeptical, non-technical users trust to **act** on their behalf, and
+  personally built an eval agent that raised my team's velocity and performance.
 
 problem_style: plain
-problem: >-
-  The platform recommended admission decisions, but people still made every one.
-  Facilities that accept within 10 minutes are **~40% more likely to win the patient**,
-  and manual review cost **~0.5 FTE per facility**. Auto-Accept would accept eligible
-  patients automatically, within a minute. The catch: the MVP agreed with human
-  admissions officers **only ~60% of the time**.
+problem: |-
+  Admissions officers receive about 50 referrals a day from hospital partners, each typically over 100 pages, often on top of their main job. They're overworked and short of time for patient care.
 
+  Revenue is at stake too: hospitals are 40% more likely to give the patient to a facility that accepts within 10 minutes.
+
+  When I joined, ExaCare AI already had an AI that recommended admission decisions, but it agreed with humans only 60% of the time.
+
+# rail = a numbered timeline. titled = each step has a title and its own paragraphs.
 steps_layout: rail
+steps_style: titled
 steps:
-  - id: baseline
-    lead: Cleaned the baseline first.
-    text: >-
-      Not every disagreement was an AI error: ~8% of referrals were incomplete, and some
-      rules were too strict or missing. I found them with SQL and Claude and fixed the
-      rules with customers.
-    principles: [1]
+  - id: clean-data
+    lead: Cleaned the data
+    text: |-
+      The AI decided on rules that facilities set, but those rules didn't always match how officers actually decided. With SQL and Claude, I analysed both ways: rules often broken by admitted patients, to remove or tweak, and rules to add, from officers' comments on referrals that passed every rule but were rejected.
   - id: targets
-    lead: Set targets on precision and recall, not agreement.
-    text: >-
-      A wrong acceptance costs far more than a missed one, so I agreed 99.9% precision and
-      75% recall with customers before live testing. We checked feasibility first: 82% of
-      500 past accepted referrals were eligible even under strict rules.
-    principles: [3]
+    lead: Set the right target
+    text: |-
+      A wrong acceptance is very costly: it disrupts a patient's life at a vulnerable moment, damages our customers' relationships with the hospitals that send them patients, and costs us their trust. So I set a very high precision target: 99.9%.
+
+      The trade-off was recall, how much we automated. But 75% recall, on straightforward cases with common insurance plans and no red or yellow flags, still covered the most valuable referrals. I chose *not* to cover plans outside the top 5 or edge cases like incomplete referrals, so the team could focus on the failures that mattered most.
+
+      Before confirming with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still be auto-accepted.
   - id: evals
-    lead: Owned the eval strategy.
-    text: >-
-      We tested on 1,000 past referrals across five facilities, reran after every release
-      and fixed the biggest failure patterns first. When the AI treated past care needs as
-      current, I added a check for a later record saying they'd resolved.
-    principles: [4]
+    lead: Built the eval
+    text: |-
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities. To speed up feedback, I used Claude Code to build an internal agent that compared human and AI decisions with SQL, diagnosed the root cause of each wrong one from the agent log, human comments and referral, and drafted Linear tickets for the highest-impact issues. We reran it after every major release.
   - id: shadow
-    lead: Ran two weeks of shadow mode
-    text: >-
-      on live referrals, deciding without acting, to catch rarer failures like false sex
-      offender registry matches on common names.
-    principles: [6]
-  - id: eval-agent
-    lead: Built an internal eval agent
-    text: >-
-      (SQL, TypeScript, Claude API, Linear MCP, GitHub Actions). Every night it analysed
-      results, prioritised fixes and drafted tickets: analysis went from days to hours,
-      with about five fixes a week.
-    principles: []
+    lead: Earned trust with shadow mode
+    text: |-
+      Once we hit the targets, I proposed and led a shadow mode phase: the AI ran alongside humans without acting. It surfaced failures missing from the eval set, like false sex offender registry matches for common names, and gave customers the confidence to go live.
   - id: guardrails
-    lead: "Launched with guardrails:"
-    text: >-
-      feature flags, office hours only, a per-facility kill switch, an end-of-day review
-      of every acceptance, and an automatic stop if 5 of the last 50 acceptances were
-      reversed.
-    principles: [3, 6]
-  - id: scale
-    lead: Scaled it
-    text: with Retool tools and a playbook, so Customer Success could onboard facilities without Product.
-    principles: []
+    lead: Launched with guardrails
+    text: |-
+      I designed the guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch, tripped automatically if 5 of the last 50 acceptances were reversed, and humans reviewed every decision at the end of the day.
+
+example:
+  title: ""
+  intro: ""
+  items: []
 
 results:
-  - "**99.7% precision and 79% recall** in production, across five facilities and three customers. The automatic stop never triggered."
-  - "**~63% less manual review time**, and average acceptance time down from **76 to 15 minutes**."
-  - "**2x pricing:** a premium feature, from ~$10K to $20K per facility."
+  - "**99.7% precision and 79% recall** in production across five pilot facilities. Every false acceptance traced to information missing from the platform, verified with customers."
+  - "Admissions officers spend **about 63% less time** reviewing admission packages, giving them time back for patient care."
+  - "ExaCare AI can charge **2x as much**, thanks to FTE savings and more patients won through faster acceptance."
 
-hindsight: >-
-  In hindsight, 1,000 referrals was too few to cover every combination of rules and
-  insurance plans. I'd use a larger, stratified set.
+hindsight: ""

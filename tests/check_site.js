@@ -70,35 +70,22 @@ async function settle(page) {
       await ctx.close();
     }
 
-    // ---- Home: principle selection ----
+    // ---- Home tiles and case study numbers ----
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
     const page = await ctx.newPage();
     await page.goto(BASE + "index.html", { waitUntil: "networkidle" });
-    const onFor = () => page.$$eval(".ev-step.on", (as) => as.length);
-    if ((await page.getAttribute('.principle[data-p="1"]', "aria-pressed")) !== "true") fail("home: principle 1 is not selected by default");
-    if ((await onFor()) !== 3) fail(`home: principle 1 highlights ${await onFor()} steps, expected 3`);
-    await page.click('.principle[data-p="3"]');
-    if ((await onFor()) !== 4) fail(`home: principle 3 highlights ${await onFor()} steps, expected 4`);
-    const guardHref = await page.getAttribute('.ev-step[href*="#guardrails"]', "href");
-    if (!guardHref.includes("p=3")) fail(`home: guardrails link should open principle 3, is ${guardHref}`);
-    await page.click('.principle[data-p="6"]');
-    const guardHref6 = await page.getAttribute('.ev-step[href*="#guardrails"]', "href");
-    if (!guardHref6.includes("p=6")) fail(`home: guardrails link should follow the selected principle 6, is ${guardHref6}`);
-
-    // Follow a highlighted step into its case study
-    await page.click('.ev-step[href*="#shadow"]');
+    const order = await page.$$eval(".tile .tile-company", (els) => els.map((e) => e.textContent.trim()));
+    if (order.join() !== "Multiverse,Savvy,ExaCare AI") fail(`home: tile order is ${order}`);
+    if ((await page.$$(".tile img.logo")).length !== 3) fail("home: not every tile has a logo");
+    const logosOk = await page.$$eval(".tile img.logo", (imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0));
+    if (!logosOk) fail("home: a logo didn't load");
+    if ((await page.$$(".principle, .ev-step, .tag")).length) fail("home: principle elements still present");
+    await page.click('.tile[href*="exacare"]');
     await page.waitForLoadState("networkidle");
-    await sleep(400);
-    if ((await page.getAttribute("body", "data-highlight")) !== "6") fail("case study: arriving with ?p=6 doesn't highlight principle 6");
-    const onSteps = await page.$$eval(".step.on", (s) => s.map((e) => e.id));
-    if (onSteps.join() !== "shadow,guardrails") fail(`case study: principle 6 highlights ${onSteps}, expected shadow,guardrails`);
-    if (!(await page.isVisible(".highlight-bar.show"))) fail("case study: highlight bar not shown");
-    await page.click(".highlight-bar button");
-    if (await page.getAttribute("body", "data-highlight")) fail("case study: Clear doesn't remove the highlight");
-    await page.click('#evals .tag');
-    if ((await page.getAttribute("body", "data-highlight")) !== "4") fail("case study: clicking a tag doesn't highlight its principle");
-    await page.click('#evals .tag');
-    if (await page.getAttribute("body", "data-highlight")) fail("case study: clicking the active tag again doesn't clear it");
+    await page.locator(".metrics").scrollIntoViewIfNeeded();
+    await sleep(1600);
+    const nums = await page.$$eval(".metrics [data-count]", (els) => els.map((e) => e.textContent));
+    if (nums.join() !== "99.7,63,2") fail(`case study: numbers ended at ${nums}, expected 99.7,63,2`);
     await ctx.close();
 
     // ---- Screenshots ----
@@ -110,17 +97,6 @@ async function settle(page) {
       await sleep(1500);
       await d.screenshot({ path: `${SHOTS}/${names[i]}-desktop-first-view.png` });
     }
-    await d.goto(BASE + "index.html#how", { waitUntil: "networkidle" });
-    await settle(d);
-    await d.click('.principle[data-p="3"]');
-    await d.locator("#how").scrollIntoViewIfNeeded();
-    await sleep(500);
-    await d.locator("#how").screenshot({ path: `${SHOTS}/home-how-i-work-principle-3.png` });
-    await d.goto(BASE + "case-studies/exacare-auto-accept.html?p=3", { waitUntil: "networkidle" });
-    await settle(d);
-    await d.evaluate(() => document.getElementById("what").scrollIntoView());
-    await sleep(600);
-    await d.screenshot({ path: `${SHOTS}/exacare-highlight-principle-3.png` });
     await desk.close();
 
     const full = await browser.newContext({ viewport: { width: 1440, height: 900 } });

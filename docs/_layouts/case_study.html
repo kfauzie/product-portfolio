@@ -4,19 +4,24 @@ layout: default
 {%- assign home = site.data.home -%}
 {%- assign cs = site.data.case_studies[page.case] -%}
 {%- assign total = home.case_order.size -%}
-{%- for c in home.case_order -%}{%- if c == page.case -%}{%- assign pos = forloop.index -%}{%- assign next_i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- for c in home.case_order -%}{%- if c == page.case -%}{%- assign next_i = forloop.index -%}{%- endif -%}{%- endfor -%}
 {%- if next_i >= total -%}{%- assign next_i = 0 -%}{%- endif -%}
 {%- assign next_key = home.case_order[next_i] -%}
 {%- assign nx = site.data.case_studies[next_key] -%}
 {%- assign has_example = false -%}{%- if cs.example and cs.example.title != "" -%}{%- assign has_example = true -%}{%- endif -%}
+{%- assign intro_heading = cs.intro_heading | default: "Why I picked it" -%}
   <main>
     <section class="cs-hero">
       <div class="container">
         <div class="crumbs reveal">
           <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>All case studies</a>
-          <span class="eyebrow"><span class="dot"></span>Case study {{ pos }} of {{ total }} · {{ cs.company }}</span>
         </div>
+        {%- if cs.headline and cs.headline != "" %}
+        <p class="cs-company reveal reveal-d1"><span class="dot"></span>{{ cs.company }}</p>
+        <h1 class="reveal reveal-d1">{{ cs.headline }}</h1>
+        {%- else %}
         <h1 class="reveal reveal-d1"><span class="lead-name">{{ cs.title_lead }}</span> {{ cs.title_rest }}</h1>
+        {%- endif %}
 
         <ul class="metrics" aria-label="Key results">
           {%- for m in cs.metrics %}
@@ -31,36 +36,31 @@ layout: default
         <dl class="facts">
           <div><dt>Company</dt><dd>{{ cs.facts.company }}</dd></div>
           <div><dt>Role</dt><dd>{{ cs.facts.role }}</dd></div>
-          <div><dt>When</dt><dd>{{ cs.facts.when }}</dd></div>
+          <div><dt>Year</dt><dd>{{ cs.facts.when }}</dd></div>
         </dl>
-        <nav class="toc" aria-label="Sections">
-          <a href="#why">Why I picked it</a>
-          <a href="#problem">The problem</a>
-          <a href="#what">What I did</a>
-          {%- if has_example %}
-          <a href="#example">{{ cs.example.title }}</a>
-          {%- endif %}
-          <a href="#results">Results</a>
-        </nav>
       </aside>
 
       <article class="cs-main">
         <section id="why" class="why reveal">
-          <h2><span class="kicker">01</span>Why I picked it</h2>
-          <p>{{ cs.why | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          <h2><span class="kicker">01</span>{{ intro_heading }}</h2>
+          {{ cs.why | markdownify }}
         </section>
 
         <section id="problem" class="{% if cs.problem_style == 'statement' %}statement{% else %}problem{% endif %} reveal">
           <h2><span class="kicker">02</span>The problem</h2>
-          <p>{{ cs.problem | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          {{ cs.problem | markdownify }}
         </section>
 
         <section id="what">
           <h2 class="reveal"><span class="kicker">03</span>What I did</h2>
-          <ol class="{{ cs.steps_layout }}">
+          <ol class="{{ cs.steps_layout }}{% if cs.steps_style == 'titled' %} titled{% endif %}">
             {%- for s in cs.steps %}
-            {%- capture body %}<p><span class="step-lead">{{ s.lead | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span> {{ s.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% include tags.html p=s.principles %}{% endcapture %}
-            <li class="step reveal{% if cs.steps_layout != 'rail' %}{% cycle '', ' reveal-d1' %}{% endif %}" id="{{ s.id }}" data-p="{{ s.principles | join: ' ' }}">
+            {%- if cs.steps_style == 'titled' %}
+            {%- capture body %}<h3 class="step-title">{{ s.lead }}</h3>{{ s.text | markdownify }}{% endcapture %}
+            {%- else %}
+            {%- capture body %}<p><span class="step-lead">{{ s.lead | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span> {{ s.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endcapture %}
+            {%- endif %}
+            <li class="step reveal{% if cs.steps_layout != 'rail' %}{% cycle '', ' reveal-d1' %}{% endif %}" id="{{ s.id }}">
               {%- if cs.steps_layout == 'cards' %}
               {{ body }}
               {%- else %}
@@ -76,12 +76,10 @@ layout: default
 
         <section id="example" class="panel reveal">
           <h2><span class="kicker">04</span>{{ cs.example.title }}</h2>
-          <p>{{ cs.example.intro | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          {{ cs.example.intro | markdownify }}
           <ul>
             {%- for it in cs.example.items %}
-            <li class="step" id="{{ it.id }}" data-p="{{ it.principles | join: ' ' }}">{{ it.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}
-              {%- include tags.html p=it.principles %}
-            </li>
+            <li id="{{ it.id }}">{{ it.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
             {%- endfor %}
           </ul>
         </section>
@@ -97,7 +95,7 @@ layout: default
           </ul>
           {%- if cs.hindsight != "" %}
           <div class="callout reveal">
-            <p>{{ cs.hindsight | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+            {{ cs.hindsight | markdownify }}
           </div>
           {%- endif %}
         </section>
@@ -108,16 +106,11 @@ layout: default
       <nav class="next-case" aria-label="Next case study">
         <a class="next-link theme-{{ nx.theme }}" href="{{ nx.page }}.html">
           <span>
-            <span class="eyebrow"><span class="dot"></span>{% if next_i == 0 %}Back to case study 1{% else %}Next{% endif %} · {{ nx.company }}</span>
-            <h2>{{ nx.title_lead }} {{ nx.title_rest }}</h2>
+            <span class="eyebrow"><span class="dot"></span>{% if next_i == 0 %}Back to the first case study{% else %}Next case study{% endif %}</span>
+            <h2>{{ nx.company }}</h2>
           </span>
           <span class="arrow" aria-hidden="true"></span>
         </a>
       </nav>
     </div>
   </main>
-
-  <div class="highlight-bar" role="status" aria-hidden="true">
-    <span class="hb-text"></span>
-    <button type="button">Clear</button>
-  </div>

@@ -41,6 +41,14 @@ Applied from Kevin's Notion page "Main page feedback":
 - Order: Multiverse, Savvy, ExaCare. The case study numbers and "Next" links follow.
 - "ExaCare" is now "ExaCare AI" wherever the company is named.
 
+## Page feedback, round 2 (5 December 2026)
+Applied from Kevin's Notion page "Page feedback":
+- **Principles removed everywhere:** the How I work section, the nav link, the chips on every step and the highlighting.
+- **Header:** "Product Portfolio" replaces "KF Kevin Fauzie". The "Product portfolio" label above "Hi, I'm Kevin." and the "Case study 1 of 3" line are gone. Facts say "Year" instead of "When".
+- **ExaCare page rewritten** from Kevin's copy: company name above the headline "Built an AI product that skeptical users trust to act on their behalf for high-stakes activities"; metrics "precision in production", "less manual review time", "what ExaCare AI can charge customers"; an About section with "act" highlighted; a three-paragraph problem; five titled steps; new results. The hindsight note is gone, as in Kevin's version.
+- **Light edits to Kevin's ExaCare copy:** "ExaCare AI" used as the name throughout (his earlier correction); tenses made consistent; "an" added to the headline; one unfinished sentence completed from the Story bank ("so the team could focus on the failures that mattered most").
+- **Word budget:** Kevin's ExaCare copy took the three pages to 1,763 words. To get back under 1,500 without dropping any point, the ExaCare text was tightened, the side-column section list was removed (it repeated the headings) and the "Next" link shows the company name only. Now 1,497.
+
 ## Open points for Kevin
 1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
 2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.

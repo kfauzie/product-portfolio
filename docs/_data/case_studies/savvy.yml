@@ -2,10 +2,11 @@ page: savvy
 company: Savvy
 logo: assets/images/logos/savvy.png
 theme: savvy
-evidence_label: Setup flow and agents
 title_lead: "Savvy:"
 title_rest: building AI agents hands-on, from setup to production
 description: "Savvy: building AI agents hands-on, from setup to production. Time to first agent from 21 to 5 working days."
+
+headline: ""
 
 tile:
   summary: Turned a mission into an AI startup with $252K in revenue
@@ -20,6 +21,7 @@ metrics:
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
   - { before: "", prefix: "", value: "5", suffix: "", label: repeat B2B contracts }
 
+intro_heading: Why I picked it
 why: >-
   AI hands-on: I designed and built the setup flow and the agents myself, from first
   customer call to production.
@@ -32,30 +34,27 @@ problem: >-
   details, because **they didn't know what the agent needed to know**.
 
 steps_layout: stepper
+steps_style: inline
 steps:
   - id: what-matters
     lead: "Found what decides whether an agent works:"
     text: task type, input type, grounding data, how fresh it needs to be, and guidelines and guardrails.
-    principles: [1]
   - id: step-by-step
     lead: "Redesigned setup as a step-by-step flow:"
     text: >-
       one question at a time, smart defaults to confirm rather than type, the technical
       side hidden, and as few clicks as possible.
-    principles: [5]
   - id: tailored
     lead: Tailored the questions
     text: >-
       to the agent type (research, writing or Q&A). At the end, an LLM asked follow-ups
       and recommended guardrails for customers to confirm.
-    principles: [5]
   - id: built-it
     lead: Built it myself
     text: >-
       in HTML and JavaScript, feeding a first-pass agent on LangGraph that we refined to
       production. I dogfooded it, watched design partners use it, and fixed wherever they
       got stuck.
-    principles: [4]
 
 # Optional. Leave title empty to hide the example section.
 example:
@@ -65,30 +64,20 @@ example:
     reports and answered yes or no questions about them, citing every answer.
   items:
     - id: esg-search
-      label: ""
       text: >-
         Agentic search found the reports daily, keeping costs low and data fresh; RAG
         retrieved from them and Pydantic validated inputs and outputs.
-      principles: []
     - id: esg-unknown
-      label: It answered "Unknown" rather than guess
       text: It answered "Unknown" rather than guess.
-      principles: [6]
     - id: esg-answer-key
-      label: Against an answer key, it hit 100% precision and 90%+ recall
       text: Against an answer key from past human reports, it hit 100% precision and 90%+ recall.
-      principles: [3]
     - id: esg-failures
-      label: Fixed failures along the way
       text: >-
         I fixed failures along the way: the agent missed suppliers that reports called
         "partners" (fixed in the prompt), and when the scraper missed a report, the agent
         wrote its own Google searches, with a human fallback.
-      principles: [4]
     - id: esg-impact
-      label: ""
       text: It replaced three months of one person's work, with data updated daily instead of yearly.
-      principles: []
 
 results:
   - "Time to first agent from **21 to 5 working days**."
