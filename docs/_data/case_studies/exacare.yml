@@ -4,10 +4,10 @@ company: ExaCare AI
 page_title: ExaCare
 logo: assets/images/logos/exacare.png
 theme: exacare
-description: "ExaCare AI: built AI product that skeptical users trust to act on their behalf for high-stakes activities."
+description: "ExaCare: built an AI product that sceptical users trust to make high-stakes decisions on their behalf."
 
 # Hero: the company name above a one-line headline. (Older pages use title_lead + title_rest instead.)
-headline: Built AI product that skeptical users trust to act on their behalf for high-stakes activities
+headline: Built an AI product that sceptical users trust to make high-stakes decisions on their behalf
 title_lead: ""
 title_rest: ""
 
@@ -15,61 +15,61 @@ tile:
   summary: Built AI that skeptical users trust to act on their behalf
 
 facts:
-  company: ExaCare is a well-funded Series A startup with $36.5M raised, an AI-powered admissions platform for post-acute care facilities.
-  role: AI Product Lead, leading a squad working on its most critical AI product
+  company: ExaCare is a Series A startup ($36.5M raised) building an AI-powered admissions platform for post-acute care facilities.
+  role: AI Product Lead, leading the squad behind its most critical AI product
   when: "2026"
 
 metrics:
   - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision in production }
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
-  - { before: "", prefix: "", value: "2", suffix: "x", label: what exacare ai can charge customers }
+  - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare can charge customers }
 
 intro_heading: About
 why: >-
-  Where I led a squad of ML engineers, full-stack engineers, and a designer to build an
-  AI product that skeptical non-technical users trust to *decide* on their behalf for
-  high-stakes activities, also where I personally built an eval agent that raised my
-  team's velocity and performance
+  I led a squad of ML engineers, full-stack engineers and a designer to build an AI
+  product that sceptical, non-technical users trust to make high-stakes decisions on
+  their behalf. I also personally built an eval agent that raised my team's velocity
+  and performance.
 
 problem_heading: The Problem
 problem_style: plain
 problem: |-
-  Admissions officers in post-acute care facilities receive about 50 applications daily from their hospital partners. Each referral document is typically more than 100 pages, and often reviewing an admission package is not even their full-time job. They're overworked and don't have time for actual patient care.
+  Admissions officers in post-acute care facilities receive about 50 referrals a day from hospital partners. Each referral document typically runs over 100 pages, and reviewing them often isn't even their full-time job. They're overworked, with little time left for patient care.
 
-  In addition, there's also a revenue implication. Our analysis shows that hospitals are 40% more likely to give the patients to facilities if they accept a referral within the first 10 minutes.
+  There's also a revenue cost: our analysis showed hospitals are 40% more likely to send patients to facilities that accept a referral within 10 minutes.
 
-  When I joined, ExaCare already had an AI that recommended whether a patient should be admitted, but it only agreed with humans 60% of the time.
+  When I joined, ExaCare's AI already recommended whether to admit a patient, but it agreed with humans only 60% of the time.
 
 # rail = a numbered timeline. titled = each step has a title and its own paragraphs.
 steps_layout: rail
 steps_style: titled
 steps:
   - id: clean-data
-    lead: Cleaned the data.
+    lead: Align the rules
     text: |-
-      Our AI made decisions based on rules that facilities set, but the rules may not reflect how human admissions officers actually made the decision. I used SQL and Claude for a two-way analysis: rules that are often broken in patients admitted by the facilities, which suggest the rules have to be removed or tweaked, and rules that may have to be added based on comments made by admissions officers in referrals that didn't fail any rule but were rejected.
+      Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers' comments on referrals that passed every rule but were rejected.
   - id: targets
-    lead: Set the right target.
+    lead: Set the right target
     text: |-
-      A wrong AI acceptance is very costly: it disrupts a patient's life at an already vulnerable moment, damages our customers' relationships with the hospitals that are their source of revenue, and damages ExaCare's credibility with customers. So I set a really high precision target (99.9%).
+      A wrong AI acceptance is costly: it disrupts a patient's life at an already vulnerable moment, damages our customers' relationships with the hospitals that supply their revenue, and erodes ExaCare's credibility. So I set a very high precision target: 99.9%.
 
-      This meant trading off some recall (how much we automated). I decided NOT to focus on insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could concentrate on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also our customers' most desirable referrals, where faster acceptance mattered most for winning the patient, and humans could still accept the rest in the end-of-day review.
+      This meant trading off some recall (how much we automated). I chose NOT to cover insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could focus on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also customers' most desirable referrals, where fast acceptance mattered most for winning the patient; humans could still accept the rest in the end-of-day review.
 
-      Before confirming the targets with pilot customers, I checked feasibility with our lead ML engineer: 99.9% precision was feasible because most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still have been auto-accepted under conservative screening, so I set recall at 75% to account for sampling variation.
+      Before confirming targets with pilot customers, I checked feasibility with our lead ML engineer. 99.9% precision was feasible because most rule checks were deterministic or could be screened conservatively. 82% of sampled accepted referrals would still have been auto-accepted under conservative screening, so I set recall at 75% to allow for sampling variation.
   - id: evals
     lead: Build the eval
     text: |-
-      I benchmarked current agent performance on 1,000 past referrals across five pilot facilities. To speed up the analysis and feedback loop, I used Claude Code to build an internal agent which used SQL to compare human and main agent decisions, pinpoint incorrect rule interpretations that led to those wrong agent decisions, and diagnose the root cause by drawing on the original agent log, human comments, and the referral package.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities. To speed up analysis and feedback, I used Claude Code to build an internal agent that used SQL to compare human and agent decisions, pinpointed the rule misinterpretations behind wrong decisions, and diagnosed root causes from the agent log, human comments and referral package.
 
-      Connected with Linear MCP, it generated draft Linear tickets for the most important issues based on their projected impact on the metrics defined above. After every major release, the eval is rerun.
+      Connected to Linear via MCP, it drafted tickets for the most important issues, ranked by projected impact on our metrics. We rerun the eval after every major release.
   - id: shadow
     lead: Earn trust via shadow mode
     text: |-
-      After meeting the targets on the evals, **I proposed and led the execution of a shadow mode phase**, where the AI ran side by side with humans but didn't automate any decisions yet. This phase had two purposes. The first was to identify failure scenarios that weren't in the original eval set, and the second was to build customer confidence so they would give approval to go live. Here the agent I built found a few rare scenarios, such as false-positive sex offender registry matches for patients with common names
+      Once we hit the eval targets, I proposed and led a shadow mode phase, where the AI ran alongside humans without automating any decisions. It had two goals: find failure scenarios missing from the eval set, and build the customer confidence needed for approval to go live. My agent surfaced a few rare scenarios here, such as false-positive sex offender registry matches for patients with common names.
   - id: guardrails
     lead: Launch with guardrails
     text: |-
-      After receiving customer approval to go live, I designed several guardrails and led the launch. First, we used feature flags to limit the feature to the pilot facilities. Second, automation only ran during office hours, so humans could monitor it. Third, each facility had a kill switch that could be triggered manually, or automatically if 5 of the last 50 acceptances were reversed. Finally, humans reviewed every decision at the end of each day.
+      After customers approved going live, I designed several guardrails and led the launch. Feature flags limited the feature to pilot facilities. Automation ran only during office hours, so humans could monitor it. Each facility had a kill switch, triggered manually or automatically if 5 of the last 50 acceptances were reversed. And humans reviewed every decision at the end of each day.
 
 example:
   title: ""
@@ -77,8 +77,8 @@ example:
   items: []
 
 results:
-  - "99.7% precision and 79% recall in production across five pilot facilities, with all false acceptances traced to information not available in the platform, as verified with customers."
-  - "Admissions officers now spend about 63% less time reviewing admission packages, giving them time back for patient care"
-  - "Allowing ExaCare to charge customers 2x as much as before, thanks to FTE savings and a higher chance of winning patients from faster acceptance."
+  - "99.7% precision and 79% recall in production across five pilot facilities, with every false acceptance traced to information not available in the platform, as verified with customers."
+  - "Admissions officers now spend about 63% less time reviewing admission packages, freeing time for patient care."
+  - "ExaCare can now charge customers 2x as much, thanks to FTE savings and a better chance of winning patients through faster acceptance."
 
 hindsight: ""
