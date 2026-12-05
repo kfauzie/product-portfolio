@@ -7,6 +7,33 @@ hero:
   headline_strong: ""
   headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with a strong focus on both end users and buyers"
 
+# "How I work": after the hero, before Selected work. Each principle links to a step in a case study
+# (case = file name in docs/_data/case_studies, step = that step's id).
+how_i_work:
+  title: How I work
+  link_label: See how
+  items:
+    - heading: I find the real problem before solving it.
+      proof: 'At Multiverse, "no time" turned out to be an excuse. The real problems were irrelevant content, a long wait to apply skills, and insufficient manager support.'
+      case: multiverse
+      step: find-the-real-problem
+    - heading: I focus on what matters, and measure it.
+      proof: At ExaCare, I set a 99.9% precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
+      case: exacare
+      step: set-the-right-target
+    - heading: I start small, test systematically, then scale.
+      proof: At Savvy, we tested each hypothesis with clear criteria, from the problem to solution concepts to paid pilots, before going all in on the agent configuration platform.
+      case: savvy
+      step: decide-how-we-decide
+    - heading: I make sure the work is worth it for the company.
+      proof: "At Multiverse, I made a $10M commercial case that won senior leadership's backing to make retention my product's priority."
+      case: multiverse
+      step: shape-the-strategic-direction
+    - heading: I build it myself when it makes sense.
+      proof: At Savvy, I built the onboarding flow that let us configure every agent automatically, which made agents viable at scale.
+      case: savvy
+      step: make-the-call
+
 # Order of the case studies on the home page and in the "Next" links
 case_order:
   - multiverse

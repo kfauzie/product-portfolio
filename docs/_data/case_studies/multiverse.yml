@@ -35,13 +35,13 @@ problem: >-
 steps_layout: rail
 steps_style: titled
 steps:
-  - id: no-time
+  - id: find-the-real-problem
     lead: 1. Find the problem behind the problem
     text: |-
       The exit surveys' top reason for dropping out was "no time". My instinct said there was more to it because people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they'd open up, then asking friendly but pointed questions. I also talked to coaches and AEs for their view of learners and buyers respectively.
 
       That gave me three hypotheses for why learners dropped out: irrelevant content, a long wait before applying skills at work, and weak manager support. I validated all three with SQL, comparing the relevant metrics for learners who dropped out against the overall learner population.
-  - id: strategy
+  - id: shape-the-strategic-direction
     lead: 2. Shape the strategic direction
     text: |-
       At the time, most of my product's users were in the UK. After our recent fundraise, the company's focus was expanding to the US.
