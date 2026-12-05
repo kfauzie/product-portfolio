@@ -16,7 +16,7 @@ root: ""
           <p class="headline reveal reveal-d2">{% if home.hero.headline_strong != "" %}<strong>{{ home.hero.headline_strong }}</strong> {% endif %}{{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
         </div>
 
-        <h2 class="tiles-head eyebrow reveal">Selected work</h2>
+        <h2 class="tiles-head section-label reveal">Selected work</h2>
         <ul class="tiles" aria-label="Selected work">
           {%- for key in home.case_order %}
           {%- assign tcs = site.data.case_studies[key] %}
@@ -27,7 +27,7 @@ root: ""
         {%- assign hw = home.how_i_work %}
         {%- if hw.items.size > 0 %}
         <section class="how" id="how-i-work" aria-labelledby="how-title">
-          <h2 id="how-title" class="tiles-head eyebrow reveal">{{ hw.title }}</h2>
+          <h2 id="how-title" class="tiles-head section-label reveal">{{ hw.title }}</h2>
           <ul class="principles">
             {%- for p in hw.items %}
             {%- assign pcs = site.data.case_studies[p.case] %}
@@ -47,9 +47,9 @@ root: ""
     {%- if os.title %}
     <section class="section product-os" id="product-os" aria-labelledby="product-os-title">
       <div class="container">
+        <h2 id="product-os-title" class="os-head section-label reveal">{{ os.title }}</h2>
         <div class="os-card reveal">
           <div class="os-text">
-            <h2 id="product-os-title">{{ os.title }}</h2>
             {{ os.body | markdownify }}
           </div>
           <ul class="os-links">
@@ -64,7 +64,7 @@ root: ""
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-inner reveal">
-          <span class="eyebrow">Contact</span>
+          <span class="section-label">Contact</span>
           <h2 id="contact-title">{{ home.contact.title }}</h2>
           {%- if home.contact.line %}
           <p class="contact-line" data-type="inview">{{ home.contact.line }}</p>

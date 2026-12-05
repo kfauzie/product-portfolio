@@ -1,5 +1,5 @@
 {%- comment -%} One case study tile, the same on the home page and under each case study.
-Params: cs (case study data), root ("" or "../"), delay (1-3, for the reveal), role (true on the home page: show the role under the company) {%- endcomment -%}
+Params: cs (case study data), root ("" or "../"), delay (1-3, for the reveal), role (true: show the role under the company) {%- endcomment -%}
 {%- assign cs = include.cs -%}
 <li class="reveal reveal-d{{ include.delay }}">
   <a class="tile theme-{{ cs.theme }}" href="{{ include.root }}case-studies/{{ cs.page }}.html">
