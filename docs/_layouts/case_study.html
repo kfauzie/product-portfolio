@@ -58,7 +58,7 @@ layout: default
             {%- else %}
             {%- capture body %}<p><span class="step-lead">{{ s.lead | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span> {{ s.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endcapture %}
             {%- endif %}
-            <li class="step reveal{% if cs.steps_layout != 'rail' %}{% cycle '', ' reveal-d1' %}{% endif %}" id="{{ s.id }}">
+            <li class="step" id="{{ s.id }}">
               {%- if cs.steps_layout == 'cards' %}
               {{ body }}
               {%- else %}

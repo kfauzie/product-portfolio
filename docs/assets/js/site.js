@@ -89,6 +89,31 @@
     requestAnimationFrame(frame);
   }
 
+  // Case study timeline: each step fades up 12px once, as it scrolls into view. Steps on screen at load,
+  // and (arriving from a "See how" link) the target step and everything above it, show at once.
+  var steps = $$(".step");
+  if (steps.length && !reduce && "IntersectionObserver" in window) {
+    var hashTarget = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    var targetIdx = hashTarget ? steps.indexOf(hashTarget) : -1;
+    var viewTop = hashTarget && targetIdx >= 0 ? hashTarget.getBoundingClientRect().top + window.scrollY - 100 : window.scrollY;
+    var waiting = steps.filter(function (el, i) {
+      if (i <= targetIdx) return false;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      return top > viewTop + window.innerHeight;
+    });
+    waiting.forEach(function (el) { el.classList.add("step-wait"); });
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("step-anim");
+        e.target.classList.remove("step-wait");
+        sio.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    // a frame later, so the hidden state is painted before any step animates in
+    requestAnimationFrame(function () { waiting.forEach(function (el) { sio.observe(el); }); });
+  }
+
   // Reveal on scroll, and start count-ups when they come into view
   var targets = $$(".reveal, [data-inview], [data-count]");
   if ("IntersectionObserver" in window) {
