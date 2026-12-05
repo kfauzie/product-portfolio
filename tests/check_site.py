@@ -91,9 +91,9 @@ for k in CASES:
     more = soup[k].select(".more-cases .tile")
     want = {f"{data[o]['page']}.html" for o in CASES if o != k}
     if {tile_sig(x)[0] for x in more} != want or len(more) != 2:
-        fail(f"{k}: 'More case studies' should show the other two case studies, shows {[tile_sig(x)[0] for x in more]}")
+        fail(f"{k}: 'More work' should show the other two case studies, shows {[tile_sig(x)[0] for x in more]}")
     elif not all(tile_sig(x) in home_sigs for x in more):
-        fail(f"{k}: a 'More case studies' tile differs from its home page tile")
+        fail(f"{k}: a 'More work' tile differs from its home page tile")
     ids = [el.get("id") for el in soup[k].select("[id]")]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
