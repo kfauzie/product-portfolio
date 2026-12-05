@@ -39,23 +39,21 @@ steps:
   - id: find-the-real-problem
     lead: 1. Find the problem behind the problem.
     text: |-
-      The exit surveys’ top reason for dropping out was “no time”. My instinct said there was more to it because people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they’d open up, then asking friendly but pointed questions. I also talked to coaches and AEs for their view of learners and buyers respectively.
+      The exit surveys’ top reason for dropping out was “no time”. My instinct said there was more to it: people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they’d open up, then asking friendly but pointed questions, and asked coaches and AEs for their view of each.
 
-      That gave me three hypotheses for why learners dropped out: irrelevant content, a long wait before applying skills at work, and weak manager support. I validated all three with SQL, comparing the relevant metrics for learners who dropped out against the overall learner population.
+      That gave me three hypotheses: irrelevant content, a long wait before applying skills at work, and weak manager support. I validated all three in SQL, comparing dropouts’ metrics against the overall learner population.
   - id: shape-the-strategic-direction
     lead: 2. Shape the strategic direction.
     text: |-
-      At the time, most of my product’s users were in the UK. After our recent fundraise, the company’s focus was expanding to the US.
-
-      That raised a strategic question: should we improve the existing product or focus on the new market? I argued that we had to fix the product’s fundamentals before taking it to a new market, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value of solving this problem, with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
+      Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. Should we improve the existing product or focus on the new market? I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
   - id: solutions
     lead: 3. Design the solutions.
     text: |-
-      For each problem, I led brainstorms with Learning and Engineering to find a solution: personalised learning for irrelevant content, faster skill application for the long wait to apply skills, and enhanced manager engagement for insufficient manager support, including a manager dashboard and building managers into the curriculum.
+      For each problem, I led brainstorms with Learning and Engineering: personalised learning for irrelevant content, faster skill application for the long wait, and enhanced manager engagement for insufficient support, including a manager dashboard and building managers into the curriculum.
   - id: ab-tests
     lead: 4. Test each hypothesis systematically.
     text: |-
-      We A/B tested each change with separate cohorts, so each solution could be assessed on its own. As leading indicators, we used next-month retention plus problem-specific metrics such as module relevance and manager ratings.
+      We A/B tested each change on a separate cohort, so each could be judged on its own, using next-month retention plus problem-specific metrics such as module relevance and manager ratings as leading indicators.
   - id: rollout
     lead: 5. Roll out to all learners.
     text: |-
@@ -70,6 +68,6 @@ steps:
 results:
   - "My product’s revenue grew from $2M to $20M **in 18 months**"
   - "Average monthly learner retention rose from 87% to 97%, and learners now stay 9.3 months on average, up from 4.9, worth a direct ~$9.5M a year in revenue"
-  - "The improved product also helped sales, with 9 of our top 10 customers enrolled more learners within a year. Account Executives’ product rating rose from 6.9 to 8.3 out of 10"
+  - "The improved product also helped sales, with 9 of our top 10 customers enrolling more learners within a year. Account Executives’ product rating rose from 6.9 to 8.3 out of 10"
 
 hindsight: ""

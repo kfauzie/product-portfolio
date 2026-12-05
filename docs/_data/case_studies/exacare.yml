@@ -34,7 +34,7 @@ why: >-
 problem_heading: The Problem
 problem_style: plain
 problem: |-
-  Admissions officers in post-acute care facilities receive about 50 referrals a day from hospital partners. Each referral document typically runs over 100 pages, and reviewing them often isn’t even their full-time job. They’re overworked, with little time left for patient care.
+  Admissions officers receive about 50 hospital referrals a day, each typically over 100 pages, and reviewing them often isn’t even their full-time job. They’re overworked, with little time left for patient care.
 
   There’s also a revenue cost: our analysis showed hospitals are 40% more likely to send patients to facilities that accept a referral within 10 minutes.
 
@@ -51,25 +51,23 @@ steps:
   - id: set-the-right-target
     lead: Set the right target.
     text: |-
-      A wrong AI acceptance is costly: it disrupts a patient’s life at an already vulnerable moment, damages our customers’ relationships with the hospitals that supply their revenue, and erodes ExaCare’s credibility. So I set a very high precision target: 99.9%.
+      A wrong AI acceptance is costly: it disrupts a vulnerable patient’s life, damages customers’ relationships with the hospitals that supply their revenue, and erodes our credibility. So I set a very high precision target: 99.9%.
 
-      This meant trading off some recall (how much we automated). I chose NOT to cover insurance plans outside the top 5 or edge cases such as incomplete referrals, so my team could focus on the common cases that made up most referrals, and within those, on cases without yellow or red flags. These were also customers’ most desirable referrals, where fast acceptance mattered most for winning the patient; humans could still accept the rest in the end-of-day review.
+      That meant trading off recall (how much we automated). I left out insurance plans outside the top 5 and edge cases like incomplete referrals, focusing on common referrals without yellow or red flags. These were also customers’ most desirable referrals, where fast acceptance mattered most; humans could still accept the rest in the end-of-day review.
 
-      Before confirming targets with pilot customers, I checked feasibility with our lead ML engineer. 99.9% precision was feasible because most rule checks were deterministic or could be screened conservatively. 82% of sampled accepted referrals would still have been auto-accepted under conservative screening, so I set recall at 75% to allow for sampling variation.
+      Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
   - id: evals
     lead: Build the eval.
     text: |-
-      I benchmarked the agent on 1,000 past referrals across five pilot facilities. To speed up analysis and feedback, I used Claude Code to build an internal agent that used SQL to compare human and agent decisions, pinpointed the rule misinterpretations behind wrong decisions, and diagnosed root causes from the agent log, human comments and referral package.
-
-      Connected to Linear via MCP, it drafted tickets for the most important issues, ranked by projected impact on our metrics. We rerun the eval after every major release.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the rules they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
   - id: earn-trust
     lead: Earn trust via shadow mode.
     text: |-
-      Once we hit the eval targets, I proposed and led a shadow mode phase, where the AI ran alongside humans without automating any decisions. It had two goals: find failure scenarios missing from the eval set, and build the customer confidence needed for approval to go live. My agent surfaced a few rare scenarios here, such as false-positive sex offender registry matches for patients with common names.
+      Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. My agent surfaced a few rare ones, such as false sex offender registry matches for patients with common names.
   - id: guardrails
     lead: Launch with guardrails.
     text: |-
-      After customers approved going live, I designed several guardrails and led the launch. Feature flags limited the feature to pilot facilities. Automation ran only during office hours, so humans could monitor it. Each facility had a kill switch, triggered manually or automatically if 5 of the last 50 acceptances were reversed. And humans reviewed every decision at the end of each day.
+      With customer approval, I designed several guardrails and led the launch: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), and humans reviewed every decision at the end of each day.
 
 example:
   title: ""
