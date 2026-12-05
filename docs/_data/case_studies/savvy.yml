@@ -12,8 +12,8 @@ tile:
   summary: Turned a mission into an AI startup with $252K in revenue
 
 facts:
-  company: "Savvy: an agent configuration platform that let non-technical users build AI agents tailored to their own use cases and data."
-  role: Co-founder, did everything from product to some sales to writing some of our production code
+  company: Savvy, an agent configuration platform that let non-technical users build AI agents tailored to their own use cases and data.
+  role: Co-founder, covering product, some sales and some of our production code
   when: 2024 to 2025
 
 metrics:
@@ -22,15 +22,14 @@ metrics:
 
 intro_heading: Why this case?
 why: >-
-  A true zero to one: we started with nothing but a mission, not even a defined problem
+  A true zero to one: we started with only a mission, not even a defined problem
   space. I found what to build and grew it to $252K in revenue.
 
 problem_style: plain
 problem: >-
-  I grew up in rural Indonesia, where the internet gave me access to resources I wouldn't
-  otherwise have had and changed my life's trajectory. Because of that, I care most about
-  speeding up technology adoption among those who are left behind. I then met my
-  co-founder, who shares a similar mission.
+  Growing up in rural Indonesia, the internet gave me access to resources that changed
+  my life's trajectory. That made me care about speeding up technology adoption among
+  those left behind, a mission I later found my co-founder shared.
 
 steps_layout: rail
 steps_style: titled
@@ -38,27 +37,27 @@ steps:
   - id: discover
     lead: 1. Understand customer need
     text: |-
-      To understand the needs of non-technical users in traditional organisations, I designed an interview guide, and my co-founder and I carried out the interviews. We confirmed that they wanted to learn and adopt AI and said they'd pay for it, but didn't know where to start.
+      To understand the needs of non-technical users in traditional organisations, I designed an interview guide, and my co-founder and I conducted the interviews. They wanted to learn and adopt AI and said they'd pay for it, but didn't know where to start.
   - id: concepts
     lead: 2. Design solution concepts
     text: |-
-      From there, I developed two product concepts: an applied upskilling platform focused on AI skills, and an agent configuration platform where users could build AI agents for their own use cases and data. Both tested well in follow-up interviews.
+      I then developed two product concepts: an applied AI upskilling platform, and an agent configuration platform for building AI agents on users' own use cases and data. Both tested well in follow-up interviews.
   - id: decide-how
     lead: 3. Decide how we decide
     text: |-
-      I put forward three criteria on how we'd decide: willingness to pay, user value and implementation ease. We split our prospects into two groups, conducted a sales experiment, then ran pilots with the customers who signed up.
+      I proposed three decision criteria: willingness to pay, user value and implementation ease. We split our prospects into two groups, ran a sales experiment, then piloted with the customers who signed up.
   - id: the-call
     lead: 4. Make the call
     text: |-
-      My co-founder and I chose agent configuration, because it came out clearly ahead on three fronts:
+      My co-founder and I chose agent configuration, which came out clearly ahead on all three:
 
-      - **Willingness to pay:** Customers were more willing to pay for agents, because they saw them as software, which they were already used to buying. Even upskilling customers turned out to want the same thing in the end, which was to build an agent, so we didn't get the extra seats per contract we'd expected: most teams only needed one person to do that.
-      - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, what they really wanted was to save time and labor, for example, not needing to hire an intern, and get rid of tedious tasks.
-      - **Implementation ease:** We'd assumed agent configuration would be harder to build, but it became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the requisite inputs to configure each agent automatically.
+      - **Willingness to pay:** Customers saw agents as software, which they were used to buying, so were more willing to pay. Even upskilling customers ultimately just wanted to build an agent, which most teams needed only one person for, so we didn't get the extra seats per contract we'd expected.
+      - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, they wanted to save time and labour (for example, not hiring an intern) and get rid of tedious tasks.
+      - **Implementation ease:** We'd assumed agents would be harder to build, but they became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the inputs to configure each agent automatically.
   - id: sell-build
     lead: 5. Sell and build
     text: |-
-      We went back to the prospects from our discovery interviews, converted several into paying customers, and built agents for them. Many came back for more work or referred us to others.
+      We returned to our discovery prospects, converted several into paying customers and built their agents. Many came back for more work or referred others.
 
 example:
   title: ""
