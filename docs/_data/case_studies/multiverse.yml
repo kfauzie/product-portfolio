@@ -18,8 +18,8 @@ facts:
   when: 2022 to 2024
 
 metrics:
-  - { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue in 18 months }
   - { before: "87%", prefix: "", value: "97", suffix: "%", label: average monthly user retention }
+  - { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue in 18 months }
 
 intro_heading: Why this one
 why: >-
