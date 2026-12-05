@@ -17,7 +17,7 @@ tile:
 
 facts:
   company: ExaCare is a Series A startup ($36.5M raised) building an AI-powered admissions platform for post-acute care facilities.
-  role: Senior Product Manager (AI), leading the squad behind its most critical AI product
+  role: Product lead for Auto-Accept, which would automate referral acceptance on behalf of admissions officers, based on the criteria their facilities set
   when: "2026"
 
 metrics:
@@ -47,7 +47,7 @@ steps:
   - id: clean-data
     lead: Start with a clean dataset
     text: |-
-      Our AI decided based on rules that facilities set, but those rules might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: rules often broken by admitted patients, which might need removing or tweaking, and rules that might need adding, based on officers’ comments on referrals that passed every rule but were rejected.
+      Our AI decided based on criteria that facilities set, but those criteria might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: criteria often broken by admitted patients, which might need removing or tweaking, and criteria that might need adding, based on officers’ comments on referrals that passed every criterion but were rejected.
   - id: set-the-right-target
     lead: Set the right target
     text: |-
@@ -55,11 +55,11 @@ steps:
 
       That meant trading off recall (how much we automated). I left out insurance plans outside the top 5 and edge cases like incomplete referrals, focusing on common referrals without yellow or red flags. These were also customers’ most desirable referrals, where fast acceptance mattered most; humans could still accept the rest in the end-of-day review.
 
-      Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
+      Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most criteria checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
   - id: evals
     lead: Build the eval loop and improve from it
     text: |-
-      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the rules they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
   - id: earn-trust
     lead: Earn trust via shadow mode
     text: |-
