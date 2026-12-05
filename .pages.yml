@@ -28,6 +28,16 @@ content:
         description: "File names in docs/_data/case_studies, without .yml: exacare, multiverse, savvy"
         type: string
         list: true
+      - name: product_os
+        label: Product operating system (after the case studies)
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: body, label: Text, type: text }
+          - { name: primary_label, label: First button text (dark), type: string }
+          - { name: primary_url, label: First button link, type: string }
+          - { name: secondary_label, label: Second button text (light), type: string }
+          - { name: secondary_url, label: Second button link, type: string }
       - name: contact
         label: Contact
         type: object

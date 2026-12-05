@@ -21,6 +21,24 @@ root: ""
       </div>
     </section>
 
+    {%- assign os = home.product_os %}
+    {%- if os.title %}
+    <section class="section product-os" id="product-os" aria-labelledby="product-os-title">
+      <div class="container">
+        <div class="os-card reveal">
+          <div class="os-text">
+            <h2 id="product-os-title">{{ os.title }}</h2>
+            <p>{{ os.body | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+          </div>
+          <ul class="os-links">
+            <li><a class="btn btn-primary" href="{{ os.primary_url }}" target="_blank" rel="noopener noreferrer">{{ os.primary_label }}</a></li>
+            <li><a class="btn btn-ghost" href="{{ os.secondary_url }}" target="_blank" rel="noopener noreferrer">{{ os.secondary_label }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-card reveal">
