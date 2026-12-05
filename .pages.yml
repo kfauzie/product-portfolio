@@ -21,6 +21,7 @@ content:
         type: object
         fields:
           - { name: title, label: Big headline, type: string }
+          - { name: role, label: Line under the headline, type: string }
           - { name: headline_strong, label: Headline (bright part), type: text }
           - { name: headline_rest, label: Headline (grey part; wrap words in **double asterisks** to show them dark), type: text }
       - name: how_i_work

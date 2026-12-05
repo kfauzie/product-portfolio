@@ -7,7 +7,12 @@ root: ""
     <section class="hero" id="work" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-grid">
-          <h1 id="hero-title" data-type="load">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+          <div class="hero-head">
+            <h1 id="hero-title" data-type="load">{{ home.hero.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+            {%- if home.hero.role %}
+            <p class="hero-role reveal reveal-d1">{{ home.hero.role }}</p>
+            {%- endif %}
+          </div>
           <p class="headline reveal reveal-d2">{% if home.hero.headline_strong != "" %}<strong>{{ home.hero.headline_strong }}</strong> {% endif %}{{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
         </div>
 

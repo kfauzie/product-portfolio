@@ -166,6 +166,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 }
 .type-caret.done { opacity: 0; animation: none; }
 @keyframes caret-blink { 50% { opacity: 0; } }
+.hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
 .hero .headline strong { color: var(--text); font-weight: 500; }
 .hero .headline { color: var(--muted); }
 
