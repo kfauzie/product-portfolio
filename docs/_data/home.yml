@@ -3,9 +3,10 @@ description: "Kevin Fauzie: 7 years of strategic product management and 3 years 
 
 hero:
   title: Hi, I’m Kevin
+  role: B2B AI Product Manager
   # Bold (**…**) words show in dark text; the rest is grey
   headline_strong: ""
-  headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with strong user and commercial instincts."
+  headline_rest: "I combine strong user and commercial instincts from 7 years of **strategic product management** with AI know-how and hands-on technical skills from 3 years of **building AI products** that customers trust with real work."
 
 # "How I work": after Selected work. Ordered row by row so each case study's two principles sit in the column under its tile. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
