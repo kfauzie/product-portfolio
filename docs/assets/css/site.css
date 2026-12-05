@@ -144,12 +144,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .type-caret.done { opacity: 0; animation: none; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 .hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
-/* Intro highlights: dark text on a soft lavender marker, so they stand out from the grey */
-.hero .headline strong {
-  color: var(--text); font-weight: 500;
-  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--savvy) 22%, transparent) 58%);
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.1em;
-}
+/* Intro highlights: dark and bold (Geist 600) against the grey */
+.hero .headline strong { color: var(--text); font-weight: 600; }
 .hero .headline { color: var(--muted); }
 
 /* ---------- Home: how I work. A light list, not cards: a hairline above each principle ---------- */
