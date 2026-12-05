@@ -58,15 +58,16 @@ steps:
   - id: delivery
     lead: "Delivered with curriculum and engineering:"
     text: >-
-      role and skill assessments with personalised pathways, and a revamped manager
-      experience with automated milestone emails.
+      role and skill assessments with personalised pathways, early workplace projects, and
+      a revamped manager experience with automated milestone emails.
   - id: ab-tests
     lead: A/B tested each fix
     text: "against targets set in advance: +5pp next-month retention and +10% on its leading indicator."
   - id: platform
     lead: "Scaled beyond my area:"
     text: >-
-      made all three reusable platform capabilities, adopted across products, and wrote a Product Playbook I taught to other PMs.
+      turned all three into platform capabilities, adopted across products (manager
+      engagement by all), and wrote a Product Playbook I taught to other PMs.
 
 results:
   - "Revenue grew from ~$2M to **$20M in 18 months**."

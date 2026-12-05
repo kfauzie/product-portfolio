@@ -14,7 +14,7 @@ layout: default
     <section class="cs-hero">
       <div class="container">
         <div class="crumbs reveal">
-          <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>Back</a>
+          <a href="../index.html#work"><span class="arrow back" aria-hidden="true"></span>All case studies</a>
         </div>
         {%- if cs.headline and cs.headline != "" %}
         <p class="cs-company reveal reveal-d1"><span class="dot"></span>{{ cs.company }}</p>
@@ -38,6 +38,15 @@ layout: default
           <div><dt>Role</dt><dd>{{ cs.facts.role }}</dd></div>
           <div><dt>Year</dt><dd>{{ cs.facts.when }}</dd></div>
         </dl>
+        <nav class="toc" aria-label="Sections">
+          <a href="#why">{{ intro_heading }}</a>
+          <a href="#problem">The problem</a>
+          <a href="#what">What I did</a>
+          {%- if has_example %}
+          <a href="#example">{{ cs.example.title }}</a>
+          {%- endif %}
+          <a href="#results">Results</a>
+        </nav>
       </aside>
 
       <article class="cs-main">
@@ -106,7 +115,7 @@ layout: default
       <nav class="next-case" aria-label="Next case study">
         <a class="next-link theme-{{ nx.theme }}" href="{{ nx.page }}.html">
           <span>
-            <span class="eyebrow"><span class="dot"></span>Next</span>
+            <span class="eyebrow"><span class="dot"></span>{% if next_i == 0 %}Back to the first case study{% else %}Next case study{% endif %}</span>
             <h2>{{ nx.company }}</h2>
           </span>
           <span class="arrow" aria-hidden="true"></span>

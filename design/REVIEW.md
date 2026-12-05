@@ -52,6 +52,9 @@ Applied from Kevin's Notion page "Page feedback":
 ## ExaCare step 2 (5 December 2026)
 "Set the right target" now uses Kevin's own text word for word ("NOT" shown as italic *not*). It added about 70 words, so room was made elsewhere, keeping every fact: repeats removed on ExaCare (the end-of-day review was in both step 2 and step 5), small trims to ExaCare's About, problem, steps 1, 3 and 4, two Multiverse lines and two Savvy lines; "All case studies" became "Back" and "Next case study" became "Next". The section numbers above each heading are decorative, so they're hidden from screen readers and not counted. Total: 1,499 words.
 
+## Kevin's copy restored (5 December 2026)
+Kevin asked for his copy to be used exactly as written, and never trimmed unless he asks. The ExaCare page now uses his "Page feedback" text and his step 2 word for word. Every trim made for the word budget is undone, on all three pages and in the labels ("All case studies", "Next case study", the section links). The 1,500-word budget is now a warning in `tests/check_site.py`, not a failure; the pages total 1,766 words. Two exceptions, both names rather than wording: the page title and metric label use "ExaCare AI", following Kevin's earlier correction, while his prose keeps "ExaCare" as he wrote it; and "act" is highlighted, as his notes asked.
+
 ## Open points for Kevin
 1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
 2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.

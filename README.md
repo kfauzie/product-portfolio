@@ -33,7 +33,8 @@ Design decisions and open points: `design/REVIEW.md`.
 2. **No invented claims.** Every number and detail comes from Kevin. New details come from his Story bank in Notion.
 3. **Keep it company-neutral:** no mention of a specific employer being applied to. The check fails on "n8n".
 4. **Three headline metrics per case study,** short labels, no explanations. Each number must also appear in that page's story; the check enforces it.
-5. **Word budget:** the three case study pages together stay under **1,500 words**, counting everything a visitor reads in the page body (labels included, header and footer excluded). The check fails above that.
+5. **Kevin's wording is used exactly as he writes it.** Never trim, shorten or reword his copy unless he asks.
+6. **Word budget:** aim for under **1,500 words** across the three case study pages (everything read in the page body, labels included). The check warns above that; it doesn't fail, because rule 5 comes first.
 
 ## Layout
 
@@ -120,7 +121,7 @@ This builds the site into `_build/` with the same Jekyll as GitHub Pages, then c
 - every section is present, with exactly 3 headline metrics
 - each headline number also appears in that page's story
 - every case study has a home page tile with its logo, and no page has duplicate ids
-- the three case study pages are under 1,500 words, with the count for each page printed
+- the word count for each case study page, with a warning above 1,500
 - no "n8n" anywhere
 
 It also warns while the contact placeholders remain.
