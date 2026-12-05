@@ -52,7 +52,7 @@ Live benchmark sites couldn't be fetched from the build environment, so the patt
 ### Colour (one hue per meaning)
 | Role | Value | Use |
 |---|---|---|
-| Background | `#000000` | Page |
+| Background | `#fafafa` | Page (light theme since 5 December 2026; see REVIEW.md) |
 | Surface | `#0c0c0e` / `#141418` | Tiles, panels |
 | Line | `rgba(255,255,255,0.10)` | Borders, dividers |
 | Text | `#f5f5f7` | Body and numbers |

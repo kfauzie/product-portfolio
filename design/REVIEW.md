@@ -62,6 +62,10 @@ Kevin found the fonts too big and the horizontal space unused. Changes, modelled
 - **Case study pages:** logo and company above the headline, company facts beside it (no longer in a side column), a slimmer metrics band, then each section as a row: heading on the left (sticky while you read), content on the right at a readable width. Results sit side by side. The side-column section links are gone; the left-column headings do that job. The "Next" link shows the next company's logo and name.
 - **Copy:** ExaCare step 2 updated to Kevin's latest text, word for word; "act" in About became "decide", shown in the accent colour.
 
+## Light theme and More case studies (5 December 2026)
+- **Light theme**, chosen by Kevin after he shared n8n.io, Intercom and beam.org as references (the environment was opened to those three sites so they could be studied; Beam's styles stayed blocked, so only its structure was seen). Off-white background with a dot grid behind the heroes, soft grey borderless cards, dark text, monospaced all-caps labels and pill buttons (JetBrains Mono, self-hosted), headline weight 500. Case study colours were darkened to read on white: green #047857, amber #b45309, violet #6d28d9.
+- **More case studies:** each case study ends with the other two tiles, from the same template as the home page.
+
 ## Open points for Kevin
 1. **Setup flow designs (Savvy):** not on the page yet. Add screenshots, or ask for a recreation labelled as one.
 2. **Contact:** the LinkedIn and email placeholders are still in `docs/_data/home.yml`.
