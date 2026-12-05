@@ -11,6 +11,14 @@ root: ""
           <p class="headline reveal reveal-d2">{% if home.hero.headline_strong != "" %}<strong>{{ home.hero.headline_strong }}</strong> {% endif %}{{ home.hero.headline_rest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
         </div>
 
+        <h2 class="tiles-head eyebrow reveal">Selected work</h2>
+        <ul class="tiles" aria-label="Selected work">
+          {%- for key in home.case_order %}
+          {%- assign tcs = site.data.case_studies[key] %}
+          {% include tile.html cs=tcs root="" delay=forloop.index %}
+          {%- endfor %}
+        </ul>
+
         {%- assign hw = home.how_i_work %}
         {%- if hw.items.size > 0 %}
         <section class="how" id="how-i-work" aria-labelledby="how-title">
@@ -27,14 +35,6 @@ root: ""
           </ul>
         </section>
         {%- endif %}
-
-        <h2 class="tiles-head eyebrow reveal">Selected work</h2>
-        <ul class="tiles" aria-label="Selected work">
-          {%- for key in home.case_order %}
-          {%- assign tcs = site.data.case_studies[key] %}
-          {% include tile.html cs=tcs root="" delay=forloop.index %}
-          {%- endfor %}
-        </ul>
       </div>
     </section>
 

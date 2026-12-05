@@ -7,7 +7,7 @@ hero:
   headline_strong: ""
   headline_rest: "I combine 7 years of **strategic product management** with 3 years of **building AI products hands-on**, mostly in B2B, with strong user and commercial instincts."
 
-# "How I work": after the hero, before Selected work. Each principle links to a step in a case study
+# "How I work": after Selected work. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
 how_i_work:
   title: How I work
@@ -30,7 +30,7 @@ how_i_work:
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I build it myself when it makes sense.
-      proof: At Savvy, I built the onboarding flow that let us configure every agent automatically, which made agents viable at scale.
+      proof: At Savvy, I built the onboarding flow that collected every input needed to configure a first version of each agent, so we could build production-grade agents fast and at scale.
       case: savvy
       step: make-the-call
 
