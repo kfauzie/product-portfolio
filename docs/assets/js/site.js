@@ -58,7 +58,7 @@
     if (hero) { var startHero = typeOut(hero, [70, 100]); setTimeout(startHero, 300); }
     var line = $('[data-type="inview"]');
     if (line) {
-      var startLine = typeOut(line, [32, 50]);
+      var startLine = typeOut(line, [22, 36]);
       if ("IntersectionObserver" in window) {
         var lio = new IntersectionObserver(function (entries) {
           if (!entries[0].isIntersecting) return;

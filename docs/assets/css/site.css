@@ -19,9 +19,10 @@
   /* Link accent: the hero glow’s lavender, dark enough for AA on every light background */
   --link: var(--savvy);
 
-  /* Two fonts, from Google Fonts: Fraunces for headings, Geist for everything else */
+  /* Two fonts, from Google Fonts: Instrument Serif (regular only) for headings, Geist for everything else.
+     Instrument Serif has no bold: never set it above 400. */
   --body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   --max: 80rem;
   --read: 46rem;
@@ -107,8 +108,8 @@ strong { font-weight: 500; color: var(--text); }
   font-family: var(--body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
 }
 .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
-.display { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.02; font-weight: 500; }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.02em; margin: 0; }
+.display { font-family: var(--display); letter-spacing: normal; line-height: 1.02; font-weight: 400; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: normal; margin: 0; }
 .section { padding: 4.5rem 0; }
 
 /* ---------- Home: hero ---------- */
@@ -128,7 +129,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 }
 /* Greeting, then the intro directly under it, sharing one left edge */
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.hero h1 { font-size: clamp(2.8rem, 6.2vw, 4.5rem); line-height: 1.02; letter-spacing: normal; margin: 0; }
 .hero .headline {
   font-family: var(--body); font-weight: 400;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55;
@@ -138,12 +139,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .type-ch { opacity: 0.18; }
 .type-ch.on { opacity: 1; }
 .type-caret {
-  display: inline-block; width: 0.07em; height: 0.82em; margin: 0 0.02em -0.04em 0.03em; vertical-align: baseline;
+  display: inline-block; width: 0.04em; height: 0.78em; margin: 0 0.02em -0.04em 0.03em; vertical-align: baseline;
   background: currentColor; animation: caret-blink 1s steps(1) infinite; transition: opacity 0.4s;
 }
 .type-caret.done { opacity: 0; animation: none; }
 @keyframes caret-blink { 50% { opacity: 0; } }
-.hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
+.hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 2.25vw, 1.7rem); line-height: 1.2; letter-spacing: normal; color: var(--text); }
 .hero .headline strong { color: var(--text); font-weight: 500; }
 .hero .headline { color: var(--muted); }
 
@@ -152,7 +153,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; }
 @media (max-width: 56rem) { .principles { grid-template-columns: 1fr; gap: 1.5rem; } }
 .principle { display: flex; flex-direction: column; padding: 1rem 1.5rem 0 0; border-top: 2px solid color-mix(in srgb, var(--accent) 35%, white); }
-.principle h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; color: var(--text); }
+.principle h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 400; letter-spacing: normal; color: var(--text); }
 .principle p { margin: 0.5rem 0 0; flex: 1; font-size: 0.95rem; line-height: 1.6; color: var(--body-text); }
 .principle-link {
   align-self: flex-start; margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem;
@@ -184,7 +185,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .tile .tile-name { display: flex; flex-direction: column; line-height: 1.25; }
 .tile .tile-company { font-weight: 500; font-size: 0.95rem; }
 .tile .tile-role { font-size: 0.8125rem; color: var(--muted); }
-.tile .tile-line { margin: 1.5rem 0 0; flex: 1; font-family: var(--display); font-weight: 500; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.38; letter-spacing: -0.015em; color: var(--text); }
+.tile .tile-line { margin: 1.5rem 0 0; flex: 1; font-family: var(--display); font-weight: 400; font-size: clamp(1.25rem, 1.7vw, 1.45rem); line-height: 1.3; letter-spacing: normal; color: var(--text); }
 /* "More" uses the same accent link style as "See how" */
 .tile .cta { align-self: flex-start; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-underline-offset: 3px; }
 .tile:hover .cta { text-decoration: underline; }
@@ -199,7 +200,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
   background: var(--surface);
 }
 .os-text { flex: 1 1 30rem; max-width: 44rem; }
-.os-card h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; color: #fff; }
+.os-card h2 { font-size: clamp(1.8rem, 3.4vw, 2.55rem); line-height: 1.1; letter-spacing: normal; margin: 0; color: #fff; }
 .os-card p { margin: 0.75rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: #c9c9ce; }
 /* Dark tile: same near-black as the dark buttons; buttons flip to white and outlined */
 .os-card { background: var(--text); }
@@ -226,7 +227,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%);
 }
 .contact-inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-.contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0.75rem 0 0; }
+.contact h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: normal; margin: 0.75rem 0 0; }
 .contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .contact .btn-ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
@@ -256,7 +257,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 @media (max-width: 56rem) { .cs-hero-grid { grid-template-columns: 1fr; } }
 .cs-company { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-weight: 500; font-size: 1rem; color: var(--text); }
 .cs-company .logo { width: 2rem; height: 2rem; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
-.cs-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.12; letter-spacing: -0.02em; margin: 1rem 0 0; max-width: 46rem; }
+.cs-hero h1 { font-size: clamp(2.15rem, 3.8vw, 3.2rem); line-height: 1.1; letter-spacing: normal; margin: 1rem 0 0; max-width: 46rem; }
 .cs-hero h1 .lead-name { color: var(--accent); }
 .facts { margin: 0; display: grid; gap: 0.9rem; padding-left: 1.5rem; border-left: 1px solid var(--line); }
 @media (max-width: 56rem) { .facts { padding: 1.25rem 0 0; border-left: 0; border-top: 1px solid var(--line); } }
@@ -267,8 +268,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .metrics { list-style: none; padding: 0; margin: 2.75rem 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .metrics li { padding: 1.6rem 1.5rem 1.6rem 0; }
 .metrics li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-.metrics { --size: clamp(2.5rem, 4.6vw, 3.9rem); }
-.metrics .num { display: flex; align-items: center; height: var(--size); gap: 0; font-family: var(--display); font-weight: 500; font-size: var(--size); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metrics { --size: clamp(2.8rem, 5.2vw, 4.35rem); }
+.metrics .num { display: flex; align-items: center; height: var(--size); gap: 0; font-family: var(--display); font-weight: 400; font-size: var(--size); line-height: 1; letter-spacing: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metrics .num.long { font-size: clamp(2.1rem, 3.3vw, 2.9rem); }
 .metrics .num .arrow { width: 0.55em; height: 0.55em; color: var(--accent); margin: 0 0.18em; }
 .metrics .label { display: block; margin-top: 0.6rem; color: var(--accent); font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -283,7 +284,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .cs-section { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 4rem; padding: 3.25rem 0; border-top: 1px solid var(--line); }
 .cs-section:first-child { border-top: 0; }
 @media (max-width: 56rem) { .cs-section { grid-template-columns: 1fr; padding: 2.5rem 0; } }
-.cs-section > h2 { font-size: 1.3rem; line-height: 1.25; align-self: start; position: sticky; top: 5.5rem; }
+.cs-section > h2 { font-size: 1.5rem; line-height: 1.2; align-self: start; position: sticky; top: 5.5rem; }
 @media (max-width: 56rem) { .cs-section > h2 { position: static; } }
 .cs-section > h2 .kicker { display: block; font-family: var(--body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.5rem; }
 .cs-section-body > p { max-width: var(--read); }
@@ -326,7 +327,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; font-optical-sizing:
 .js .step.reveal:target { opacity: 1; transform: none; }
 .step:target > .rail-card, .step:target.card { animation: step-arrive 1.5s ease-out 0.2s both; }
 @keyframes step-arrive { from { background: color-mix(in srgb, var(--accent) 12%, transparent); } to { background: transparent; } }
-.titled .step-title { font-size: 1.1rem; line-height: 1.3; margin: 0 0 0.55rem; color: var(--text); }
+.titled .step-title { font-size: 1.25rem; line-height: 1.25; margin: 0 0 0.55rem; color: var(--text); }
 .rail-card p { max-width: var(--read); }
 .titled .rail-card p + p { margin-top: 0.85rem; }
 .titled .rail-card ul { margin: 0.85rem 0 0; padding-left: 1.1rem; }
