@@ -21,7 +21,7 @@ metrics:
   - { before: "$2M", prefix: "$", value: "20", suffix: "M", label: revenue in 18 months }
   - { before: "87%", prefix: "", value: "97", suffix: "%", label: average monthly user retention }
 
-intro_heading: What this shows
+intro_heading: Why this one
 why: >-
   How I found the problem behind the problem, shaped the strategic direction of a large,
   fast-growing organisation, and systematically tested my hypotheses before scaling them.

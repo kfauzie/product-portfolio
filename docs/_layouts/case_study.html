@@ -5,7 +5,7 @@ layout: default
 {%- assign cs = site.data.case_studies[page.case] -%}
 {%- assign total = home.case_order.size -%}
 {%- assign has_example = false -%}{%- if cs.example and cs.example.title != "" -%}{%- assign has_example = true -%}{%- endif -%}
-{%- assign intro_heading = cs.intro_heading | default: "What this shows" -%}
+{%- assign intro_heading = cs.intro_heading | default: "Why this one" -%}
 {%- assign problem_heading = cs.problem_heading | default: "The problem" -%}
   <main>
     <section class="cs-hero">
