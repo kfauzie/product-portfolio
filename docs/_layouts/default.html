@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if cs %}
-  <title>{{ cs.company }} · Kevin Fauzie</title>
+  <title>{{ cs.page_title | default: cs.company }} · Kevin Fauzie</title>
   <meta name="description" content="{{ cs.description }}">
   <meta property="og:title" content="{% if cs.headline != "" %}{{ cs.company }}: {{ cs.headline }}{% else %}{{ cs.title_lead }} {{ cs.title_rest }}{% endif %}">
   <meta property="og:description" content="{{ cs.description }}">

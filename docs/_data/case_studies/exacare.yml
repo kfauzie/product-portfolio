@@ -1,5 +1,7 @@
 page: exacare-auto-accept
 company: ExaCare AI
+# Name above the headline on this case study's page (the tiles use company)
+page_title: ExaCare
 logo: assets/images/logos/exacare.png
 theme: exacare
 description: "ExaCare AI: built AI product that skeptical users trust to act on their behalf for high-stakes activities."
@@ -20,7 +22,7 @@ facts:
 metrics:
   - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision in production }
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
-  - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare AI can charge customers }
+  - { before: "", prefix: "", value: "2", suffix: "x", label: what exacare ai can charge customers }
 
 intro_heading: About
 why: >-
@@ -29,6 +31,7 @@ why: >-
   high-stakes activities, also where I personally built an eval agent that raised my
   team's velocity and performance
 
+problem_heading: The Problem
 problem_style: plain
 problem: |-
   Admissions officers in post-acute care facilities receive about 50 applications daily from their hospital partners. Each referral document is typically more than 100 pages, and often reviewing an admission package is not even their full-time job. They're overworked and don't have time for actual patient care.

@@ -50,6 +50,7 @@ content:
         options: { values: [exacare, multiverse, savvy] }
       - { name: company, label: Company, type: string }
       - { name: logo, label: Logo (square), type: image }
+      - { name: page_title, label: Name above the headline (optional; defaults to Company), type: string }
       - { name: headline, label: Headline under the company name, type: text, description: "If set, the page shows the company name above this headline. If empty, it uses the two title fields below." }
       - { name: title_lead, label: Title (coloured part; only if no headline), type: string }
       - { name: title_rest, label: Title (rest; only if no headline), type: string }
@@ -79,6 +80,7 @@ content:
           - { name: label, label: Label, type: string }
       - { name: intro_heading, label: First section heading, type: string, description: "For example: About, or Why I picked it" }
       - { name: why, label: First section text, type: text, description: "*Single asterisks* show words in the accent colour. Leave a blank line between paragraphs." }
+      - { name: problem_heading, label: Problem section heading (optional; defaults to The problem), type: string }
       - name: problem_style
         label: Problem style
         type: select

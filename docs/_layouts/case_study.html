@@ -6,6 +6,7 @@ layout: default
 {%- assign total = home.case_order.size -%}
 {%- assign has_example = false -%}{%- if cs.example and cs.example.title != "" -%}{%- assign has_example = true -%}{%- endif -%}
 {%- assign intro_heading = cs.intro_heading | default: "Why I picked it" -%}
+{%- assign problem_heading = cs.problem_heading | default: "The problem" -%}
   <main>
     <section class="cs-hero">
       <div class="container">
@@ -14,7 +15,7 @@ layout: default
         </div>
         <div class="cs-hero-grid">
           <div class="cs-hero-text">
-            <p class="cs-company reveal reveal-d1"><img class="logo" src="../{{ cs.logo }}" alt="" width="32" height="32">{{ cs.company }}</p>
+            <p class="cs-company reveal reveal-d1"><img class="logo" src="../{{ cs.logo }}" alt="" width="32" height="32">{{ cs.page_title | default: cs.company }}</p>
             {%- if cs.headline and cs.headline != "" %}
             <h1 class="reveal reveal-d1">{{ cs.headline }}</h1>
             {%- else %}
@@ -43,7 +44,7 @@ layout: default
       </section>
 
       <section id="problem" class="cs-section {% if cs.problem_style == 'statement' %}statement{% else %}problem{% endif %} reveal">
-        <h2><span class="kicker" aria-hidden="true">02</span>The problem</h2>
+        <h2><span class="kicker" aria-hidden="true">02</span>{{ problem_heading }}</h2>
         <div class="cs-section-body">{{ cs.problem | markdownify }}</div>
       </section>
 
