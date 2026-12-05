@@ -133,7 +133,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .section { padding: 4.5rem 0; }
 
 /* ---------- Home: hero ---------- */
-.hero { position: relative; padding: 4.5rem 0 4rem; overflow: hidden; }
+.hero { position: relative; padding: 4.5rem 0 4.5rem; overflow: hidden; isolation: isolate; }
+/* Soft glow in the case study colours, very low strength, behind the dot grid */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(40rem 26rem at 88% 0%, color-mix(in srgb, var(--savvy) 7%, transparent), transparent 70%),
+    radial-gradient(36rem 24rem at 8% 10%, color-mix(in srgb, var(--exacare) 5%, transparent), transparent 70%),
+    radial-gradient(30rem 20rem at 50% 100%, color-mix(in srgb, var(--multiverse) 4%, transparent), transparent 70%);
+}
 .hero::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 100%; z-index: -1; pointer-events: none;
   background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 22px 22px;
@@ -176,7 +184,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .tile:hover .cta .arrow { transform: translateX(4px); }
 
 /* ---------- Home: product operating system (same card, heading and buttons as Contact) ---------- */
-.product-os { border-top: 1px solid var(--line); }
+.product-os { background: #fff; border-top: 1px solid var(--line); }
 .os-card {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
   border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.75rem);
@@ -191,20 +199,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   .os-links .btn { width: 100%; justify-content: center; }
 }
 
-/* ---------- Contact ---------- */
-.contact { border-top: 1px solid var(--line); }
-.contact-card {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
-  border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.75rem);
-  background: var(--surface);
+/* ---------- Contact: a full-width centred band, not a card ---------- */
+.contact {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(4rem, 9vw, 6.5rem) 0; text-align: center;
+  background: var(--surface); border-top: 1px solid var(--line);
 }
-.contact-card h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0.5rem 0 0; }
-.contact-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000, transparent 75%);
+}
+.contact-inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0.75rem 0 0; }
+.contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
+.contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.contact .btn-ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.contact .btn-ghost:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
+@media (max-width: 40rem) {
+  .contact-links { flex-direction: column; width: 100%; }
+  .contact-links .btn { width: 100%; justify-content: center; }
+}
 
-.site-footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.875rem; }
-.site-footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.8rem; }
+.site-footer .container { display: flex; justify-content: space-between; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
 .site-footer a { color: var(--muted); text-decoration: none; }
-.site-footer a:hover { color: var(--text); }
+.site-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Case study: hero ---------- */
 .cs-hero { position: relative; padding: 3rem 0 0; overflow: hidden; }

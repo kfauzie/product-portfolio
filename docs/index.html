@@ -41,14 +41,16 @@ root: ""
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-card reveal">
-          <div>
-            <span class="eyebrow">Contact</span>
-            <h2 id="contact-title">{{ home.contact.title }}</h2>
-          </div>
+        <div class="contact-inner reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">{{ home.contact.title }}</h2>
+          {%- if home.contact.line %}
+          <p class="contact-line">{{ home.contact.line }}</p>
+          {%- endif %}
           <ul class="contact-links">
-            <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}">{{ home.contact.linkedin_label }}</a></li>
-            <li><a class="btn btn-ghost" href="mailto:{{ home.contact.email }}">Email: {{ home.contact.email }}</a></li>
+            <li><a class="btn btn-primary" href="mailto:{{ home.contact.email }}">Email: {{ home.contact.email }}</a></li>
+            <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}" target="_blank" rel="noopener noreferrer">{{ home.contact.linkedin_label }}</a></li>
+            <li><a class="btn btn-ghost" href="assets/Kevin-Fauzie-CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
           </ul>
         </div>
       </div>
