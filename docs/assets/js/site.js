@@ -13,6 +13,41 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // Home greeting: types itself out once on load. Screen readers get the whole text at once;
+  // without JavaScript, or with reduced motion, the heading is simply there.
+  var typed = $("[data-type]");
+  if (typed && !reduce) {
+    var text = typed.textContent.trim();
+    typed.setAttribute("aria-label", text);
+    typed.textContent = "";
+    var holder = document.createElement("span");
+    holder.setAttribute("aria-hidden", "true");
+    var chars = Array.prototype.map.call(Array.from(text), function (c) {
+      var s = document.createElement("span");
+      s.className = "type-ch";
+      s.textContent = c;
+      holder.appendChild(s);
+      return s;
+    });
+    var caret = document.createElement("span");
+    caret.className = "type-caret";
+    holder.insertBefore(caret, chars[0]);
+    typed.appendChild(holder);
+    var i = 0;
+    var step = function () {
+      chars[i].classList.add("on");
+      i += 1;
+      if (i < chars.length) {
+        holder.insertBefore(caret, chars[i]);
+        setTimeout(step, chars[i - 1].textContent === " " ? 120 : 75);
+      } else {
+        holder.appendChild(caret);
+        setTimeout(function () { caret.classList.add("done"); }, 1800);
+      }
+    };
+    setTimeout(step, 350);
+  }
+
   // Count a number up from zero once, keeping its final text (the static HTML holds the real value)
   function countUp(el) {
     var target = parseFloat(el.getAttribute("data-count"));
