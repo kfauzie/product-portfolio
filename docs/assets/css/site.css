@@ -297,20 +297,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .plain-steps { padding-left: 1.2rem; }
 .plain-steps li { margin-bottom: 0.9rem; }
 
-/* ---------- Next case study ---------- */
-.next-case { border-top: 1px solid var(--line); margin-top: 2rem; padding: 2.5rem 0 1rem; }
-.next-link {
-  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
-  padding: 1.5rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
-  text-decoration: none; transition: border-color 0.25s, transform 0.25s var(--ease);
-}
-.next-link:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-2px); }
-.next-who { display: flex; align-items: center; gap: 1rem; }
-.next-who .logo { width: 2.5rem; height: 2.5rem; border-radius: 10px; flex: none; }
-.next-who .eyebrow { display: block; margin-bottom: 0.2rem; font-size: 0.72rem; }
-.next-title { display: block; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
-.next-link .arrow { width: 1.4rem; height: 1.4rem; flex: none; transition: transform 0.2s var(--ease); }
-.next-link:hover .arrow { transform: translateX(6px); }
+/* ---------- More case studies (the other two tiles, under each case study) ---------- */
+.more-cases { margin-top: 1rem; padding-bottom: 1.5rem; }
+.more-cases .tiles-head { border-top: 1px solid var(--line); padding-top: 3rem; margin-top: 0; }
+.tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 56rem) { .tiles-2 { grid-template-columns: 1fr; } }
 
 /* ---------- Motion ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }

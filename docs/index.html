@@ -14,14 +14,8 @@ root: ""
         <h2 class="tiles-head eyebrow reveal">Case studies</h2>
         <ul class="tiles" aria-label="Case studies">
           {%- for key in home.case_order %}
-          {%- assign cs = site.data.case_studies[key] %}
-          <li class="reveal reveal-d{{ forloop.index }}">
-            <a class="tile theme-{{ cs.theme }}" href="case-studies/{{ cs.page }}.html">
-              <span class="tile-top"><img class="logo" src="{{ cs.logo }}" alt="" width="40" height="40"><span class="tile-company">{{ cs.company }}</span></span>
-              <p class="tile-line">{{ cs.tile.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
-              <span class="cta">More <span class="arrow" aria-hidden="true"></span></span>
-            </a>
-          </li>
+          {%- assign tcs = site.data.case_studies[key] %}
+          {% include tile.html cs=tcs root="" delay=forloop.index %}
           {%- endfor %}
         </ul>
       </div>

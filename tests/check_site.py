@@ -3,7 +3,7 @@
 Builds the site with Jekyll (as GitHub Pages does) into _build/, then checks:
 1. Each case study has a title, facts, exactly 3 headline metrics and every section.
 2. Each headline number also appears in that page's story, so no metric stands without its source sentence.
-3. Every case study has a tile on the home page, with its logo, and no duplicate ids.
+3. Every case study has a tile on the home page, with its logo; each case study shows the other two tiles, identical to the home page; no duplicate ids.
 4. Reports the words on the three case study pages, and warns above the 1,500-word budget (it doesn't fail: copy is only trimmed when Kevin asks).
 5. Nothing n8n-specific is left.
 
@@ -84,6 +84,16 @@ for k in CASES:
         fail(f"home: no single tile linking to {href}")
     elif not t[0].select_one("img.logo") or not (DOCS / data[k]["logo"]).exists():
         fail(f"home: {k} tile has no logo, or the logo file is missing")
+    # Under each case study: tiles for the other two, identical to the home page tiles
+    def tile_sig(el):
+        return (el["href"].split("case-studies/")[-1], el.select_one("img.logo")["src"].split("assets/")[-1], norm(el.get_text(" ")))
+    home_sigs = {tile_sig(x) for x in tiles}
+    more = soup[k].select(".more-cases .tile")
+    want = {f"{data[o]['page']}.html" for o in CASES if o != k}
+    if {tile_sig(x)[0] for x in more} != want or len(more) != 2:
+        fail(f"{k}: 'More case studies' should show the other two case studies, shows {[tile_sig(x)[0] for x in more]}")
+    elif not all(tile_sig(x) in home_sigs for x in more):
+        fail(f"{k}: a 'More case studies' tile differs from its home page tile")
     ids = [el.get("id") for el in soup[k].select("[id]")]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
