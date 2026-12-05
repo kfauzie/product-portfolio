@@ -28,7 +28,7 @@ metrics:
 intro_heading: Why this one
 why: >-
   How I led a team to build an AI product that sceptical, non-technical users trust to
-  make high-stakes decisions for them, and built an eval agent that shortened the team's
+  make high-stakes decisions for them, and built an eval agent that shortened the team’s
   feedback loop.
 
 problem_heading: The Problem
@@ -57,7 +57,7 @@ steps:
 
       Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most rule checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
   - id: evals
-    lead: Build the eval.
+    lead: Build the eval loop and improve from it.
     text: |-
       I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the rules they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
   - id: earn-trust
