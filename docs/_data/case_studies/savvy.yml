@@ -18,6 +18,7 @@ facts:
   when: 2024 to 2025
 
 metrics:
+  - { before: "", prefix: "", value: "2", suffix: "", label: months from nothing to validated direction & working prototype }
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
   - { before: "", prefix: "", value: "12", suffix: "", label: contracts }
 
@@ -68,6 +69,7 @@ example:
   items: []
 
 results:
+  - "Validated direction and a working prototype in two months."
   - "From zero to **12 contracts and $252K**, including enterprise customers such as Hachette and Class Technologies."
 
 hindsight: ""

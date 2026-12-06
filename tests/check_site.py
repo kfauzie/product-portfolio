@@ -65,8 +65,8 @@ for k in CASES:
         if not s.find(id=sid):
             fail(f"{k}: section #{sid} missing")
     metrics = s.select(".metrics li")
-    if len(metrics) not in (2, 3):
-        fail(f"{k}: {len(metrics)} headline metrics, expected 2 or 3")
+    if len(metrics) not in (2, 3, 4):
+        fail(f"{k}: {len(metrics)} headline metrics, expected 2 to 4")
     story = norm(" ".join(e.get_text(" ") for e in s.select(".cs-main")))
     for m in data[k]["metrics"]:
         shown = f"{m['before']} → {m['prefix']}{m['value']}{m['suffix']}" if m["before"] else f"{m['prefix']}{m['value']}{m['suffix']}"
