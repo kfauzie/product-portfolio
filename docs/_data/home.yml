@@ -19,7 +19,7 @@ how_i_work:
       case: multiverse
       step: find-the-real-problem
     - heading: I test systematically, ship fast, then scale
-      proof: We tested each hypothesis with clear criteria and reached a validated direction and a working prototype in two months, then grew it to $252K in revenue.
+      proof: We tested each hypothesis with clear criteria and completed paid pilots in two months, then grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
     - heading: I set a high bar, and measure it
