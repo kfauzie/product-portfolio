@@ -34,7 +34,7 @@ how_i_work:
       proof: We’d assumed customers wanted upskilling and that agents were too hard to build. The evidence said otherwise, so we went all in on agent configuration.
       case: savvy
       step: make-the-call
-    - heading: I sweat every detail a customer touches
+    - heading: I sweat every detail that may matter to customers
       proof: "Sceptical admissions officers trusted our AI with high-stakes decisions because I left nothing to chance: evals on 1,000 past referrals, then shadow mode, then a launch with five guardrails."
       case: exacare
       step: earn-trust-via-shadow-mode
