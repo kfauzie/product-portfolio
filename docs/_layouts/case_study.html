@@ -102,6 +102,9 @@ layout: default
           {%- endif %}
         </div>
       </section>
+      {%- if cs.deck and cs.deck.url %}
+      <p class="cs-deck"><a class="cs-deck-link" href="{{ cs.deck.url }}" target="_blank" rel="noopener noreferrer">{{ cs.deck.label }} <span class="arrow" aria-hidden="true"></span></a></p>
+      {%- endif %}
     </article>
 
     <section class="container more-cases" aria-labelledby="more-title">
