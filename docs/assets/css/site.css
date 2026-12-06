@@ -296,7 +296,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 @media (max-width: 56rem) { .cs-section { grid-template-columns: 1fr; padding: 2.5rem 0; } }
 .cs-section > h2 { font-size: 1.9rem; line-height: 1.15; align-self: start; position: sticky; top: 5.5rem; }
 @media (max-width: 56rem) { .cs-section > h2 { position: static; } }
-.cs-section > h2 .kicker { display: block; font-family: var(--display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--link); margin-bottom: 0.5rem; }
+.cs-section > h2 .kicker { display: block; font-family: var(--display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.5rem; }
 .cs-section-body > p { max-width: var(--read); }
 .cs-main p, .cs-main li { color: var(--body-text); }
 .why .cs-section-body em { font-style: normal; color: var(--accent); }
@@ -304,8 +304,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .why .cs-section-body p { font-family: var(--body); letter-spacing: normal; color: var(--body-text); font-weight: 400; }
 /* Case study type scale: section label 14px, section heading ~30px, step heading 22px, body 18px / 1.6 */
 .cs-main .cs-section-body p, .cs-main .cs-section-body li { font-size: 1.125rem; line-height: 1.6; }
-/* Highlighted phrases in case study text: bold, in the lavender link colour, nothing behind them */
-.cs-main strong, .hl { color: var(--link); font-weight: 600; background: none; }
+/* Highlighted phrases in case study text: bold, in the case study's own colour, nothing behind them */
+.cs-main strong, .hl { color: var(--accent); font-weight: 600; background: none; }
 
 /* Results: side by side, using the width */
 .results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
@@ -313,7 +313,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 /* Four results: two by two, so none sits alone */
 .results ul:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 40rem) { .results ul:has(> li:nth-child(4)) { grid-template-columns: 1fr; } }
-.results li strong { font-family: var(--body); color: var(--link); font-size: 1em; font-weight: 600; letter-spacing: normal; }
+.results li strong { font-family: var(--body); color: var(--accent); font-size: 1em; font-weight: 600; letter-spacing: normal; }
 .callout {
   margin-top: 1.25rem; padding: 1.1rem 1.3rem; border-radius: 12px;
   border: 1px dashed var(--line-strong); color: var(--muted); max-width: var(--read);
@@ -349,6 +349,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .titled .rail-card ul { margin: 0.85rem 0 0; padding-left: 1.1rem; }
 .titled .rail-card ul li + li { margin-top: 0.6rem; }
 .titled .rail-card ul + p { margin-top: 0.85rem; }
+.titled .rail-card li p { margin: 0; }
+.titled .rail-card li p + p { margin-top: 0.6rem; }
 .titled > li { padding-bottom: 2.5rem; }
 .problem p + p, .statement p + p { margin-top: 1rem; }
 
