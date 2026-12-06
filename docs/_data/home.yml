@@ -14,7 +14,7 @@ how_i_work:
   title: My product principles
   link_label: See how
   items:
-    - heading: I find the real problem before solving it
+    - heading: I find the problem behind the problem
       proof: The top answer in the exit survey by far (“no time”) turned out to be an excuse. The real problems lie somewhere else.
       case: multiverse
       step: find-the-real-problem
@@ -31,7 +31,7 @@ how_i_work:
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I build it myself when it makes sense
-      proof: I built the onboarding flow that collected every input needed to configure a first version of each agent, so we could build production-grade agents fast and at scale.
+      proof: Built the customer onboarding flow that standardised how we collected agent requirements, cutting time-to-production for new agents from a month to a week.
       case: savvy
       step: make-the-call
     - heading: I earn customer trust at every step
@@ -51,7 +51,7 @@ product_os:
   body: |-
     I run my product workflow, from specs to designs and prototypes, through Claude Code, using custom skills I built on my product principles and refined on real use cases.
 
-    It connects to Slack, Notion, Figma, Linear and GitHub through MCPs to pull in company, customer and product context.
+    It connects to Slack, Notion, Figma, Linear, and GitHub through MCPs to pull in company, customer, and product context.
   primary_label: See skills on GitHub
   primary_url: https://github.com/kfauzie/product-workflow/blob/main/README.md
   secondary_label: See product demo
@@ -59,7 +59,7 @@ product_os:
 
 contact:
   title: Get in touch
-  line: "Want to talk product, AI, or any of the work above? I’d love to chat."
+  line: "Want to talk product, AI, or any of the work above? I’d love to chat"
   linkedin_url: https://www.linkedin.com/in/kevinardian/
   linkedin_label: LinkedIn
   email: kevin.a.fauzie@gmail.com

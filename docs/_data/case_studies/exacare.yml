@@ -34,11 +34,11 @@ why: >-
 problem_heading: The Problem
 problem_style: plain
 problem: |-
-  Admissions officers receive about 50 hospital referrals a day, each typically over 100 pages, and reviewing them often isn’t even their full-time job. They’re overworked, with little time left for patient care.
+  Admissions officers receive about **50 referrals a day**, each typically over 100 pages, and reviewing them often isn’t even their full-time job. They’re overworked, with little time left for patient care.
 
-  There’s also a revenue cost: our analysis showed hospitals are 40% more likely to send patients to facilities that accept a referral within 10 minutes.
+  Slow responses also cost revenue. Hospitals are **40% more likely** to send patients to facilities that accept a referral within 10 minutes, so every delay risks losing the patient to a competitor.
 
-  When I joined, ExaCare’s AI already recommended whether to admit a patient, but it agreed with humans only 60% of the time.
+  When I joined, ExaCare already had AI that recommended whether to admit a patient, but it was right only **60% of the time**, so admission officers ignored it.
 
 # rail = a numbered timeline. titled = each step has a title and its own paragraphs.
 steps_layout: rail
@@ -47,23 +47,26 @@ steps:
   - id: clean-data
     lead: Start with a clean dataset
     text: |-
-      Our AI decided based on criteria that facilities set, but those criteria might not reflect how admissions officers actually decided. Using SQL and Claude, I analysed both directions: criteria often broken by admitted patients, which might need removing or tweaking, and criteria that might need adding, based on officers’ comments on referrals that passed every criterion but were rejected.
+      Our AI applied the admission criteria each facility had set, but those criteria didn’t always match how admissions officers actually decided. Using SQL and Claude, I analysed the gap in both directions:
+
+      - **Criteria to remove or adjust:** ones that admitted patients often didn’t meet
+      - **Criteria to add:** ones drawn from officers’ comments on referrals that passed every criterion but were still rejected
   - id: set-the-right-target
     lead: Set the right target
     text: |-
-      A wrong AI acceptance is costly: it disrupts a vulnerable patient’s life, damages customers’ relationships with the hospitals that supply their revenue, and erodes our credibility. So I set a very high precision target: 99.9%.
+      Wrongly accepting a patient is costly. It disrupts a vulnerable person’s life, damages our customers’ relationships with the hospitals that send them revenue, and erodes our credibility. So I set a very high precision target: **99.9%**.
 
-      That meant trading off recall (how much we automated). I left out insurance plans outside the top 5 and edge cases like incomplete referrals, focusing on common referrals without yellow or red flags. These were also customers’ most desirable referrals, where fast acceptance mattered most; humans could still accept the rest in the end-of-day review.
+      That meant trading off recall: the share of acceptable referrals the AI would accept on its own. I focused on common, complete referrals with standard insurance and no risk flags. These were also the referrals customers wanted most, where fast acceptance mattered most to avoid losing them to competitors. Staff could still accept everything else in an end-of-day review.
 
-      Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer: most criteria checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass, so I set recall at 75% to allow for sampling variation.
+      Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer. Most criteria checks were deterministic or could be screened conservatively, and 82% of sampled accepted referrals would still pass. I set recall at 75% to leave room for sampling variation.
   - id: evals
     lead: Build the eval loop and improve from it
     text: |-
-      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments and referral packages, then drafted Linear tickets ranked by impact on our metrics. We rerun it after every major release.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments, and referral packages, then drafted Linear tickets ranked by impact on our metrics. I rerun the agent after every major release.
   - id: earn-trust
     lead: Earn trust via shadow mode
     text: |-
-      Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. My agent surfaced a few rare ones, such as false sex offender registry matches for patients with common names.
+      Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. Shadow mode surfaced a few rare failures, such as patients with common names being wrongly flagged as possible matches on the sex offender registry.
   - id: guardrails
     lead: Launch with guardrails
     text: |-
@@ -75,8 +78,8 @@ example:
   items: []
 
 results:
-  - "99.7% precision and 79% recall in production across five pilot facilities, with every false acceptance traced to information not available in the platform, as verified with customers."
-  - "Admissions officers now spend about 63% less time reviewing admission packages, freeing time for patient care."
-  - "ExaCare can now charge customers 2x as much, thanks to FTE savings and a better chance of winning patients through faster acceptance."
+  - "**99.7% precision** and 79% recall (above our 75% target) in production across five pilot facilities. Customers confirmed that every false acceptance came from information that wasn’t in the platform, not from the AI’s reasoning."
+  - "Admissions officers now spend **63% less time** reviewing admission packages, freeing time for patient care."
+  - "ExaCare **doubled its price**, justified by staff time saved and more patients won through faster acceptance."
 
 hindsight: ""

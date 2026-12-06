@@ -14,7 +14,7 @@ tile:
 
 facts:
   company: Savvy, an agent configuration platform that let non-technical users build AI agents tailored to their own use cases and data.
-  role: Co-founder, covering product, some sales and some of our production code
+  role: Co-founder, covering product, some sales, and some of our production code
   when: 2024 to 2025
 
 metrics:
@@ -46,7 +46,7 @@ steps:
   - id: decide-how-we-decide
     lead: 3. Decide how we decide
     text: |-
-      I proposed three decision criteria: willingness to pay, user value and implementation ease. We split our prospects into two groups, ran a sales experiment, then piloted with the customers who signed up.
+      I proposed three decision criteria: **willingness to pay**, **user value**, and **implementation ease**. We split our prospects into two groups, ran a sales experiment, then piloted with the customers who signed up.
   - id: make-the-call
     lead: 4. Make the call
     text: |-
@@ -54,7 +54,9 @@ steps:
 
       - **Willingness to pay:** Customers saw agents as software, which they were used to buying, so were more willing to pay. Even upskilling customers ultimately just wanted to build an agent, which most teams needed only one person for, so we didn’t get the extra seats per contract we’d expected.
       - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, they wanted to save time and labour (for example, not hiring an intern) and get rid of tedious tasks.
-      - **Implementation ease:** We’d assumed agents would be harder to build, but they became doable at scale once we found LangGraph, an agent orchestration framework, and I designed and built an onboarding flow (HTML and JavaScript) that collected the inputs to configure each agent automatically.
+      - **Implementation ease:** Building a custom agent for every customer looked like it wouldn’t scale. I chose LangGraph because its reusable graph structure let us assemble each customer’s agent from shared components rather than starting from scratch.
+
+      I also built an onboarding flow that captured every agent requirement up front and fed it straight into our first-pass agent, cutting time to first agent from a month to a week.
   - id: sell-build
     lead: 5. Sell and build
     text: |-

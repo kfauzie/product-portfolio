@@ -67,7 +67,7 @@ root: ""
           <span class="section-label">Contact</span>
           <h2 id="contact-title">{{ home.contact.title }}</h2>
           {%- if home.contact.line %}
-          <p class="contact-line" data-emerge>{{ home.contact.line }}</p>
+          <p class="contact-line" data-type="inview">{{ home.contact.line }}</p>
           {%- endif %}
           <ul class="contact-links">
             <li><a class="btn btn-primary" href="mailto:{{ home.contact.email }}">Email</a></li>

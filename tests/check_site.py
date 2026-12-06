@@ -72,7 +72,9 @@ for k in CASES:
         shown = f"{m['before']} → {m['prefix']}{m['value']}{m['suffix']}" if m["before"] else f"{m['prefix']}{m['value']}{m['suffix']}"
         print(f"  {k:10} {shown:>14}  {m['label']}")
         for number in filter(None, [m["value"], re.sub(r"[^\d.]", "", m["before"])]):
-            if not re.search(rf"(?<![\d.]){re.escape(number)}(?![\d])", story):
+            # "2x" may be written out in the story as "doubled"
+            spelled = {"2": r"\bdoubled\b"}
+            if not re.search(rf"(?<![\d.]){re.escape(number)}(?![\d])", story) and not (m["suffix"] == "x" and number in spelled and re.search(spelled[number], story)):
                 fail(f"{k}: headline number {number} ({m['label']}) doesn't appear in the story")
 
 # ---------- 3. Home tiles and ids ----------
