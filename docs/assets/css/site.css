@@ -198,9 +198,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .tile .cta { align-self: flex-start; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-underline-offset: 3px; }
 .tile:hover .cta { text-decoration: underline; }
 .tile .cta .arrow { transition: transform 0.2s var(--ease); }
-/* Case study: optional slide deck link after the last section, in the same style as "More" */
+/* Case study: optional slide deck link after the last section, in the "More" style and the case study's own colour */
 .cs-deck { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; margin: 0; padding: 0 0 3.25rem; }
-.cs-deck-link { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+.cs-deck-link { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
 .cs-deck-link:hover { text-decoration: underline; }
 .cs-deck-link .arrow { transition: transform 0.2s var(--ease); }
 .cs-deck-link:hover .arrow { transform: translateX(2px); }
