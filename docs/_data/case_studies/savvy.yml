@@ -18,9 +18,9 @@ facts:
   when: 2024 to 2025
 
 metrics:
-  - { before: "", prefix: "", value: "2", suffix: "", label: months from nothing to validated direction & working prototype }
   - { before: "", prefix: "$", value: "252", suffix: "K", label: revenue }
   - { before: "", prefix: "", value: "12", suffix: "", label: contracts }
+  - { before: "", prefix: "", value: "2", suffix: "", label: months from nothing to validated direction & working prototype }
 
 intro_heading: Why this one
 why: >-
