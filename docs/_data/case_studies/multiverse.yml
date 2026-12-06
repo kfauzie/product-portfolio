@@ -45,7 +45,7 @@ steps:
   - id: shape-the-strategic-direction
     lead: 2. Shape the strategic direction
     text: |-
-      Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. Should we improve the existing product or focus on the new market? I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
+      Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. **Should we improve the existing product or focus on the new market?** I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
   - id: solutions
     lead: 3. Design the solutions
     text: |-
@@ -66,8 +66,8 @@ steps:
       I also wrote a Product Playbook codifying my approach and taught it to other PMs. It later helped shape a product diagnostic scorecard and improvement playbook, led by the VP of Learning Products and rolled out across all verticals.
 
 results:
-  - "My product’s revenue grew from $2M to $20M **in 18 months**"
-  - "Average monthly learner retention rose from 87% to 97%, and learners now stay 9.3 months on average, up from 4.9, worth a direct ~$9.5M a year in revenue"
-  - "The improved product also helped sales, with 9 of our top 10 customers enrolling more learners within a year. Account Executives’ product rating rose from 6.9 to 8.3 out of 10"
+  - "My product’s revenue grew from **$2M to $20M in 18 months**"
+  - "Average monthly learner retention rose from **87% to 97%**, and learners now stay 9.3 months on average, up from 4.9, worth a direct ~$9.5M a year in revenue"
+  - "The improved product also helped sales, with **9 of our top 10 customers** enrolling more learners within a year. Account Executives’ product rating rose from 6.9 to 8.3 out of 10"
 
 hindsight: ""

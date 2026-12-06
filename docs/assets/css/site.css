@@ -143,10 +143,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 }
 .type-caret.done { opacity: 0; animation: none; }
 @keyframes caret-blink { 50% { opacity: 0; } }
-/* Contact line (site.js): from faint, blurred text to sharp full colour, once */
-.emerge { opacity: 0.18; filter: blur(3px); }
-.emerge.on { opacity: 1; filter: none; transition: opacity 2.2s ease-out, filter 2.2s ease-out; }
-@media (prefers-reduced-motion: reduce) { .emerge { opacity: 1; filter: none; transition: none; } }
 .hero-role { margin: 0.6rem 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
 /* Intro highlights: dark and bold (Geist 600) against the grey */
 .hero .headline strong { color: var(--text); font-weight: 600; }
@@ -195,7 +191,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .tile .tile-top { display: flex; align-items: center; gap: 0.7rem; }
 .tile .logo { width: 2.25rem; height: 2.25rem; border-radius: 9px; flex: none; box-shadow: 0 0 0 1px var(--line); }
 .tile .tile-name { display: flex; flex-direction: column; line-height: 1.25; }
-.tile .tile-company { font-weight: 500; font-size: 0.95rem; }
+.tile .tile-company { font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.015em; color: var(--text); }
 .tile .tile-role { font-size: 0.8125rem; color: var(--muted); }
 .tile .tile-line { margin: 1.5rem 0 0; flex: 1; font-family: var(--display); font-weight: 600; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.38; letter-spacing: -0.015em; color: var(--text); }
 /* "More" uses the same accent link style as "See how" */
@@ -269,7 +265,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 /* Headline left, company facts right */
 .cs-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem 5rem; align-items: end; margin-top: 2rem; }
 @media (max-width: 56rem) { .cs-hero-grid { grid-template-columns: 1fr; } }
-.cs-company { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-weight: 500; font-size: 1rem; color: var(--text); }
+.cs-company { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.015em; color: var(--text); }
 .cs-company .logo { width: 2rem; height: 2rem; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
 .cs-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.1; letter-spacing: -0.02em; margin: 1rem 0 0; max-width: 46rem; }
 .cs-hero h1 .lead-name { color: var(--accent); }
@@ -298,24 +294,26 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .cs-section { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 4rem; padding: 3.25rem 0; border-top: 1px solid var(--line); }
 .cs-section:first-child { border-top: 0; }
 @media (max-width: 56rem) { .cs-section { grid-template-columns: 1fr; padding: 2.5rem 0; } }
-.cs-section > h2 { font-size: 1.3rem; line-height: 1.25; align-self: start; position: sticky; top: 5.5rem; }
+.cs-section > h2 { font-size: 1.9rem; line-height: 1.15; align-self: start; position: sticky; top: 5.5rem; }
 @media (max-width: 56rem) { .cs-section > h2 { position: static; } }
-.cs-section > h2 .kicker { display: block; font-family: var(--body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.5rem; }
+.cs-section > h2 .kicker { display: block; font-family: var(--display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--link); margin-bottom: 0.5rem; }
 .cs-section-body > p { max-width: var(--read); }
 .cs-main p, .cs-main li { color: var(--body-text); }
 .why .cs-section-body em { font-style: normal; color: var(--accent); }
 /* "Why this one": standard body text, like the step paragraphs */
-.why .cs-section-body p { font-family: var(--body); font-size: 1rem; line-height: 1.65; letter-spacing: normal; color: var(--body-text); font-weight: 400; }
-.problem .cs-section-body p { font-size: 1.05rem; }
-.hl, .problem p strong, .statement p strong { color: var(--text); font-weight: 500; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 60%); }
+.why .cs-section-body p { font-family: var(--body); letter-spacing: normal; color: var(--body-text); font-weight: 400; }
+/* Case study type scale: section label 14px, section heading ~30px, step heading 22px, body 18px / 1.6 */
+.cs-main .cs-section-body p, .cs-main .cs-section-body li { font-size: 1.125rem; line-height: 1.6; }
+/* Highlighted phrases in case study text: bold, in the lavender link colour, nothing behind them */
+.cs-main strong, .hl { color: var(--link); font-weight: 600; background: none; }
 
 /* Results: side by side, using the width */
 .results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
-.results li { padding: 1.25rem; border-radius: 16px; background: var(--surface); font-size: 0.95rem; }
+.results li { padding: 1.25rem; border-radius: 16px; background: var(--surface); }
 /* Four results: two by two, so none sits alone */
 .results ul:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 40rem) { .results ul:has(> li:nth-child(4)) { grid-template-columns: 1fr; } }
-.results li strong { font-family: var(--body); color: var(--accent); font-size: 1.1em; letter-spacing: -0.01em; }
+.results li strong { font-family: var(--body); color: var(--link); font-size: 1em; font-weight: 600; letter-spacing: normal; }
 .callout {
   margin-top: 1.25rem; padding: 1.1rem 1.3rem; border-radius: 12px;
   border: 1px dashed var(--line-strong); color: var(--muted); max-width: var(--read);
@@ -345,17 +343,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .step.step-wait { opacity: 0; transform: translateY(12px); }
 .step.step-anim { transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
 @keyframes step-arrive { from { background: color-mix(in srgb, var(--accent) 12%, transparent); } to { background: transparent; } }
-.titled .step-title { font-size: 1.1rem; line-height: 1.3; margin: 0 0 0.55rem; color: var(--text); }
+.titled .step-title { font-size: 1.375rem; line-height: 1.25; margin: 0 0 0.55rem; color: var(--text); }
 .rail-card p { max-width: var(--read); }
 .titled .rail-card p + p { margin-top: 0.85rem; }
 .titled .rail-card ul { margin: 0.85rem 0 0; padding-left: 1.1rem; }
 .titled .rail-card ul li + li { margin-top: 0.6rem; }
+.titled .rail-card ul + p { margin-top: 0.85rem; }
 .titled > li { padding-bottom: 2.5rem; }
 .problem p + p, .statement p + p { margin-top: 1rem; }
 
 /* --- Multiverse: editorial problem + numbered cards --- */
 .statement .cs-section-body p { font-family: var(--body); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; letter-spacing: -0.02em; color: var(--muted); font-weight: 400; }
-.statement p .hl, .statement p strong { color: var(--text); }
 .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; counter-reset: card; }
 @media (max-width: 40rem) { .cards { grid-template-columns: 1fr; } }
 .cards > li { counter-increment: card; padding: 1.4rem; border-radius: 20px; background: var(--surface); display: flex; flex-direction: column; }
