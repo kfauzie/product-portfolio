@@ -205,10 +205,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .tile .cta { align-self: flex-start; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); text-underline-offset: 3px; }
 .tile:hover .cta { text-decoration: underline; }
 .tile .cta .arrow { transition: transform 0.2s var(--ease); }
-/* Case study: optional slide deck link after the last section, in the "More" style and the case study's own colour */
-.cs-deck { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; margin: 0; padding: 0 0 3.25rem; }
-.cs-deck-link { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--body); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
-.cs-deck-link:hover { text-decoration: underline; }
+/* Case study: optional presentation link after the last section: a pill in the case study's own colour */
+.cs-deck { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; margin: 0; padding: 0.5rem 0 3.5rem; }
+.cs-deck-link {
+  grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--bg);
+  font-family: var(--body); font-weight: 500; font-size: 1rem; line-height: 1.35; text-decoration: none;
+  transition: transform 0.15s var(--ease), background 0.15s;
+}
+.cs-deck-link:hover { background: color-mix(in srgb, var(--accent) 85%, #000); transform: translateY(-1px); }
 .cs-deck-link .arrow { transition: transform 0.2s var(--ease); }
 .cs-deck-link:hover .arrow { transform: translateX(2px); }
 @media (max-width: 56rem) { .cs-deck { grid-template-columns: 1fr; padding-bottom: 2.5rem; } .cs-deck-link { grid-column: 1; } }
