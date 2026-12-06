@@ -12,7 +12,7 @@ title_lead: ""
 title_rest: ""
 
 tile:
-  summary: Built AI that skeptical users trust to act on their behalf
+  summary: Live in 7 weeks. 2x pricing.
   role: AI Product Lead
 
 facts:
@@ -21,6 +21,7 @@ facts:
   when: "2026"
 
 metrics:
+  - { before: "", prefix: "", value: "7", suffix: "", label: weeks end-to-end }
   - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision in production }
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
   - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare can charge customers }
@@ -63,7 +64,7 @@ steps:
     lead: Build the eval loop and improve from it
     text: |-
       I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an internal eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments, and referral packages, then drafted Linear tickets ranked by impact on our metrics. I rerun the agent after every major release.
-  - id: earn-trust
+  - id: earn-trust-via-shadow-mode
     lead: Earn trust via shadow mode
     text: |-
       Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. Shadow mode surfaced a few rare failures, such as patients with common names being wrongly flagged as possible matches on the sex offender registry.
@@ -78,7 +79,7 @@ example:
   items: []
 
 results:
-  - "**99.7% precision** and 79% recall (above our 75% target) in production across five pilot facilities. Customers confirmed that every false acceptance came from information that wasn’t in the platform, not from the AI’s reasoning."
+  - "Live in 7 weeks, with **99.7% precision** and 79% recall in production across five pilot facilities. Customers confirmed that every false acceptance came from information that wasn’t in the platform, not from the AI’s reasoning."
   - "Admissions officers now spend **63% less time** reviewing admission packages, freeing time for patient care."
   - "ExaCare **doubled its price**, justified by staff time saved and more patients won through faster acceptance."
 

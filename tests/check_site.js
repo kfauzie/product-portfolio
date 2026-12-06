@@ -88,7 +88,7 @@ async function settle(page) {
     await page.locator(".metrics").scrollIntoViewIfNeeded();
     await sleep(1600);
     const nums = await page.$$eval(".metrics [data-count]", (els) => els.map((e) => e.textContent));
-    if (nums.join() !== "99.7,63,2") fail(`case study: numbers ended at ${nums}, expected 99.7,63,2`);
+    if (nums.join() !== "7,99.7,63,2") fail(`case study: numbers ended at ${nums}, expected 7,99.7,63,2`);
     await ctx.close();
 
     // ---- Screenshots ----
