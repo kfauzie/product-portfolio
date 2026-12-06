@@ -56,7 +56,7 @@ steps:
       - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, they wanted to save time and labour (for example, not hiring an intern) and get rid of tedious tasks.
       - **Implementation ease:** Building a custom agent for every customer looked like it wouldn’t scale. I chose LangGraph because its reusable graph structure let us assemble each customer’s agent from shared components rather than starting from scratch.
 
-      I also built an onboarding flow that captured every agent requirement up front and fed it straight into our first-pass agent, cutting time to first agent from a month to a week.
+        I also built an onboarding flow that captured every agent requirement up front and fed it straight into our first-pass agent, cutting time to first agent from a month to a week.
   - id: sell-build
     lead: 5. Sell and build
     text: |-
