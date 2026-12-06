@@ -150,6 +150,12 @@ content:
         type: text
         list: true
       - { name: hindsight, label: In hindsight (optional), type: text }
+      - name: deck
+        label: Slide deck link after the last section (optional)
+        type: object
+        fields:
+          - { name: label, label: Link text, type: string }
+          - { name: url, label: Link, type: string }
 
   - name: multiverse
     label: "Case study: Multiverse"
