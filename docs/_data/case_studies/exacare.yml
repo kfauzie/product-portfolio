@@ -4,15 +4,15 @@ company: ExaCare AI
 page_title: ExaCare
 logo: assets/images/logos/exacare.png
 theme: exacare
-description: "ExaCare: AI that sceptical expert users trust to make high-stakes decisions for them."
+description: "ExaCare: AI that sceptical expert users trust to make high-stakes decisions on their behalf."
 
 # Hero: the company name above a one-line headline. (Older pages use title_lead + title_rest instead.)
-headline: AI that sceptical expert users trust to make high-stakes decisions for them
+headline: AI that sceptical expert users trust to make high-stakes decisions on their behalf
 title_lead: ""
 title_rest: ""
 
 tile:
-  summary: AI that sceptical expert users trust to make high-stakes decisions for them, at 99.7% precision in production
+  summary: AI that sceptical expert users trust to make high-stakes decisions on their behalf, at 99.7% precision in production
   role: AI Product Lead
 
 facts:
@@ -29,7 +29,7 @@ metrics:
 intro_heading: Why this one
 why: >-
   How I led a team to build an AI product that sceptical, non-technical expert users trust to
-  make high-stakes decisions for them, and built an eval agent that shortened the team’s
+  make high-stakes decisions on their behalf, and built an eval agent that shortened the team’s
   feedback loop.
 
 problem_heading: The Problem
