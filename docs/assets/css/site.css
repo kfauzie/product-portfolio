@@ -304,6 +304,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .why .cs-section-body p { font-family: var(--body); letter-spacing: normal; color: var(--body-text); font-weight: 400; }
 /* Case study type scale: section label 14px, section heading ~30px, step heading 22px, body 18px / 1.6 */
 .cs-main .cs-section-body p, .cs-main .cs-section-body li { font-size: 1.125rem; line-height: 1.6; }
+/* Text inside the "What I did" steps: a step smaller and lighter than the section text */
+.cs-main .rail-card p, .cs-main .rail-card li { font-size: 1rem; line-height: 1.6; color: var(--muted); }
 /* Highlighted phrases in case study text: bold, in the case study's own colour, nothing behind them */
 .cs-main strong, .hl { color: var(--accent); font-weight: 600; background: none; }
 
