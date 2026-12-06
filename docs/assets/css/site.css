@@ -1,9 +1,10 @@
 /* Kevin Fauzie, product portfolio. One stylesheet for all pages. See design/DESIGN.md. */
 
 :root {
-  --bg: #fafafa;
-  --surface: #f1f1f1;
-  --surface-2: #e8e8e8;
+  /* Warm off-white page; panels a shade darker in the same warmth */
+  --bg: #f4f4ed;
+  --surface: #e8e8df;
+  --surface-2: #dedfd5;
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.18);
   --text: #111111;
@@ -12,8 +13,8 @@
   --dots: rgba(0, 0, 0, 0.13);
 
   /* Case study colours, dark enough to read on the light background */
-  --exacare: #047857;
-  --multiverse: #b45309;
+  --exacare: #036b4d;
+  --multiverse: #9a4708;
   --savvy: #6d28d9;
   --accent: var(--text);
   /* Link accent: the hero glow’s lavender, dark enough for AA on every light background */
@@ -73,15 +74,20 @@ strong { font-weight: 500; color: var(--text); }
 .arrow.back { transform: scaleX(-1); }
 
 /* ---------- Header ---------- */
+/* The header sits over the top of the page (same background, dots and glow run behind it);
+   once the page scrolls it gets a soft off-white backing and a hairline */
 .site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(250, 250, 250, 0.82);
+  position: sticky; top: 0; z-index: 50; margin-bottom: -4rem;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.site-header.scrolled {
+  background: rgba(244, 244, 237, 0.85);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  border-bottom-color: var(--line);
 }
-.site-header.scrolled { border-bottom-color: var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .nav { display: flex; align-items: center; gap: 1.75rem; font-family: var(--body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -96,10 +102,10 @@ strong { font-weight: 500; color: var(--text); }
   text-decoration: none; white-space: nowrap;
   transition: transform 0.15s var(--ease), background 0.15s, border-color 0.15s;
 }
-.btn-primary { background: var(--text); color: #fff; }
+.btn-primary { background: var(--text); color: var(--bg); }
 .btn-primary:hover { background: #000; transform: translateY(-1px); }
 .btn-ghost { background: var(--surface-2); color: var(--text); }
-.btn-ghost:hover { background: #dedede; }
+.btn-ghost:hover { background: #d4d5ca; }
 
 /* ---------- Type ---------- */
 .eyebrow {
@@ -112,7 +118,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .section { padding: 4.5rem 0; }
 
 /* ---------- Home: hero ---------- */
-.hero { position: relative; padding: 4.5rem 0 4.5rem; overflow: hidden; isolation: isolate; }
+.hero { position: relative; padding: 8.5rem 0 4.5rem; overflow: hidden; isolation: isolate; }
 /* Soft glow in the case study colours, very low strength, behind the dot grid */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
@@ -208,7 +214,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .tile:hover .cta .arrow { transform: translateX(2px); }
 
 /* ---------- Home: product operating system (same card, heading and buttons as Contact) ---------- */
-.product-os { background: #fff; border-top: 1px solid var(--line); }
+.product-os { background: var(--bg); border-top: 1px solid var(--line); }
 .os-card {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
   border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.75rem);
@@ -221,9 +227,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .os-card p:first-child { margin-top: 0; }
 /* Dark tile: same near-black as the dark buttons; buttons flip to white and outlined */
 .os-card { background: var(--text); }
-.os-card .btn-primary { background: #fff; color: var(--text); }
-.os-card .btn-primary:hover { background: #e8e8e8; }
-.os-card .btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.os-card .btn-primary { background: var(--bg); color: var(--text); }
+.os-card .btn-primary:hover { background: var(--surface); }
+.os-card .btn-ghost { background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px var(--bg); }
 .os-card .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
 .os-card :focus-visible { outline-color: #fff; }
 .os-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -247,22 +253,22 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-.contact .btn-ghost { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
-.contact .btn-ghost:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.contact .btn-ghost { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.contact .btn-ghost:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (max-width: 40rem) {
   .contact-links { flex-direction: column; width: 100%; }
   .contact-links .btn { width: 100%; justify-content: center; }
 }
 
-.site-footer { background: #fff; border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.8rem; }
+.site-footer { background: var(--bg); border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.8rem; }
 .site-footer .container { display: flex; justify-content: space-between; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Case study: hero ---------- */
-.cs-hero { position: relative; padding: 3rem 0 0; overflow: hidden; }
+.cs-hero { position: relative; padding: 7rem 0 0; overflow: hidden; }
 .cs-hero::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 22rem; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0 0 auto; height: 26rem; z-index: -1; pointer-events: none;
   background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 22px 22px;
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent);
 }
