@@ -69,7 +69,7 @@ example:
   items: []
 
 results:
-  - "From mission to completed paid pilots in two months."
+  - "From mission to completed paid pilots in **two months**."
   - "From zero to **12 contracts and $252K**, including enterprise customers such as Hachette and Class Technologies."
 
 hindsight: ""
