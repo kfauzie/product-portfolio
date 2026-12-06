@@ -59,7 +59,7 @@
     // Contact line: types when half of it is in view, much faster than the greeting because it is longer
     var line = $('[data-type="inview"]');
     if (line) {
-      var startLine = typeOut(line, [12, 20]);
+      var startLine = typeOut(line, [10, 16]);
       if ("IntersectionObserver" in window) {
         var lio = new IntersectionObserver(function (entries) {
           if (!entries[0].isIntersecting) return;
