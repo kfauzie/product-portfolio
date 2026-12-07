@@ -43,7 +43,7 @@ steps:
   - id: concepts
     lead: 2. Design solution concepts
     text: |-
-      I started Savvy with an applied AI upskilling platform in mind, but I kept wondering whether we could deliver value to users more directly, through an agent configuration platform that lets them build custom agents at scale. Both ideas tested well in follow-up interviews.
+      I started Savvy with the idea of building an applied AI upskilling platform, but I kept wondering whether we could deliver value to users more directly, through an agent configuration platform that lets them build custom agents at scale. Both ideas tested well in follow-up interviews.
   - id: decide-how-we-decide
     lead: 3. Decide how we decide
     text: |-
