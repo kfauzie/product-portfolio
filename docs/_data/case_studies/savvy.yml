@@ -43,7 +43,7 @@ steps:
   - id: concepts
     lead: 2. Design solution concepts
     text: |-
-      I then developed two product concepts: an applied AI upskilling platform, and an agent configuration platform for building AI agents on users’ own use cases and data. Both tested well in follow-up interviews.
+      I started Savvy with an applied AI upskilling platform in mind, but I kept wondering whether we could deliver value to users more directly, through an agent configuration platform that lets them build custom agents at scale. Both ideas tested well in follow-up interviews.
   - id: decide-how-we-decide
     lead: 3. Decide how we decide
     text: |-
