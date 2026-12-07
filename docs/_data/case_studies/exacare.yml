@@ -24,7 +24,6 @@ metrics:
   - { before: "", prefix: "", value: "99.7", suffix: "%", label: precision in production }
   - { before: "", prefix: "", value: "63", suffix: "%", label: less manual review time }
   - { before: "", prefix: "", value: "2", suffix: "x", label: what ExaCare can charge customers }
-  - { before: "", prefix: "", value: "7", suffix: "", label: weeks end-to-end }
 
 intro_heading: Why this one
 why: >-
