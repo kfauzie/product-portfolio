@@ -59,19 +59,21 @@
 
   }
 
-  // Contact: copy the email address (the button only appears when the clipboard is available)
-  var copyBtn = $(".copy-btn");
-  if (copyBtn && navigator.clipboard && window.isSecureContext) {
-    copyBtn.hidden = false;
-    var done = $(".copy-done");
-    copyBtn.addEventListener("click", function () {
-      var link = $(".email-link"), address = link.textContent;
-      link.style.minWidth = link.offsetWidth + "px";  // keep the pill the same width while it says "Email copied"
-      navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(function () {
-        copyBtn.classList.add("done");
-        link.textContent = "Email copied";
-        done.textContent = "Email copied";
-        setTimeout(function () { copyBtn.classList.remove("done"); link.textContent = address; done.textContent = ""; }, 2000);
+  // Email pills (header and contact band): copy the address (the button only appears when the clipboard is available)
+  if (navigator.clipboard && window.isSecureContext) {
+    $$(".email-pill").forEach(function (pill) {
+      var copyBtn = $(".copy-btn", pill), link = $(".email-link", pill), done = $(".copy-done", pill);
+      if (!copyBtn || !link) return;
+      copyBtn.hidden = false;
+      copyBtn.addEventListener("click", function () {
+        var address = link.textContent;
+        link.style.minWidth = link.offsetWidth + "px";  // keep the pill the same width while it says "Email copied"
+        navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(function () {
+          copyBtn.classList.add("done");
+          link.textContent = "Email copied";
+          if (done) done.textContent = "Email copied";
+          setTimeout(function () { copyBtn.classList.remove("done"); link.textContent = address; if (done) done.textContent = ""; }, 2000);
+        });
       });
     });
   }

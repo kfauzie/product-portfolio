@@ -279,6 +279,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .copy-btn.done .ic-done { display: block; }
 .copy-btn:focus-visible { outline-color: var(--text); }
 /* Screen readers hear "Email copied"; sighted visitors see it in the pill for two seconds */
+.email-pill-ghost { background: var(--surface-2); }
+.email-pill-ghost .email-link { background: transparent; color: var(--text); font-size: 0.85rem; height: 2.5rem; }
+.email-pill-ghost .copy-btn { color: var(--text); border-left-color: var(--line-strong); }
+.email-pill-ghost .copy-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.nav .email-pill-ghost.nav-link { display: inline-flex; }
+@media (max-width: 40rem) { .nav .email-pill-ghost.nav-link { display: none; } }
 .copy-done { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 /* Compact band at the end of each case study: same pieces, less height, smaller heading */
 .contact-compact h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
