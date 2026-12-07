@@ -39,7 +39,7 @@ steps:
   - id: find-the-real-problem
     lead: 1. Find the problem behind the problem
     text: |-
-      The exit surveys’ top reason for dropping out was “no time”. My instinct said there was more to it: people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they’d open up and asking friendly but pointed questions.
+      The exit surveys’ top reason for dropping out was “no time”. My instinct said there was more to it: people make time for what they value. So I interviewed learners (the users) and buyers, putting them at ease so they’d open up, and then asking friendly but pointed questions.
 
       That gave me three hypotheses: irrelevant content, a long wait before applying skills at work, and weak manager support. I validated all three in SQL, comparing dropouts’ metrics against the overall learner population.
   - id: shape-the-strategic-direction
