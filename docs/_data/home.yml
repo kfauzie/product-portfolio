@@ -20,7 +20,7 @@ how_i_work:
       case: multiverse
       step: find-the-real-problem
     - heading: I test systematically, ship fast, then scale
-      proof: I validated a new venture idea in two months, testing each hypothesis against clear pass/fail criteria through customer interviews, sales experiments, and paid pilots, then grew it to $252K in revenue.
+      proof: I validated a new venture idea in two months end-to-end, testing each hypothesis systematically through customer interviews, sales experiments, and paid pilots, then grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
     - heading: I set a high bar and own the gap
