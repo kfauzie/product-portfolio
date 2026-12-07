@@ -28,7 +28,7 @@ how_i_work:
       case: exacare
       step: set-the-right-target
     - heading: I make sure the work is worth it
-      proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority, and monthly retention rose from 87% to 97%."
+      proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I hold strong opinions, but I let evidence change them
