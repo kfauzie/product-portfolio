@@ -280,6 +280,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .copy-btn:focus-visible { outline-color: var(--text); }
 /* Screen readers hear "Email copied"; sighted visitors see it in the pill for two seconds */
 .copy-done { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+/* Compact band at the end of each case study: same pieces, less height, smaller heading */
+.contact-compact { padding: clamp(2.75rem, 6vw, 4rem) 0; }
+.contact-compact h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
 .contact-note { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .contact .btn-ghost { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
@@ -433,7 +436,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .plain-steps li { margin-bottom: 0.9rem; }
 
 /* ---------- More case studies (the other two tiles, under each case study) ---------- */
-.more-cases { margin-top: 1rem; padding-bottom: 1.5rem; }
+.more-cases { margin-top: 1rem; padding-bottom: 4.5rem; }
 .more-cases .tiles-head { border-top: 1px solid var(--line); padding-top: 3rem; margin-top: 0; }
 .tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 56rem) { .tiles-2 { grid-template-columns: 1fr; } }
