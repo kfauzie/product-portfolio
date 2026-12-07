@@ -36,7 +36,7 @@ how_i_work:
       case: savvy
       step: make-the-call
     - heading: I sweat every detail that may matter to customers
-      proof: "Sceptical admissions officers trusted our AI with high-stakes decisions because I left nothing to chance: evals on 1,000 past referrals, shadow mode, explainable UI, three separate guardrails."
+      proof: "Sceptical admissions officers trusted my product with high-stakes decisions because I left nothing to chance: eval based on 1,000 past referrals, shadow mode, explainable UI, three separate guardrails."
       case: exacare
       step: earn-trust-via-shadow-mode
 
