@@ -256,7 +256,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 /* ---------- Contact: a full-width centred band, not a card ---------- */
 .contact {
   position: relative; isolation: isolate; overflow: hidden;
-  padding: clamp(4rem, 9vw, 6.5rem) 0; text-align: center;
+  padding: clamp(2.25rem, 5vw, 3.25rem) 0; text-align: center;
   background: var(--surface); border-top: 1px solid var(--line);
 }
 .contact::before {
@@ -281,7 +281,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 /* Screen readers hear "Email copied"; sighted visitors see it in the pill for two seconds */
 .copy-done { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 /* Compact band at the end of each case study: same pieces, less height, smaller heading */
-.contact-compact { padding: clamp(2.75rem, 6vw, 4rem) 0; }
 .contact-compact h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
 .contact-note { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
