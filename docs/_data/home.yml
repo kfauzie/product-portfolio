@@ -23,7 +23,7 @@ how_i_work:
       proof: I validated a new venture idea in two months end-to-end, testing each hypothesis systematically through customer interviews, sales experiments, and paid pilots, then grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
-    - heading: I set a high bar and measure my product against it
+    - heading: I set a high bar and constantly measure my product against it
       proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
