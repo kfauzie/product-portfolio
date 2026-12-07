@@ -267,12 +267,28 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .contact-inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 .contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
+/* Email: one dark pill that shows the address (opens an email) with a copy icon at its right end */
+.email-pill { display: inline-flex; align-items: stretch; border-radius: 999px; background: var(--text); }
+.email-pill .email-link { text-transform: none; letter-spacing: 0; font-size: 0.95rem; padding-right: 0.9rem; border-radius: 999px 0 0 999px; }
+.email-pill .email-link:hover { transform: none; }
+.copy-btn { display: inline-grid; place-items: center; width: 2.6rem; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.22); border-radius: 0 999px 999px 0; background: transparent; color: var(--bg); cursor: pointer; padding: 0 0.15rem 0 0; }
+.copy-btn[hidden] { display: none; }
+.copy-btn:hover { background: #000; }
+.copy-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; }
+.copy-btn .ic-done, .copy-btn.done .ic-copy { display: none; }
+.copy-btn.done .ic-done { display: block; }
+.copy-btn:focus-visible { outline-color: var(--text); }
+/* Screen readers hear "Email copied"; sighted visitors see it in the pill for two seconds */
+.copy-done { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.contact-note { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .contact .btn-ghost { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .contact .btn-ghost:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (max-width: 40rem) {
   .contact-links { flex-direction: column; width: 100%; }
   .contact-links .btn { width: 100%; justify-content: center; }
+  .email-pill { width: 100%; }
+  .email-pill .email-link { flex: 1; width: auto; }
 }
 
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.8rem; }

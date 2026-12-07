@@ -13,7 +13,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  // Typed text: the hero greeting (on load) and the contact line (when it scrolls into view).
+  // Typed text: the hero greeting, on load.
   // Ghost letters hold the space, the caret blinks briefly, then letters type in to full colour.
   // Runs once; screen readers get the whole text at once; no animation with reduced motion or without JavaScript.
   // pace: [shortest, longest] milliseconds per letter
@@ -56,21 +56,24 @@
   if (!reduce) {
     var hero = $('[data-type="load"]');
     if (hero) { var startHero = typeOut(hero, [70, 100]); setTimeout(startHero, 300); }
-    // Contact line: types when half of it is in view, much faster than the greeting because it is longer
-    var line = $('[data-type="inview"]');
-    if (line) {
-      var startLine = typeOut(line, [10, 16]);
-      if ("IntersectionObserver" in window) {
-        var lio = new IntersectionObserver(function (entries) {
-          if (!entries[0].isIntersecting) return;
-          lio.disconnect();
-          startLine();
-        }, { threshold: 0.5 });
-        lio.observe(line);
-      } else {
-        startLine();
-      }
-    }
+
+  }
+
+  // Contact: copy the email address (the button only appears when the clipboard is available)
+  var copyBtn = $(".copy-btn");
+  if (copyBtn && navigator.clipboard && window.isSecureContext) {
+    copyBtn.hidden = false;
+    var done = $(".copy-done");
+    copyBtn.addEventListener("click", function () {
+      var link = $(".email-link"), address = link.textContent;
+      link.style.minWidth = link.offsetWidth + "px";  // keep the pill the same width while it says "Email copied"
+      navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(function () {
+        copyBtn.classList.add("done");
+        link.textContent = "Email copied";
+        done.textContent = "Email copied";
+        setTimeout(function () { copyBtn.classList.remove("done"); link.textContent = address; done.textContent = ""; }, 2000);
+      });
+    });
   }
 
   // Count a number up from zero once, keeping its final text (the static HTML holds the real value)
