@@ -16,7 +16,7 @@ how_i_work:
   link_label: case study
   items:
     - heading: I find the problem behind the problem
-      proof: When I dug into churn, I found that the top exit-survey answer by far, ‘no time’, was really an excuse. The real problems were elsewhere.
+      proof: When I dug into churn, I found that the top exit-survey answer by far, ‘no time’, was really an excuse. The real problems were elsewhere, and fixing them grew the vertical 10x.
       case: multiverse
       step: find-the-real-problem
     - heading: I test systematically, ship fast, then scale
