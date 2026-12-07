@@ -55,9 +55,9 @@ steps:
 
       - **Willingness to pay:** Customers saw agents as software, which they were already used to buying, so they were more willing to pay for them. Even upskilling customers really just wanted to build an agent, and most teams needed only one person for that, so we got fewer seats per contract than we’d expected.
       - **User value:** Users and sponsors liked the idea of learning, but to justify the time and money, they ultimately wanted to save time and labour (for example, not hiring an intern).
-      - **Implementation ease:** Building a custom agent for every customer looked like it wouldn’t scale. I chose LangGraph because its reusable graph structure let us assemble each customer’s agent from shared components rather than starting from scratch.
+      - **Implementation ease:** Building a custom agent for every customer looked like it wouldn’t scale. Then I found LangGraph, whose reusable graph structure let us assemble each customer’s agent from shared components instead of starting from scratch.
 
-        I also built an onboarding flow that captured every agent requirement up front and fed it straight into our first-pass agent, cutting time to first agent from a month to a week.
+        I also built an onboarding flow that captured every agent requirement up front and fed it straight into LangGraph, cutting time to first-pass agent from a month to a week.
   - id: sell-build
     lead: 5. Sell and build
     text: |-
