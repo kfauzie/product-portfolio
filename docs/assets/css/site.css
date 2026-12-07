@@ -296,10 +296,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
   box-shadow: 0 0 0 1px var(--line), 0 24px 60px -12px rgba(0, 0, 0, 0.25);
 }
 .chat-pop::backdrop { background: rgba(0, 0, 0, 0.18); }
-.chat-pop .contact-inner { max-width: none; align-items: flex-start; text-align: left; }
-.chat-pop h2 { font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0; padding-right: 2rem; }
+.chat-pop .contact-inner { max-width: none; align-items: center; text-align: center; }
+.chat-pop h2 { font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0; padding: 0 2rem; }
 .chat-pop .contact-line { margin-top: 0.6rem; font-size: 1rem; }
-.chat-pop .contact-links { justify-content: flex-start; flex-direction: column; align-items: stretch; width: 100%; margin-top: 1.25rem; }
+.chat-pop .contact-links { justify-content: center; flex-direction: column; align-items: stretch; width: 100%; margin-top: 1.25rem; }
 .chat-pop .contact-links .btn { width: 100%; justify-content: center; }
 .chat-pop .email-pill { width: 100%; }
 .chat-pop .email-pill .email-link { flex: 1; justify-content: center; }
