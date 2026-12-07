@@ -12,22 +12,23 @@ hero:
 # (case = file name in docs/_data/case_studies, step = that step's id).
 how_i_work:
   title: My product principles
-  link_label: Learn more
+  # Each link reads "<company> case study"
+  link_label: case study
   items:
     - heading: I find the problem behind the problem
-      proof: When I dug into churn, I found that the top exit-survey answer by far, ‘no time’, was really an excuse. The real problems were elsewhere.
+      proof: When I dug into churn, I found that the top exit-survey answer by far, ‘no time’, was really an excuse. The real problems were elsewhere, and fixing them grew the vertical **10x**.
       case: multiverse
       step: find-the-real-problem
     - heading: I test systematically, ship fast, then scale
-      proof: I validated a new venture idea in two months, testing each hypothesis against clear pass/fail criteria through customer interviews, sales experiments, and paid pilots, then grew it to $252K in revenue.
+      proof: I validated a new venture idea in two months, testing each hypothesis against clear pass/fail criteria through customer interviews, sales experiments, and paid pilots, then grew it to **$252K** in revenue.
       case: savvy
       step: decide-how-we-decide
-    - heading: I set a high bar and measure myself against it
-      proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
+    - heading: I set a high bar and own the gap
+      proof: I set a **99.9%** precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
     - heading: I make sure the work is worth it
-      proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
+      proof: "I made a **$10M** commercial case that won senior leadership’s backing to make retention my product’s priority, and monthly retention rose from 87% to 97%."
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I hold strong opinions, but I let evidence change them
@@ -35,7 +36,7 @@ how_i_work:
       case: savvy
       step: make-the-call
     - heading: I sweat every detail that may matter to customers
-      proof: "Sceptical admissions officers trusted our AI with high-stakes decisions because I left nothing to chance: evals on 1,000 past referrals, then shadow mode, then a launch with five guardrails."
+      proof: "Sceptical admissions officers trusted our AI with high-stakes decisions because I left nothing to chance: evals on **1,000** past referrals, then shadow mode, then a launch with five guardrails."
       case: exacare
       step: earn-trust-via-shadow-mode
 
