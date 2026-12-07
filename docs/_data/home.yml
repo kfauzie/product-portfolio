@@ -32,7 +32,7 @@ how_i_work:
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I hold strong opinions, but I let evidence change them
-      proof: I started Savvy with a different idea, but the evidence didn’t back it up, so I pivoted the whole company.
+      proof: I started Savvy with a different idea, but the evidence didn’t back it up, so I **pivoted the whole company**.
       case: savvy
       step: make-the-call
     - heading: I sweat every detail that may matter to customers
