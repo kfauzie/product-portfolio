@@ -39,7 +39,7 @@ steps:
   - id: discover
     lead: 1. Understand customer need
     text: |-
-      To understand the needs of non-technical users in traditional organisations, I designed a discovery guide, and my co-founder and I conducted the interviews. They wanted to learn and adopt AI and said they’d pay for it, but didn’t know where to start.
+      To understand the needs of non-technical users in traditional organisations, I wrote an interview plan, and my co-founder and I ran the interviews. We found that users wanted to learn and adopt AI, and said they’d pay for it, but didn’t know where to start.
   - id: concepts
     lead: 2. Design solution concepts
     text: |-
