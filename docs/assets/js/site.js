@@ -59,11 +59,11 @@
 
   }
 
-  // Email pills (header and contact band): copy the address (the button only appears when the clipboard is available)
-  if (navigator.clipboard && window.isSecureContext) {
-    $$(".email-pill").forEach(function (pill) {
+  // Email pills (header, contact band, pop-up): copy the address (the button only appears when the clipboard is available)
+  var canCopy = !!(navigator.clipboard && window.isSecureContext);
+  function initPill(pill) {
       var copyBtn = $(".copy-btn", pill), link = $(".email-link", pill), done = $(".copy-done", pill);
-      if (!copyBtn || !link) return;
+      if (!canCopy || !copyBtn || !link) return;
       copyBtn.hidden = false;
       copyBtn.addEventListener("click", function () {
         var address = link.textContent;
@@ -75,6 +75,45 @@
           setTimeout(function () { copyBtn.classList.remove("done"); link.textContent = address; if (done) done.textContent = ""; }, 2000);
         });
       });
+  }
+  $$(".email-pill").forEach(initPill);
+
+  // Let's chat (header button): open the page's contact section in a small pop-up.
+  // Without JavaScript, or without <dialog> support, the button still jumps to the contact section.
+  var chatBtn = $('.site-header a.btn-primary[href="#contact"]');
+  var contactInner = $("#contact .contact-inner");
+  if (chatBtn && contactInner && window.HTMLDialogElement) {
+    var pop = document.createElement("dialog");
+    pop.className = "chat-pop";
+    pop.setAttribute("aria-labelledby", "chat-pop-title");
+    var body = contactInner.cloneNode(true);
+    body.classList.remove("reveal", "in");
+    $$("[id]", body).forEach(function (el) { el.removeAttribute("id"); });
+    var title = $("h2", body);
+    if (title) title.id = "chat-pop-title";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "chat-pop-close";
+    close.setAttribute("aria-label", "Close");
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    close.addEventListener("click", function () { pop.close(); });
+    pop.appendChild(close);
+    pop.appendChild(body);
+    document.body.appendChild(pop);
+    $$(".email-pill", pop).forEach(initPill);
+    // a click on the backdrop (outside the pop-up) closes it
+    pop.addEventListener("click", function (e) {
+      var r = pop.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) pop.close();
+    });
+    chatBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      // line the pop-up up under the button
+      var r = chatBtn.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 10) + "px";
+      pop.style.right = Math.max(16, Math.round(window.innerWidth - r.right)) + "px";
+      pop.showModal();
+      close.focus();
     });
   }
 
