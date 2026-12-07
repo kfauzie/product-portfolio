@@ -45,7 +45,7 @@ steps:
   - id: shape-the-strategic-direction
     lead: 2. Shape the strategic direction
     text: |-
-      Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. **Should we improve the existing product or focus on the new market?** I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact. That’s how I got leadership alignment.
+      Most of my product’s users were in the UK, but after our recent fundraise the company’s focus was US expansion. **Should we improve the existing product or focus on the new market?** I argued we had to fix the fundamentals first, and that it wasn’t either-or, since a better core product would benefit US users too. I also showed the commercial value with a financial model projecting a $10M revenue impact.
   - id: solutions
     lead: 3. Design the solutions
     text: |-
