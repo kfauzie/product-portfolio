@@ -11,7 +11,7 @@ hero:
 # "How I work": after Selected work. Ordered row by row so each case study's two principles sit in the column under its tile. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
 how_i_work:
-  title: How I work
+  title: How I operate
   # Each link reads "<company> case study"
   link_label: case study
   items:
