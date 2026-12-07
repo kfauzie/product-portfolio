@@ -65,10 +65,13 @@
     copyBtn.hidden = false;
     var done = $(".copy-done");
     copyBtn.addEventListener("click", function () {
+      var link = $(".email-link"), address = link.textContent;
+      link.style.minWidth = link.offsetWidth + "px";  // keep the pill the same width while it says "Email copied"
       navigator.clipboard.writeText(copyBtn.getAttribute("data-copy")).then(function () {
-        copyBtn.textContent = "Copied";
-        done.textContent = "Email address copied";
-        setTimeout(function () { copyBtn.textContent = "Copy"; done.textContent = ""; }, 2000);
+        copyBtn.classList.add("done");
+        link.textContent = "Email copied";
+        done.textContent = "Email copied";
+        setTimeout(function () { copyBtn.classList.remove("done"); link.textContent = address; done.textContent = ""; }, 2000);
       });
     });
   }
