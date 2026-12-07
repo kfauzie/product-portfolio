@@ -1,0 +1,20 @@
+{%- comment -%} The contact band: full on the home page, compact (no note, smaller) at the end of each case study.
+Params: compact (true on case studies) {%- endcomment -%}
+{%- assign home = site.data.home -%}
+    <section class="section contact{% if include.compact %} contact-compact{% endif %}" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <h2 id="contact-title">{{ home.contact.title }}</h2>
+          {%- if home.contact.line %}
+          <p class="contact-line">{{ home.contact.line }}</p>
+          {%- endif %}
+          <ul class="contact-links">
+            <li class="email-pill"><a class="btn btn-primary email-link" href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a><button type="button" class="copy-btn" data-copy="{{ home.contact.email }}" aria-label="Copy email address" title="Copy email address" hidden><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button><span class="copy-done" role="status" aria-live="polite"></span></li>
+            <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}" target="_blank" rel="noopener noreferrer">{{ home.contact.linkedin_label }}</a></li>
+          </ul>
+          {%- if home.contact.note and include.compact == nil %}
+          <p class="contact-note">{{ home.contact.note }}</p>
+          {%- endif %}
+        </div>
+      </div>
+    </section>

@@ -34,7 +34,7 @@
       <a class="brand" href="{{ r }}index.html"><img class="brand-mark" src="{{ r }}assets/images/favicon.svg?v=2" alt="Kevin Fauzie, product portfolio" width="32" height="32"></a>
       <nav class="nav" aria-label="Main">
         <a href="{{ r }}assets/Kevin_Fauzie_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-        <a class="btn btn-primary" href="{{ r }}index.html#contact">{{ home.contact.title }}</a>
+        <a class="btn btn-primary" href="#contact">{{ home.contact.title }}</a>
       </nav>
     </div>
   </header>
@@ -43,7 +43,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© {{ site.time | date: "%Y" }} Kevin Fauzie · <a href="{{ r }}index.html">Product portfolio</a></span>
+      <span>© {{ site.time | date: "%Y" }} Kevin Fauzie · <a href="{{ r }}index.html">Portfolio</a></span>
       <span><a href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a> · <a href="{{ home.contact.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="{{ r }}assets/Kevin_Fauzie_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a> · <a href="{{ home.product_os.primary_url }}" target="_blank" rel="noopener noreferrer">Skills on GitHub</a> · <a href="{{ home.product_os.secondary_url }}" target="_blank" rel="noopener noreferrer">Product demo</a></span>
     </div>
   </footer>
