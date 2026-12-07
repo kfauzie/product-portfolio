@@ -60,9 +60,9 @@ steps:
 
       Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer. Most criteria could be checked reliably (e.g., with deterministic checks) or screened cautiously, and 82% of a sample of past accepted referrals would still pass. I set the recall target at 75% to leave room for sampling variation.
   - id: evals
-    lead: Build the eval loop and improve from it
+    lead: Eval, diagnose, fix, repeat
     text: |-
-      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments, and referral packages, then drafted Linear tickets ranked by impact on our metrics. I rerun the agent after every major release.
+      I benchmarked the agent on 1,000 past referrals across five pilot facilities, and built an eval agent with Claude Code to speed up the loop. It compared human and AI decisions in SQL, traced wrong decisions to the criteria they misread, diagnosed root causes from agent logs, human comments, and referral packages, then drafted Linear tickets ranked by impact on our metrics. I reran the agent after every major release.
   - id: earn-trust-via-shadow-mode
     lead: Earn trust via shadow mode
     text: |-
