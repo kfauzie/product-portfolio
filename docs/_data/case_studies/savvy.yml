@@ -13,7 +13,7 @@ tile:
   role: Co-founder
 
 facts:
-  company: Savvy, an agent configuration platform that let non-technical users build AI agents tailored to their own use cases and data.
+  company: Savvy, a platform that lets non-technical users build custom AI agents tailored to their own use cases and data.
   role: Co-founder, covering product, some sales, and some of our production code
   when: 2024 to 2025
 
