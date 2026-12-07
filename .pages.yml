@@ -60,6 +60,7 @@ content:
         fields:
           - { name: title, label: Heading and button, type: string }
           - { name: line, label: Line under the heading, type: string }
+          - { name: note, label: Small note under the email address, type: string }
           - { name: linkedin_url, label: LinkedIn URL, type: string }
           - { name: linkedin_label, label: LinkedIn button text, type: string }
           - { name: email, label: Email, type: string }

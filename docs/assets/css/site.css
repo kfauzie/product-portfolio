@@ -267,6 +267,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .contact-inner { max-width: 40rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 .contact h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .contact-line { text-wrap: balance; margin: 1rem 0 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--muted); }
+.contact-email { display: inline-flex; align-items: center; gap: 0.6rem; margin: 1.25rem 0 0; font-size: 1rem; color: var(--text); }
+.copy-btn { font: inherit; font-family: var(--body); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); background: var(--bg); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 999px; padding: 0.3rem 0.75rem; cursor: pointer; }
+.copy-btn:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.copy-done { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.contact-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
 .contact-links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .contact .btn-ghost { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .contact .btn-ghost:hover { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); }

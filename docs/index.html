@@ -66,12 +66,16 @@ root: ""
         <div class="contact-inner reveal">
           <h2 id="contact-title">{{ home.contact.title }}</h2>
           {%- if home.contact.line %}
-          <p class="contact-line" data-type="inview">{{ home.contact.line }}</p>
+          <p class="contact-line">{{ home.contact.line }}</p>
           {%- endif %}
           <ul class="contact-links">
             <li><a class="btn btn-primary" href="mailto:{{ home.contact.email }}">Email</a></li>
             <li><a class="btn btn-ghost" href="{{ home.contact.linkedin_url }}" target="_blank" rel="noopener noreferrer">{{ home.contact.linkedin_label }}</a></li>
           </ul>
+          <p class="contact-email"><span id="contact-email">{{ home.contact.email }}</span><button type="button" class="copy-btn" data-copy="{{ home.contact.email }}" aria-describedby="contact-email" hidden>Copy</button><span class="copy-done" role="status" aria-live="polite"></span></p>
+          {%- if home.contact.note %}
+          <p class="contact-note">{{ home.contact.note }}</p>
+          {%- endif %}
         </div>
       </div>
     </section>
