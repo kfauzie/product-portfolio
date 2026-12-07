@@ -7,9 +7,9 @@ theme: exacare
 description: "ExaCare: AI that sceptical expert users trust with high-stakes decisions."
 
 # Hero: the company name above a one-line headline. (Older pages use title_lead + title_rest instead.)
-headline: AI that sceptical expert users trust with high-stakes decisions
-title_lead: ""
-title_rest: ""
+headline: ""
+title_lead: "ExaCare:"
+title_rest: AI that sceptical expert users trust with high-stakes decisions
 
 tile:
   summary: AI that sceptical expert users trust with high-stakes decisions
