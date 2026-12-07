@@ -4,10 +4,10 @@ company: ExaCare AI
 page_title: ExaCare
 logo: assets/images/logos/exacare.png
 theme: exacare
-description: "ExaCare: AI that sceptical expert users trust to make high-stakes decisions on their behalf."
+description: "ExaCare: AI that sceptical expert users trust to make high-stakes decisions."
 
 # Hero: the company name above a one-line headline. (Older pages use title_lead + title_rest instead.)
-headline: AI that sceptical expert users trust to make high-stakes decisions on their behalf
+headline: AI that sceptical expert users trust to make high-stakes decisions
 title_lead: ""
 title_rest: ""
 
