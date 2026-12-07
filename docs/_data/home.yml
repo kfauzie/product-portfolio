@@ -27,7 +27,7 @@ how_i_work:
       proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
-    - heading: I make sure the work is worth it
+    - heading: I make sure the problem is worth it
       proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
       case: multiverse
       step: shape-the-strategic-direction
