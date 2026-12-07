@@ -6,7 +6,7 @@ hero:
   role: B2B AI Product Manager
   # Bold (**…**) words show in dark text; the rest is grey
   headline_strong: ""
-  headline_rest: "I combine **user and commercial instincts** from 10 years in product with **AI know-how and hands-on technical skills** from 3 years of building AI products that customers trust with real work."
+  headline_rest: "I combine **user and commercial instincts** from 10 years in product with **AI know-how and hands-on skills** from 3 years of building AI products that customers trust with real work."
 
 # "How I work": after Selected work. Ordered row by row so each case study's two principles sit in the column under its tile. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
