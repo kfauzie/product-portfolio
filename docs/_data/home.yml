@@ -12,14 +12,14 @@ hero:
 # (case = file name in docs/_data/case_studies, step = that step's id).
 how_i_work:
   title: My product principles
-  link_label: See how
+  link_label: Learn more
   items:
     - heading: I find the problem behind the problem
-      proof: The top answer in the exit survey by far (“no time”) turned out to be an excuse. The real problems lie somewhere else.
+      proof: When I dug into churn, I found that the top exit-survey answer by far, ‘no time’, was really an excuse. The real problems were elsewhere.
       case: multiverse
       step: find-the-real-problem
     - heading: I test systematically, ship fast, then scale
-      proof: We tested each hypothesis with clear criteria and completed paid pilots in two months, then grew it to $252K in revenue.
+      proof: I validated a new venture idea in two months, testing each hypothesis against clear pass/fail criteria through customer interviews, sales experiments, and paid pilots, then grew it to $252K in revenue.
       case: savvy
       step: decide-how-we-decide
     - heading: I set a high bar, and measure it
@@ -31,7 +31,7 @@ how_i_work:
       case: multiverse
       step: shape-the-strategic-direction
     - heading: I change my mind when the evidence does
-      proof: We’d assumed customers wanted upskilling and that agents were too hard to build. The evidence said otherwise, so we went all in on agent configuration.
+      proof: I started Savvy with a different idea, but the evidence didn’t back it up, so I pivoted the whole company.
       case: savvy
       step: make-the-call
     - heading: I sweat every detail that may matter to customers
