@@ -56,7 +56,7 @@ steps:
     text: |-
       Wrongly accepting a patient is costly. It disrupts a vulnerable person’s life, damages our customers’ relationships with the hospitals that refer patients to them, and hurts our credibility. So I set a very high precision target of **99.9%**.
 
-      The trade-off was recall, meaning how many acceptable referrals the AI accepts on its own. I focused it on common, complete referrals with standard insurance and no risk flags. Customers wanted these most, and these were the ones where speed decided whether they won the patient or lost it to a competitor. Staff reviewed everything else at the end of the day.
+      The trade-off was recall, meaning how many acceptable referrals the AI accepts on its own. I focused the scope on common, complete referrals with standard insurance and no risk flags. Customers wanted to automate the acceptance for these referrals the most, where speed decided whether they won the patient or lost it to a competitor. Staff reviewed everything else at the end of the day.
 
       Before agreeing targets with pilot customers, I checked feasibility with our lead ML engineer. Most criteria could be checked reliably (e.g., with deterministic checks) or screened cautiously, and 82% of a sample of past accepted referrals would still pass. I set the recall target at 75% to leave room for sampling variation.
   - id: evals
