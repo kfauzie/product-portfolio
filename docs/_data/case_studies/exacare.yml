@@ -68,9 +68,11 @@ steps:
     text: |-
       Once we hit the eval targets, I proposed and led shadow mode: the AI ran alongside humans without acting, to catch failures the eval set missed and earn customers’ approval to go live. Shadow mode surfaced a few rare failures, such as patients with common names being wrongly flagged as possible matches on the sex offender registry.
   - id: guardrails
-    lead: Launch with guardrails
+    lead: De-risked the launch
     text: |-
-      I designed the guardrails: feature flags limited it to pilot facilities, automation ran only in office hours so humans could monitor it, each facility had a kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), the UI showed the AI’s reasoning step by step to make human review easier, and humans reviewed every decision at the end of each day.
+      An auto-accept error would put the wrong patient in a facility, so I made sure we could catch and stop mistakes quickly.
+
+      I set the guardrails: a pilot limited to selected facilities, automation only during office hours, a per-facility kill switch (manual, or automatic if 5 of the last 50 acceptances were reversed), and daily human review of every decision. With our designer, I designed an explainable UI that showed the AI’s reasoning step by step, which made reviews easier and built customer confidence.
 
 example:
   title: ""
