@@ -26,11 +26,11 @@ how_i_work:
       proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and personally built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
-    - heading: I make sure the work is worth it for the company
+    - heading: I make sure the work is worth it
       proof: "I made a $10M commercial case that won senior leadership’s backing to make retention my product’s priority."
       case: multiverse
       step: shape-the-strategic-direction
-    - heading: I change my mind when the evidence does
+    - heading: I hold strong opinions, but I let evidence change them
       proof: I started Savvy with a different idea, but the evidence didn’t back it up, so I pivoted the whole company.
       case: savvy
       step: make-the-call
