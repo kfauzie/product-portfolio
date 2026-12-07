@@ -24,7 +24,7 @@ how_i_work:
       case: savvy
       step: decide-how-we-decide
     - heading: I set a high bar and measure my product against it
-      proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and coded an eval agent so we always knew where we stood and what to fix next.
+      proof: I set a 99.9% precision target because of the cost of even one wrong acceptance, and built an eval agent so we always knew where we stood and what to fix next.
       case: exacare
       step: set-the-right-target
     - heading: I make sure the work is worth it
