@@ -151,6 +151,12 @@ content:
         type: text
         list: true
       - { name: hindsight, label: In hindsight (optional), type: text }
+      - name: closing
+        label: Closing section after Results (optional)
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: items, label: Points (numbered), type: text, list: true }
       - name: deck
         label: Presentation link after the last section (optional)
         type: object
