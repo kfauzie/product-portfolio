@@ -382,6 +382,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 .cs-main strong, .hl { color: var(--accent); font-weight: 600; background: none; }
 
 /* Results: side by side, using the width */
+/* Optional closing section: a plain numbered list in the body text style */
+.closing-list { margin: 0; padding-left: 1.4rem; max-width: var(--read); color: var(--body-text); }
+.closing-list li { padding-left: 0.3rem; }
+.closing-list li + li { margin-top: 0.85rem; }
+.closing-list li::marker { color: var(--accent); font-weight: 600; }
 .results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
 .results li { padding: 1.25rem; border-radius: 16px; background: var(--surface); }
 /* Four results: two by two, so none sits alone */

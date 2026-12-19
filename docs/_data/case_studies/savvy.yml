@@ -73,3 +73,11 @@ results:
   - "From zero to **12 contracts and $252K**, including enterprise customers such as Hachette and Class Technologies."
 
 hindsight: ""
+
+# Optional last section after Results, shown as a numbered list
+closing:
+  title: Why I closed Savvy
+  items:
+    - Building agents got easy enough with Claude Code launching in February 2025 that the platform itself was not defensible.
+    - I realised customers really paid for building custom agents, not the platform to build the agent itself. So staying meant becoming a service business, and that’s not what I wanted to build.
+    - I could have pivoted, but I realised that I want to focus on product as a PM, instead of spreading myself across product, sales, implementation and admin as a founder.
