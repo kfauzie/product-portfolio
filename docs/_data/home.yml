@@ -5,8 +5,8 @@ hero:
   title: Hi, I’m Kevin
   role: B2B AI Product Manager
   # Bold (**…**) words show in dark text; the rest is grey
-  headline_strong: ""
-  headline_rest: "I combine **user and commercial instincts** from 10 years in product with **AI know-how and hands-on skills** from 3 years of building AI products that non-technical users trust with real work."
+  headline_strong: "I build AI products that businesses trust with real work."
+  headline_rest: "I combine **product and commercial instincts** from 10 years in product with **AI know-how and hands-on skills** from 3 years building AI products."
 
 # "How I work": after Selected work. Ordered row by row so each case study's two principles sit in the column under its tile. Each principle links to a step in a case study
 # (case = file name in docs/_data/case_studies, step = that step's id).
@@ -60,7 +60,7 @@ product_os:
 
 contact:
   title: Let’s chat
-  line: Open to senior B2B AI product roles, in London or remote
+  line: Happy to chat about AI, product and growth
   note: Based in London · Usually reply within a few hours
   linkedin_url: https://www.linkedin.com/in/kevinardian/
   linkedin_label: LinkedIn
